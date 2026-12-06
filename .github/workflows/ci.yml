@@ -1,0 +1,47 @@
+name: Industrial Intelligence CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-ci:
+    name: Build and Test Docker Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker test image
+        run: |
+          docker buildx build \
+            --target test \
+            --tag industrial-intelligence:test \
+            --load \
+            .
+
+      - name: Run automated unit tests
+        run: |
+          docker run --rm industrial-intelligence:test
+
+      - name: Build Docker application image
+        run: |
+          docker buildx build \
+            --target application \
+            --tag industrial-intelligence:local \
+            --load \
+            .

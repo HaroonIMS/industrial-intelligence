@@ -1,0 +1,11 @@
+services:
+  diagnostic:
+    image: industrial-intelligence:local
+    network_mode: host
+    volumes:
+      - type: bind
+        source: ./data/raw/paderborn/extracted
+        target: /data/paderborn
+        read_only: true
+    command:
+      - /data/paderborn/KA04/N15_M07_F10_KA04_1.mat
