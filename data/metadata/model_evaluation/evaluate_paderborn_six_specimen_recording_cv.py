@@ -131,7 +131,7 @@ def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     print("=" * 80)
-    print("PADERBORN SIX-SPECIMEN RECORDING-INDEPENDENT EVALUATION")
+    print("PADERBORN FOUR-CLASS RECORDING-GROUPED CROSS-VALIDATION")
     print("=" * 80)
 
     data = load_data()
@@ -399,7 +399,7 @@ def main():
     # ========================================================
 
     metrics = pd.DataFrame([{
-        "experiment": "five_class_recording_independent",
+        "experiment": "four_class_recording_grouped_cv",
         "folds": N_SPLITS,
         "features": len(FEATURES),
         "windows": len(data),

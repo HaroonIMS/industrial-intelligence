@@ -1,0 +1,13 @@
+configuration,experiment,bearing_id,true_condition,recordings,correct
+fine_spectral_11_features,K001_KA04_to_K002_KA15,K002,Normal,20,20
+fine_spectral_11_features,K001_KA04_to_K002_KA15,KA15,Outer-race fault,20,0
+fine_spectral_11_features,K002_KA15_to_K001_KA04,K001,Normal,20,20
+fine_spectral_11_features,K002_KA15_to_K001_KA04,KA04,Outer-race fault,20,20
+original_11_features,K001_KA04_to_K002_KA15,K002,Normal,20,20
+original_11_features,K001_KA04_to_K002_KA15,KA15,Outer-race fault,20,20
+original_11_features,K002_KA15_to_K001_KA04,K001,Normal,20,0
+original_11_features,K002_KA15_to_K001_KA04,KA04,Outer-race fault,20,0
+spectral_5_features,K001_KA04_to_K002_KA15,K002,Normal,20,20
+spectral_5_features,K001_KA04_to_K002_KA15,KA15,Outer-race fault,20,0
+spectral_5_features,K002_KA15_to_K001_KA04,K001,Normal,20,20
+spectral_5_features,K002_KA15_to_K001_KA04,KA04,Outer-race fault,20,20

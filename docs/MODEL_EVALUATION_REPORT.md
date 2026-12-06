@@ -633,6 +633,73 @@ evaluation artifacts.
 - `data/metadata/model_evaluation/evaluate_paderborn_six_specimen_recording_cv.py`
 - `data/metadata/model_evaluation/six_specimen_recording_cv/`
 
+
+### Four-Class Recording-Grouped Cross-Validation
+
+**Objective**
+
+Evaluate four-class bearing-condition classification using recordings
+from six Paderborn bearing specimens.
+
+**Experimental setup**
+
+- Dataset: six-specimen Paderborn feature dataset.
+- Specimens: K001, K002, KA04, KA15, KI04, KI14.
+- Conditions: Normal, Inner-race fault, Outer-race fault, Mixed damage.
+- Recordings: 120.
+- Feature windows: 5,257.
+- Input features: 11 vibration features.
+- Model: RandomForestClassifier with 300 trees.
+- Evaluation: four-fold StratifiedGroupKFold.
+- Grouping variable: recording_id.
+- Training sample weighting: equal total weight per recording.
+- Primary evaluation unit: complete recording, using mean window
+  classification probabilities.
+
+**Results**
+
+| Metric | Result |
+|---|---:|
+| Recording accuracy | 100.00% |
+| Recording macro-F1 | 100.00% |
+| Recording balanced accuracy | 100.00% |
+| Window accuracy | 99.56% |
+| Window macro-F1 | 99.51% |
+| Window balanced accuracy | 99.57% |
+
+All 120 recordings were correctly classified in the saved
+cross-validation predictions.
+
+**Important methodological limitation**
+
+The grouping prevents windows from the same recording appearing
+in both training and testing sets. However, it does not separate
+physical bearing specimens.
+
+All six specimens appear in both training and testing in every
+fold. Consequently, this experiment evaluates unseen recordings
+from represented specimens, not generalization to previously unseen
+physical specimens.
+
+Furthermore, Inner-race fault is represented by only KI04, and
+Mixed damage is represented by only KI14. The experiment therefore
+cannot establish generalization of those two conditions to other
+physical specimens.
+
+These results are evidence of strong within-dataset recording-level
+classification performance under this particular evaluation setup.
+They do not establish broad industrial reliability or unseen-specimen
+generalization.
+
+**Reproducibility artifacts**
+
+- `data/metadata/model_evaluation/evaluate_paderborn_six_specimen_recording_cv.py`
+- `data/metadata/model_evaluation/six_specimen_recording_cv/metrics.csv`
+- `data/metadata/model_evaluation/six_specimen_recording_cv/fold_summary.csv`
+- `data/metadata/model_evaluation/six_specimen_recording_cv/recording_predictions.csv`
+- `data/metadata/model_evaluation/six_specimen_recording_cv/recording_confusion_matrix.csv`
+
+
 ### Cross-dataset evaluation
 
 - `data/metadata/model_evaluation/cross_dataset_validation.py`
@@ -655,3 +722,76 @@ evaluation artifacts.
 - `data/metadata/model_evaluation/rms_normalized_feature_ablation/`
 - `data/metadata/model_evaluation/targeted_feature_ablation/`
 
+
+## HistGradientBoosting Five-Band Spectral Ablation
+
+### Objective
+
+Investigate whether individual frequency bands influence the
+specimen-holdout performance of HistGradientBoostingClassifier (HGB).
+
+### Experimental setup
+
+- Dataset: Paderborn four-specimen, two-class subset.
+- Specimens: K001, K002, KA04, KA15.
+- Recordings: 80.
+- Accepted windows: 3,497.
+- Evaluation: two directional specimen-holdout experiments.
+- Evaluation unit: recording-level predictions obtained by aggregating
+  window-level probabilities.
+- Model: same HGB configuration and recording-level sample weighting
+  used in the preceding spectral representation comparison.
+
+### Results
+
+| Configuration | Mean accuracy | Mean macro F1 |
+|---|---:|---:|
+| All five bands | 0.750 | 0.6667 |
+| Without 0-2 kHz | 0.875 | 0.8667 |
+| Without 2-4 kHz | 0.750 | 0.6667 |
+| Without 4-7 kHz | 0.750 | 0.6667 |
+| Without 7-10 kHz | 0.500 | 0.3333 |
+| Without 10 kHz-Nyquist | 0.525 | 0.3845 |
+
+### KA15 paired prediction analysis
+
+In the K001 and KA04 training / K002 and KA15 testing direction:
+
+- With all five bands, KA15 had 0/20 correct recording predictions.
+- Without the 0-2 kHz band, KA15 had 10/20 correct predictions.
+- Mean KA15 outer-race fault probability increased from 0.1980
+  to 0.5291.
+- All 20 recording probabilities shifted toward the outer-race fault
+  class.
+- Ten predictions crossed the 0.5 classification threshold.
+
+### Interpretation
+
+Removing the 0-2 kHz band improved the average performance of this
+HGB experiment. The paired KA15 analysis showed that this improvement
+was associated with a consistent shift in predicted fault probabilities,
+although half of the KA15 recordings remained incorrectly classified.
+
+Removing the 7-10 kHz or 10 kHz-to-Nyquist band substantially degraded
+performance in the tested directions. These results suggest that the
+frequency bands have unequal influence on this model.
+
+### Limitations
+
+- Only four specimens and two holdout directions were evaluated.
+- Results may depend on the selected specimens and HGB decision boundaries.
+- Leave-one-band-out experiments do not establish independent causal
+  contributions or interactions between frequency bands.
+- Spectral associations do not establish the physical cause of bearing
+  damage.
+- These results do not establish generalization to unseen industrial
+  bearings or operating conditions.
+
+### Decision
+
+Retain the configuration without the 0-2 kHz band as an experimental
+candidate for future validation. Do not designate it as the production
+model based on this limited specimen set.
+
+The HGB spectral-band diagnostic is considered complete for the
+current four-specimen investigation.

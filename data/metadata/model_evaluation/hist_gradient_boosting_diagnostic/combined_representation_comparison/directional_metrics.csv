@@ -1,0 +1,11 @@
+recordings,accuracy,macro_f1,balanced_accuracy,configuration,experiment,feature_count
+40,1.0,1.0,1.0,original_11_features,K001_KA04_to_K002_KA15,11
+40,0.0,0.0,0.0,original_11_features,K002_KA15_to_K001_KA04,11
+40,0.5,0.3333333333333333,0.5,spectral_5_features,K001_KA04_to_K002_KA15,5
+40,1.0,1.0,1.0,spectral_5_features,K002_KA15_to_K001_KA04,5
+40,0.5,0.3333333333333333,0.5,fine_spectral_11_features,K001_KA04_to_K002_KA15,11
+40,1.0,1.0,1.0,fine_spectral_11_features,K002_KA15_to_K001_KA04,11
+40,0.65,0.6011396011396011,0.65,original_plus_spectral_16_features,K001_KA04_to_K002_KA15,16
+40,0.0,0.0,0.0,original_plus_spectral_16_features,K002_KA15_to_K001_KA04,16
+40,0.5,0.3333333333333333,0.5,original_plus_fine_spectral_22_features,K001_KA04_to_K002_KA15,22
+40,0.0,0.0,0.0,original_plus_fine_spectral_22_features,K002_KA15_to_K001_KA04,22

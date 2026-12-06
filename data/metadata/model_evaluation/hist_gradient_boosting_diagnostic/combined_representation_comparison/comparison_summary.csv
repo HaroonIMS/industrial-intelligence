@@ -1,0 +1,6 @@
+configuration,mean_accuracy,mean_macro_f1,mean_balanced_accuracy,directions
+fine_spectral_11_features,0.75,0.6666666666666666,0.75,2
+original_11_features,0.5,0.5,0.5,2
+original_plus_fine_spectral_22_features,0.25,0.16666666666666666,0.25,2
+original_plus_spectral_16_features,0.325,0.30056980056980054,0.325,2
+spectral_5_features,0.75,0.6666666666666666,0.75,2

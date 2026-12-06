@@ -1,0 +1,25 @@
+configuration,experiment,bearing_id,true_condition,recordings,correct
+all_five_bands,K001_KA04_to_K002_KA15,K002,Normal,20,20
+all_five_bands,K001_KA04_to_K002_KA15,KA15,Outer-race fault,20,0
+all_five_bands,K002_KA15_to_K001_KA04,K001,Normal,20,20
+all_five_bands,K002_KA15_to_K001_KA04,KA04,Outer-race fault,20,20
+without_0_2_khz,K001_KA04_to_K002_KA15,K002,Normal,20,20
+without_0_2_khz,K001_KA04_to_K002_KA15,KA15,Outer-race fault,20,10
+without_0_2_khz,K002_KA15_to_K001_KA04,K001,Normal,20,20
+without_0_2_khz,K002_KA15_to_K001_KA04,KA04,Outer-race fault,20,20
+without_10_khz_nyquist,K001_KA04_to_K002_KA15,K002,Normal,20,20
+without_10_khz_nyquist,K001_KA04_to_K002_KA15,KA15,Outer-race fault,20,2
+without_10_khz_nyquist,K002_KA15_to_K001_KA04,K001,Normal,20,20
+without_10_khz_nyquist,K002_KA15_to_K001_KA04,KA04,Outer-race fault,20,0
+without_2_4_khz,K001_KA04_to_K002_KA15,K002,Normal,20,20
+without_2_4_khz,K001_KA04_to_K002_KA15,KA15,Outer-race fault,20,0
+without_2_4_khz,K002_KA15_to_K001_KA04,K001,Normal,20,20
+without_2_4_khz,K002_KA15_to_K001_KA04,KA04,Outer-race fault,20,20
+without_4_7_khz,K001_KA04_to_K002_KA15,K002,Normal,20,20
+without_4_7_khz,K001_KA04_to_K002_KA15,KA15,Outer-race fault,20,0
+without_4_7_khz,K002_KA15_to_K001_KA04,K001,Normal,20,20
+without_4_7_khz,K002_KA15_to_K001_KA04,KA04,Outer-race fault,20,20
+without_7_10_khz,K001_KA04_to_K002_KA15,K002,Normal,20,20
+without_7_10_khz,K001_KA04_to_K002_KA15,KA15,Outer-race fault,20,0
+without_7_10_khz,K002_KA15_to_K001_KA04,K001,Normal,20,20
+without_7_10_khz,K002_KA15_to_K001_KA04,KA04,Outer-race fault,20,0
