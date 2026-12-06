@@ -1,0 +1,3 @@
+experiment,features,training_dataset,test_dataset,training_windows,training_recordings,test_windows,test_recordings,window_accuracy,window_macro_f1,window_balanced_accuracy,recording_accuracy,recording_macro_f1,recording_balanced_accuracy
+full_11_features,11,CWRU,Paderborn,2596,12,2605,60,0.6706333973128599,0.5557285015949306,0.6636259977194983,0.6666666666666666,0.5555555555555555,0.6666666666666666
+reduced_10_features,10,CWRU,Paderborn,2596,12,2605,60,0.39692898272552785,0.27661191307045824,0.3926263778031167,0.3333333333333333,0.16666666666666666,0.3333333333333333

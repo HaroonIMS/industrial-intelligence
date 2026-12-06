@@ -1,0 +1,25 @@
+configuration,bearing_id,true_condition,recordings,correct
+all_normalized,K001,Normal,20,20
+all_normalized,K002,Normal,20,20
+all_normalized,KA04,Outer-race fault,20,20
+all_normalized,KA15,Outer-race fault,20,20
+shape_spectral_only,K001,Normal,20,20
+shape_spectral_only,K002,Normal,20,20
+shape_spectral_only,KA04,Outer-race fault,20,20
+shape_spectral_only,KA15,Outer-race fault,20,20
+without_mean,K001,Normal,20,20
+without_mean,K002,Normal,20,20
+without_mean,KA04,Outer-race fault,20,20
+without_mean,KA15,Outer-race fault,20,20
+without_peak_features,K001,Normal,20,20
+without_peak_features,K002,Normal,20,20
+without_peak_features,KA04,Outer-race fault,20,20
+without_peak_features,KA15,Outer-race fault,20,20
+without_skewness_kurtosis,K001,Normal,20,20
+without_skewness_kurtosis,K002,Normal,20,20
+without_skewness_kurtosis,KA04,Outer-race fault,20,20
+without_skewness_kurtosis,KA15,Outer-race fault,20,20
+without_spectral,K001,Normal,20,20
+without_spectral,K002,Normal,20,20
+without_spectral,KA04,Outer-race fault,20,20
+without_spectral,KA15,Outer-race fault,20,20

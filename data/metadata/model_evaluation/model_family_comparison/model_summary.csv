@@ -1,0 +1,5 @@
+model,mean_accuracy,mean_macro_f1,mean_balanced_accuracy,directions
+extra_trees,1.0,1.0,1.0,2
+hist_gradient_boosting,0.5,0.5,0.5,2
+logistic_regression,1.0,1.0,1.0,2
+random_forest,1.0,1.0,1.0,2

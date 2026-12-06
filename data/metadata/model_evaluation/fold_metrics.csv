@@ -1,0 +1,9 @@
+experiment,fold,accuracy,macro_f1,balanced_accuracy,recording_balanced_accuracy
+full_11_features,1,1.0,1.0,1.0,1.0
+full_11_features,2,1.0,1.0,1.0,1.0
+full_11_features,3,1.0,1.0,1.0,1.0
+full_11_features,4,1.0,1.0,1.0,1.0
+reduced_10_features,1,1.0,1.0,1.0,1.0
+reduced_10_features,2,1.0,1.0,1.0,1.0
+reduced_10_features,3,1.0,1.0,1.0,1.0
+reduced_10_features,4,1.0,1.0,1.0,1.0

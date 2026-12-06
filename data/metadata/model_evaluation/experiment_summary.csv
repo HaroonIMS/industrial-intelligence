@@ -1,0 +1,3 @@
+experiment,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,balanced_accuracy_mean,balanced_accuracy_std,recording_balanced_accuracy_mean,recording_balanced_accuracy_std
+full_11_features,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0
+reduced_10_features,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0

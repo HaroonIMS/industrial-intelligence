@@ -1,0 +1,4 @@
+,predicted_Normal,predicted_Inner-race fault,predicted_Outer-race fault
+actual_Normal,0,0,20
+actual_Inner-race fault,0,0,20
+actual_Outer-race fault,0,0,20

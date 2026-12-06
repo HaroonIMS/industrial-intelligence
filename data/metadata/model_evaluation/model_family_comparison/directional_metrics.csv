@@ -1,0 +1,9 @@
+recordings,accuracy,macro_f1,balanced_accuracy,model,experiment,feature_count
+40,1.0,1.0,1.0,random_forest,K001_KA04_to_K002_KA15,11
+40,1.0,1.0,1.0,random_forest,K002_KA15_to_K001_KA04,11
+40,1.0,1.0,1.0,extra_trees,K001_KA04_to_K002_KA15,11
+40,1.0,1.0,1.0,extra_trees,K002_KA15_to_K001_KA04,11
+40,1.0,1.0,1.0,hist_gradient_boosting,K001_KA04_to_K002_KA15,11
+40,0.0,0.0,0.0,hist_gradient_boosting,K002_KA15_to_K001_KA04,11
+40,1.0,1.0,1.0,logistic_regression,K001_KA04_to_K002_KA15,11
+40,1.0,1.0,1.0,logistic_regression,K002_KA15_to_K001_KA04,11

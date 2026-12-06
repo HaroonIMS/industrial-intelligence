@@ -1,0 +1,181 @@
+feature_group,recording_id,true_condition,predicted_condition,windows
+time_domain,N15_M07_F10_K001_1,Normal,Outer-race fault,45
+time_domain,N15_M07_F10_K001_10,Normal,Outer-race fault,40
+time_domain,N15_M07_F10_K001_11,Normal,Outer-race fault,45
+time_domain,N15_M07_F10_K001_12,Normal,Outer-race fault,38
+time_domain,N15_M07_F10_K001_13,Normal,Outer-race fault,43
+time_domain,N15_M07_F10_K001_14,Normal,Outer-race fault,40
+time_domain,N15_M07_F10_K001_15,Normal,Outer-race fault,41
+time_domain,N15_M07_F10_K001_16,Normal,Outer-race fault,41
+time_domain,N15_M07_F10_K001_17,Normal,Outer-race fault,38
+time_domain,N15_M07_F10_K001_18,Normal,Outer-race fault,39
+time_domain,N15_M07_F10_K001_19,Normal,Outer-race fault,45
+time_domain,N15_M07_F10_K001_2,Normal,Outer-race fault,45
+time_domain,N15_M07_F10_K001_20,Normal,Outer-race fault,39
+time_domain,N15_M07_F10_K001_3,Normal,Outer-race fault,43
+time_domain,N15_M07_F10_K001_4,Normal,Outer-race fault,45
+time_domain,N15_M07_F10_K001_5,Normal,Outer-race fault,45
+time_domain,N15_M07_F10_K001_6,Normal,Outer-race fault,45
+time_domain,N15_M07_F10_K001_7,Normal,Outer-race fault,45
+time_domain,N15_M07_F10_K001_8,Normal,Outer-race fault,43
+time_domain,N15_M07_F10_K001_9,Normal,Outer-race fault,45
+time_domain,N15_M07_F10_KA04_1,Outer-race fault,Outer-race fault,43
+time_domain,N15_M07_F10_KA04_10,Outer-race fault,Outer-race fault,45
+time_domain,N15_M07_F10_KA04_11,Outer-race fault,Outer-race fault,44
+time_domain,N15_M07_F10_KA04_12,Outer-race fault,Outer-race fault,45
+time_domain,N15_M07_F10_KA04_13,Outer-race fault,Outer-race fault,45
+time_domain,N15_M07_F10_KA04_14,Outer-race fault,Outer-race fault,44
+time_domain,N15_M07_F10_KA04_15,Outer-race fault,Outer-race fault,43
+time_domain,N15_M07_F10_KA04_16,Outer-race fault,Outer-race fault,43
+time_domain,N15_M07_F10_KA04_17,Outer-race fault,Outer-race fault,45
+time_domain,N15_M07_F10_KA04_18,Outer-race fault,Outer-race fault,45
+time_domain,N15_M07_F10_KA04_19,Outer-race fault,Outer-race fault,45
+time_domain,N15_M07_F10_KA04_2,Outer-race fault,Outer-race fault,42
+time_domain,N15_M07_F10_KA04_20,Outer-race fault,Outer-race fault,45
+time_domain,N15_M07_F10_KA04_3,Outer-race fault,Outer-race fault,41
+time_domain,N15_M07_F10_KA04_4,Outer-race fault,Outer-race fault,43
+time_domain,N15_M07_F10_KA04_5,Outer-race fault,Outer-race fault,45
+time_domain,N15_M07_F10_KA04_6,Outer-race fault,Outer-race fault,44
+time_domain,N15_M07_F10_KA04_7,Outer-race fault,Outer-race fault,43
+time_domain,N15_M07_F10_KA04_8,Outer-race fault,Outer-race fault,43
+time_domain,N15_M07_F10_KA04_9,Outer-race fault,Outer-race fault,45
+time_domain,N15_M07_F10_KI04_1,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_10,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_11,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_12,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_13,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_14,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_15,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_16,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_17,Inner-race fault,Inner-race fault,40
+time_domain,N15_M07_F10_KI04_18,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_19,Inner-race fault,Inner-race fault,43
+time_domain,N15_M07_F10_KI04_2,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_20,Inner-race fault,Inner-race fault,41
+time_domain,N15_M07_F10_KI04_3,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_4,Inner-race fault,Inner-race fault,42
+time_domain,N15_M07_F10_KI04_5,Inner-race fault,Inner-race fault,43
+time_domain,N15_M07_F10_KI04_6,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_7,Inner-race fault,Inner-race fault,45
+time_domain,N15_M07_F10_KI04_8,Inner-race fault,Inner-race fault,38
+time_domain,N15_M07_F10_KI04_9,Inner-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_K001_1,Normal,Outer-race fault,45
+common_band_spectral,N15_M07_F10_K001_10,Normal,Outer-race fault,40
+common_band_spectral,N15_M07_F10_K001_11,Normal,Outer-race fault,45
+common_band_spectral,N15_M07_F10_K001_12,Normal,Outer-race fault,38
+common_band_spectral,N15_M07_F10_K001_13,Normal,Outer-race fault,43
+common_band_spectral,N15_M07_F10_K001_14,Normal,Outer-race fault,40
+common_band_spectral,N15_M07_F10_K001_15,Normal,Outer-race fault,41
+common_band_spectral,N15_M07_F10_K001_16,Normal,Outer-race fault,41
+common_band_spectral,N15_M07_F10_K001_17,Normal,Outer-race fault,38
+common_band_spectral,N15_M07_F10_K001_18,Normal,Outer-race fault,39
+common_band_spectral,N15_M07_F10_K001_19,Normal,Outer-race fault,45
+common_band_spectral,N15_M07_F10_K001_2,Normal,Outer-race fault,45
+common_band_spectral,N15_M07_F10_K001_20,Normal,Outer-race fault,39
+common_band_spectral,N15_M07_F10_K001_3,Normal,Outer-race fault,43
+common_band_spectral,N15_M07_F10_K001_4,Normal,Outer-race fault,45
+common_band_spectral,N15_M07_F10_K001_5,Normal,Outer-race fault,45
+common_band_spectral,N15_M07_F10_K001_6,Normal,Outer-race fault,45
+common_band_spectral,N15_M07_F10_K001_7,Normal,Outer-race fault,45
+common_band_spectral,N15_M07_F10_K001_8,Normal,Outer-race fault,43
+common_band_spectral,N15_M07_F10_K001_9,Normal,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KA04_1,Outer-race fault,Inner-race fault,43
+common_band_spectral,N15_M07_F10_KA04_10,Outer-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_KA04_11,Outer-race fault,Inner-race fault,44
+common_band_spectral,N15_M07_F10_KA04_12,Outer-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_KA04_13,Outer-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_KA04_14,Outer-race fault,Inner-race fault,44
+common_band_spectral,N15_M07_F10_KA04_15,Outer-race fault,Inner-race fault,43
+common_band_spectral,N15_M07_F10_KA04_16,Outer-race fault,Inner-race fault,43
+common_band_spectral,N15_M07_F10_KA04_17,Outer-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_KA04_18,Outer-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_KA04_19,Outer-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_KA04_2,Outer-race fault,Inner-race fault,42
+common_band_spectral,N15_M07_F10_KA04_20,Outer-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_KA04_3,Outer-race fault,Inner-race fault,41
+common_band_spectral,N15_M07_F10_KA04_4,Outer-race fault,Inner-race fault,43
+common_band_spectral,N15_M07_F10_KA04_5,Outer-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_KA04_6,Outer-race fault,Inner-race fault,44
+common_band_spectral,N15_M07_F10_KA04_7,Outer-race fault,Inner-race fault,43
+common_band_spectral,N15_M07_F10_KA04_8,Outer-race fault,Inner-race fault,43
+common_band_spectral,N15_M07_F10_KA04_9,Outer-race fault,Inner-race fault,45
+common_band_spectral,N15_M07_F10_KI04_1,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_10,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_11,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_12,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_13,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_14,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_15,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_16,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_17,Inner-race fault,Outer-race fault,40
+common_band_spectral,N15_M07_F10_KI04_18,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_19,Inner-race fault,Outer-race fault,43
+common_band_spectral,N15_M07_F10_KI04_2,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_20,Inner-race fault,Outer-race fault,41
+common_band_spectral,N15_M07_F10_KI04_3,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_4,Inner-race fault,Outer-race fault,42
+common_band_spectral,N15_M07_F10_KI04_5,Inner-race fault,Outer-race fault,43
+common_band_spectral,N15_M07_F10_KI04_6,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_7,Inner-race fault,Outer-race fault,45
+common_band_spectral,N15_M07_F10_KI04_8,Inner-race fault,Outer-race fault,38
+common_band_spectral,N15_M07_F10_KI04_9,Inner-race fault,Outer-race fault,45
+combined,N15_M07_F10_K001_1,Normal,Outer-race fault,45
+combined,N15_M07_F10_K001_10,Normal,Outer-race fault,40
+combined,N15_M07_F10_K001_11,Normal,Outer-race fault,45
+combined,N15_M07_F10_K001_12,Normal,Outer-race fault,38
+combined,N15_M07_F10_K001_13,Normal,Outer-race fault,43
+combined,N15_M07_F10_K001_14,Normal,Outer-race fault,40
+combined,N15_M07_F10_K001_15,Normal,Outer-race fault,41
+combined,N15_M07_F10_K001_16,Normal,Outer-race fault,41
+combined,N15_M07_F10_K001_17,Normal,Outer-race fault,38
+combined,N15_M07_F10_K001_18,Normal,Outer-race fault,39
+combined,N15_M07_F10_K001_19,Normal,Outer-race fault,45
+combined,N15_M07_F10_K001_2,Normal,Outer-race fault,45
+combined,N15_M07_F10_K001_20,Normal,Outer-race fault,39
+combined,N15_M07_F10_K001_3,Normal,Outer-race fault,43
+combined,N15_M07_F10_K001_4,Normal,Outer-race fault,45
+combined,N15_M07_F10_K001_5,Normal,Outer-race fault,45
+combined,N15_M07_F10_K001_6,Normal,Outer-race fault,45
+combined,N15_M07_F10_K001_7,Normal,Outer-race fault,45
+combined,N15_M07_F10_K001_8,Normal,Outer-race fault,43
+combined,N15_M07_F10_K001_9,Normal,Outer-race fault,45
+combined,N15_M07_F10_KA04_1,Outer-race fault,Outer-race fault,43
+combined,N15_M07_F10_KA04_10,Outer-race fault,Outer-race fault,45
+combined,N15_M07_F10_KA04_11,Outer-race fault,Outer-race fault,44
+combined,N15_M07_F10_KA04_12,Outer-race fault,Outer-race fault,45
+combined,N15_M07_F10_KA04_13,Outer-race fault,Outer-race fault,45
+combined,N15_M07_F10_KA04_14,Outer-race fault,Outer-race fault,44
+combined,N15_M07_F10_KA04_15,Outer-race fault,Outer-race fault,43
+combined,N15_M07_F10_KA04_16,Outer-race fault,Outer-race fault,43
+combined,N15_M07_F10_KA04_17,Outer-race fault,Outer-race fault,45
+combined,N15_M07_F10_KA04_18,Outer-race fault,Outer-race fault,45
+combined,N15_M07_F10_KA04_19,Outer-race fault,Outer-race fault,45
+combined,N15_M07_F10_KA04_2,Outer-race fault,Outer-race fault,42
+combined,N15_M07_F10_KA04_20,Outer-race fault,Outer-race fault,45
+combined,N15_M07_F10_KA04_3,Outer-race fault,Outer-race fault,41
+combined,N15_M07_F10_KA04_4,Outer-race fault,Outer-race fault,43
+combined,N15_M07_F10_KA04_5,Outer-race fault,Outer-race fault,45
+combined,N15_M07_F10_KA04_6,Outer-race fault,Outer-race fault,44
+combined,N15_M07_F10_KA04_7,Outer-race fault,Outer-race fault,43
+combined,N15_M07_F10_KA04_8,Outer-race fault,Outer-race fault,43
+combined,N15_M07_F10_KA04_9,Outer-race fault,Outer-race fault,45
+combined,N15_M07_F10_KI04_1,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_10,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_11,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_12,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_13,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_14,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_15,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_16,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_17,Inner-race fault,Inner-race fault,40
+combined,N15_M07_F10_KI04_18,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_19,Inner-race fault,Inner-race fault,43
+combined,N15_M07_F10_KI04_2,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_20,Inner-race fault,Inner-race fault,41
+combined,N15_M07_F10_KI04_3,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_4,Inner-race fault,Inner-race fault,42
+combined,N15_M07_F10_KI04_5,Inner-race fault,Inner-race fault,43
+combined,N15_M07_F10_KI04_6,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_7,Inner-race fault,Inner-race fault,45
+combined,N15_M07_F10_KI04_8,Inner-race fault,Inner-race fault,38
+combined,N15_M07_F10_KI04_9,Inner-race fault,Inner-race fault,45

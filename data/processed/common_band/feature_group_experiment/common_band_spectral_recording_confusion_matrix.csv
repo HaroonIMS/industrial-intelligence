@@ -1,0 +1,4 @@
+,Normal,Inner-race fault,Outer-race fault
+Normal,0,0,20
+Inner-race fault,0,0,20
+Outer-race fault,0,20,0

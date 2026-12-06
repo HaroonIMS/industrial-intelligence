@@ -1,0 +1,121 @@
+recording_id,bearing_id,true_condition,predicted_condition,fold,windows
+N15_M07_F10_K001_1,K001,Normal,Normal,1,45
+N15_M07_F10_K001_10,K001,Normal,Normal,3,40
+N15_M07_F10_K001_11,K001,Normal,Normal,3,45
+N15_M07_F10_K001_12,K001,Normal,Normal,2,38
+N15_M07_F10_K001_13,K001,Normal,Normal,4,43
+N15_M07_F10_K001_14,K001,Normal,Normal,4,40
+N15_M07_F10_K001_15,K001,Normal,Normal,2,41
+N15_M07_F10_K001_16,K001,Normal,Normal,1,41
+N15_M07_F10_K001_17,K001,Normal,Normal,1,38
+N15_M07_F10_K001_18,K001,Normal,Normal,3,39
+N15_M07_F10_K001_19,K001,Normal,Normal,1,45
+N15_M07_F10_K001_2,K001,Normal,Normal,2,45
+N15_M07_F10_K001_20,K001,Normal,Normal,4,39
+N15_M07_F10_K001_3,K001,Normal,Normal,3,43
+N15_M07_F10_K001_4,K001,Normal,Normal,2,45
+N15_M07_F10_K001_5,K001,Normal,Normal,2,45
+N15_M07_F10_K001_6,K001,Normal,Normal,3,45
+N15_M07_F10_K001_7,K001,Normal,Normal,3,45
+N15_M07_F10_K001_8,K001,Normal,Normal,3,43
+N15_M07_F10_K001_9,K001,Normal,Normal,2,45
+N15_M07_F10_K002_1,K002,Normal,Normal,4,45
+N15_M07_F10_K002_10,K002,Normal,Normal,2,45
+N15_M07_F10_K002_11,K002,Normal,Normal,1,44
+N15_M07_F10_K002_12,K002,Normal,Normal,1,45
+N15_M07_F10_K002_13,K002,Normal,Normal,3,45
+N15_M07_F10_K002_14,K002,Normal,Normal,1,45
+N15_M07_F10_K002_15,K002,Normal,Normal,3,45
+N15_M07_F10_K002_16,K002,Normal,Normal,1,45
+N15_M07_F10_K002_17,K002,Normal,Normal,2,45
+N15_M07_F10_K002_18,K002,Normal,Normal,1,44
+N15_M07_F10_K002_19,K002,Normal,Normal,4,45
+N15_M07_F10_K002_2,K002,Normal,Normal,2,43
+N15_M07_F10_K002_20,K002,Normal,Normal,4,44
+N15_M07_F10_K002_3,K002,Normal,Normal,1,41
+N15_M07_F10_K002_4,K002,Normal,Normal,4,45
+N15_M07_F10_K002_5,K002,Normal,Normal,4,43
+N15_M07_F10_K002_6,K002,Normal,Normal,4,45
+N15_M07_F10_K002_7,K002,Normal,Normal,2,42
+N15_M07_F10_K002_8,K002,Normal,Normal,3,44
+N15_M07_F10_K002_9,K002,Normal,Normal,4,45
+N15_M07_F10_KA04_1,KA04,Outer-race fault,Outer-race fault,3,43
+N15_M07_F10_KA04_10,KA04,Outer-race fault,Outer-race fault,1,45
+N15_M07_F10_KA04_11,KA04,Outer-race fault,Outer-race fault,4,44
+N15_M07_F10_KA04_12,KA04,Outer-race fault,Outer-race fault,2,45
+N15_M07_F10_KA04_13,KA04,Outer-race fault,Outer-race fault,1,45
+N15_M07_F10_KA04_14,KA04,Outer-race fault,Outer-race fault,3,44
+N15_M07_F10_KA04_15,KA04,Outer-race fault,Outer-race fault,1,43
+N15_M07_F10_KA04_16,KA04,Outer-race fault,Outer-race fault,4,43
+N15_M07_F10_KA04_17,KA04,Outer-race fault,Outer-race fault,4,45
+N15_M07_F10_KA04_18,KA04,Outer-race fault,Outer-race fault,2,45
+N15_M07_F10_KA04_19,KA04,Outer-race fault,Outer-race fault,2,45
+N15_M07_F10_KA04_2,KA04,Outer-race fault,Outer-race fault,1,42
+N15_M07_F10_KA04_20,KA04,Outer-race fault,Outer-race fault,1,45
+N15_M07_F10_KA04_3,KA04,Outer-race fault,Outer-race fault,2,41
+N15_M07_F10_KA04_4,KA04,Outer-race fault,Outer-race fault,2,43
+N15_M07_F10_KA04_5,KA04,Outer-race fault,Outer-race fault,2,45
+N15_M07_F10_KA04_6,KA04,Outer-race fault,Outer-race fault,3,44
+N15_M07_F10_KA04_7,KA04,Outer-race fault,Outer-race fault,2,43
+N15_M07_F10_KA04_8,KA04,Outer-race fault,Outer-race fault,3,43
+N15_M07_F10_KA04_9,KA04,Outer-race fault,Outer-race fault,2,45
+N15_M07_F10_KA15_1,KA15,Outer-race fault,Outer-race fault,2,44
+N15_M07_F10_KA15_10,KA15,Outer-race fault,Outer-race fault,3,45
+N15_M07_F10_KA15_11,KA15,Outer-race fault,Outer-race fault,4,43
+N15_M07_F10_KA15_12,KA15,Outer-race fault,Outer-race fault,1,44
+N15_M07_F10_KA15_13,KA15,Outer-race fault,Outer-race fault,3,44
+N15_M07_F10_KA15_14,KA15,Outer-race fault,Outer-race fault,3,45
+N15_M07_F10_KA15_15,KA15,Outer-race fault,Outer-race fault,1,45
+N15_M07_F10_KA15_16,KA15,Outer-race fault,Outer-race fault,3,42
+N15_M07_F10_KA15_17,KA15,Outer-race fault,Outer-race fault,1,45
+N15_M07_F10_KA15_18,KA15,Outer-race fault,Outer-race fault,3,45
+N15_M07_F10_KA15_19,KA15,Outer-race fault,Outer-race fault,1,44
+N15_M07_F10_KA15_2,KA15,Outer-race fault,Outer-race fault,4,43
+N15_M07_F10_KA15_20,KA15,Outer-race fault,Outer-race fault,3,45
+N15_M07_F10_KA15_3,KA15,Outer-race fault,Outer-race fault,4,45
+N15_M07_F10_KA15_4,KA15,Outer-race fault,Outer-race fault,4,45
+N15_M07_F10_KA15_5,KA15,Outer-race fault,Outer-race fault,1,43
+N15_M07_F10_KA15_6,KA15,Outer-race fault,Outer-race fault,2,44
+N15_M07_F10_KA15_7,KA15,Outer-race fault,Outer-race fault,4,45
+N15_M07_F10_KA15_8,KA15,Outer-race fault,Outer-race fault,4,45
+N15_M07_F10_KA15_9,KA15,Outer-race fault,Outer-race fault,4,43
+N15_M07_F10_KI04_1,KI04,Inner-race fault,Inner-race fault,2,45
+N15_M07_F10_KI04_10,KI04,Inner-race fault,Inner-race fault,4,45
+N15_M07_F10_KI04_11,KI04,Inner-race fault,Inner-race fault,4,45
+N15_M07_F10_KI04_12,KI04,Inner-race fault,Inner-race fault,1,45
+N15_M07_F10_KI04_13,KI04,Inner-race fault,Inner-race fault,4,45
+N15_M07_F10_KI04_14,KI04,Inner-race fault,Inner-race fault,3,45
+N15_M07_F10_KI04_15,KI04,Inner-race fault,Inner-race fault,3,45
+N15_M07_F10_KI04_16,KI04,Inner-race fault,Inner-race fault,2,45
+N15_M07_F10_KI04_17,KI04,Inner-race fault,Inner-race fault,3,40
+N15_M07_F10_KI04_18,KI04,Inner-race fault,Inner-race fault,4,45
+N15_M07_F10_KI04_19,KI04,Inner-race fault,Inner-race fault,2,43
+N15_M07_F10_KI04_2,KI04,Inner-race fault,Inner-race fault,3,45
+N15_M07_F10_KI04_20,KI04,Inner-race fault,Inner-race fault,2,41
+N15_M07_F10_KI04_3,KI04,Inner-race fault,Inner-race fault,1,45
+N15_M07_F10_KI04_4,KI04,Inner-race fault,Inner-race fault,1,42
+N15_M07_F10_KI04_5,KI04,Inner-race fault,Inner-race fault,1,43
+N15_M07_F10_KI04_6,KI04,Inner-race fault,Inner-race fault,2,45
+N15_M07_F10_KI04_7,KI04,Inner-race fault,Inner-race fault,1,45
+N15_M07_F10_KI04_8,KI04,Inner-race fault,Inner-race fault,4,38
+N15_M07_F10_KI04_9,KI04,Inner-race fault,Inner-race fault,3,45
+N15_M07_F10_KI14_1,KI14,Mixed damage,Mixed damage,1,44
+N15_M07_F10_KI14_10,KI14,Mixed damage,Mixed damage,3,42
+N15_M07_F10_KI14_11,KI14,Mixed damage,Mixed damage,3,45
+N15_M07_F10_KI14_12,KI14,Mixed damage,Mixed damage,2,45
+N15_M07_F10_KI14_13,KI14,Mixed damage,Mixed damage,2,45
+N15_M07_F10_KI14_14,KI14,Mixed damage,Mixed damage,4,45
+N15_M07_F10_KI14_15,KI14,Mixed damage,Mixed damage,2,43
+N15_M07_F10_KI14_16,KI14,Mixed damage,Mixed damage,2,44
+N15_M07_F10_KI14_17,KI14,Mixed damage,Mixed damage,1,45
+N15_M07_F10_KI14_18,KI14,Mixed damage,Mixed damage,4,42
+N15_M07_F10_KI14_19,KI14,Mixed damage,Mixed damage,4,44
+N15_M07_F10_KI14_2,KI14,Mixed damage,Mixed damage,1,45
+N15_M07_F10_KI14_20,KI14,Mixed damage,Mixed damage,3,44
+N15_M07_F10_KI14_3,KI14,Mixed damage,Mixed damage,4,44
+N15_M07_F10_KI14_4,KI14,Mixed damage,Mixed damage,1,42
+N15_M07_F10_KI14_5,KI14,Mixed damage,Mixed damage,3,45
+N15_M07_F10_KI14_6,KI14,Mixed damage,Mixed damage,3,45
+N15_M07_F10_KI14_7,KI14,Mixed damage,Mixed damage,4,45
+N15_M07_F10_KI14_8,KI14,Mixed damage,Mixed damage,2,44
+N15_M07_F10_KI14_9,KI14,Mixed damage,Mixed damage,1,45

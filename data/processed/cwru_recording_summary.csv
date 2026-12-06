@@ -1,0 +1,17 @@
+recording_id,condition,motor_load_hp,samples,windows,motor_rpm
+97,Normal,0,243938,237,1796.0
+98,Normal,1,483903,471,
+99,Normal,2,485063,472,
+100,Normal,3,485643,473,1725.0
+105,Inner-race fault,0,121265,117,1797.0
+106,Inner-race fault,1,121991,118,1772.0
+107,Inner-race fault,2,122136,118,1748.0
+108,Inner-race fault,3,122917,119,1721.0
+118,Ball fault,0,122571,118,1796.0
+119,Ball fault,1,121410,117,1772.0
+120,Ball fault,2,121556,117,1748.0
+121,Ball fault,3,121556,117,1722.0
+130,Outer-race fault,0,121991,118,1796.0
+131,Outer-race fault,1,122426,118,1773.0
+132,Outer-race fault,2,121410,117,1750.0
+133,Outer-race fault,3,122571,118,1725.0

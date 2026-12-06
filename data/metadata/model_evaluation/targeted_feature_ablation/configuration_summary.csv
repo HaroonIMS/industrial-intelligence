@@ -1,0 +1,7 @@
+configuration,mean_recording_accuracy,mean_macro_f1,mean_balanced_accuracy,directions
+all_normalized,1.0,1.0,1.0,2
+shape_spectral_only,1.0,1.0,1.0,2
+without_mean,1.0,1.0,1.0,2
+without_peak_features,1.0,1.0,1.0,2
+without_skewness_kurtosis,1.0,1.0,1.0,2
+without_spectral,1.0,1.0,1.0,2

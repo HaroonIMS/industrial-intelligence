@@ -1,0 +1,17 @@
+model,bearing_id,true_condition,recordings,correct
+extra_trees,K001,Normal,20,20
+extra_trees,K002,Normal,20,20
+extra_trees,KA04,Outer-race fault,20,20
+extra_trees,KA15,Outer-race fault,20,20
+hist_gradient_boosting,K001,Normal,20,0
+hist_gradient_boosting,K002,Normal,20,20
+hist_gradient_boosting,KA04,Outer-race fault,20,0
+hist_gradient_boosting,KA15,Outer-race fault,20,20
+logistic_regression,K001,Normal,20,20
+logistic_regression,K002,Normal,20,20
+logistic_regression,KA04,Outer-race fault,20,20
+logistic_regression,KA15,Outer-race fault,20,20
+random_forest,K001,Normal,20,20
+random_forest,K002,Normal,20,20
+random_forest,KA04,Outer-race fault,20,20
+random_forest,KA15,Outer-race fault,20,20

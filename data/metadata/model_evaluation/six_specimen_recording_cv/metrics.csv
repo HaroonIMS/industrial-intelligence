@@ -1,0 +1,2 @@
+experiment,folds,features,windows,recordings,specimens,window_accuracy,window_macro_f1,window_balanced_accuracy,recording_accuracy,recording_macro_f1,recording_balanced_accuracy
+five_class_recording_independent,4,11,5257,120,6,0.9956248811108998,0.9951247170075932,0.9957479724857088,1.0,1.0,1.0

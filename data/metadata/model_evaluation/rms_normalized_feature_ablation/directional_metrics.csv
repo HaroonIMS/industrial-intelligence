@@ -1,0 +1,9 @@
+recordings,accuracy,macro_f1,balanced_accuracy,configuration,experiment,feature_count
+40,1.0,1.0,1.0,all_11_normalized,K001_KA04_to_K002_KA15,11
+40,1.0,1.0,1.0,all_11_normalized,K002_KA15_to_K001_KA04,11
+40,1.0,1.0,1.0,amplitude_only,K001_KA04_to_K002_KA15,5
+40,1.0,1.0,1.0,amplitude_only,K002_KA15_to_K001_KA04,5
+40,1.0,1.0,1.0,shape_spectral_only,K001_KA04_to_K002_KA15,6
+40,1.0,1.0,1.0,shape_spectral_only,K002_KA15_to_K001_KA04,6
+40,1.0,1.0,1.0,normalized_amplitude_without_std_rms,K001_KA04_to_K002_KA15,9
+40,1.0,1.0,1.0,normalized_amplitude_without_std_rms,K002_KA15_to_K001_KA04,9

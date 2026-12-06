@@ -1,0 +1,49 @@
+feature_group,recording_id,true_condition,predicted_condition,windows
+time_domain,100,Normal,Normal,473
+time_domain,105,Inner-race fault,Inner-race fault,117
+time_domain,106,Inner-race fault,Inner-race fault,118
+time_domain,107,Inner-race fault,Inner-race fault,118
+time_domain,108,Inner-race fault,Inner-race fault,119
+time_domain,118,Ball fault,Ball fault,118
+time_domain,119,Ball fault,Ball fault,117
+time_domain,120,Ball fault,Ball fault,117
+time_domain,121,Ball fault,Ball fault,117
+time_domain,130,Outer-race fault,Outer-race fault,118
+time_domain,131,Outer-race fault,Outer-race fault,118
+time_domain,132,Outer-race fault,Outer-race fault,117
+time_domain,133,Outer-race fault,Outer-race fault,118
+time_domain,97,Normal,Normal,237
+time_domain,98,Normal,Normal,471
+time_domain,99,Normal,Normal,472
+common_band_spectral,100,Normal,Normal,473
+common_band_spectral,105,Inner-race fault,Inner-race fault,117
+common_band_spectral,106,Inner-race fault,Inner-race fault,118
+common_band_spectral,107,Inner-race fault,Inner-race fault,118
+common_band_spectral,108,Inner-race fault,Inner-race fault,119
+common_band_spectral,118,Ball fault,Ball fault,118
+common_band_spectral,119,Ball fault,Ball fault,117
+common_band_spectral,120,Ball fault,Ball fault,117
+common_band_spectral,121,Ball fault,Ball fault,117
+common_band_spectral,130,Outer-race fault,Outer-race fault,118
+common_band_spectral,131,Outer-race fault,Outer-race fault,118
+common_band_spectral,132,Outer-race fault,Outer-race fault,117
+common_band_spectral,133,Outer-race fault,Outer-race fault,118
+common_band_spectral,97,Normal,Normal,237
+common_band_spectral,98,Normal,Normal,471
+common_band_spectral,99,Normal,Normal,472
+combined,100,Normal,Normal,473
+combined,105,Inner-race fault,Inner-race fault,117
+combined,106,Inner-race fault,Inner-race fault,118
+combined,107,Inner-race fault,Inner-race fault,118
+combined,108,Inner-race fault,Inner-race fault,119
+combined,118,Ball fault,Ball fault,118
+combined,119,Ball fault,Ball fault,117
+combined,120,Ball fault,Ball fault,117
+combined,121,Ball fault,Ball fault,117
+combined,130,Outer-race fault,Outer-race fault,118
+combined,131,Outer-race fault,Outer-race fault,118
+combined,132,Outer-race fault,Outer-race fault,117
+combined,133,Outer-race fault,Outer-race fault,118
+combined,97,Normal,Normal,237
+combined,98,Normal,Normal,471
+combined,99,Normal,Normal,472

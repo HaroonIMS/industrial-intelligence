@@ -1,0 +1,5 @@
+,Normal,Inner-race fault,Outer-race fault,Mixed damage
+Normal,40,0,0,0
+Inner-race fault,0,20,0,0
+Outer-race fault,0,0,40,0
+Mixed damage,0,0,0,20

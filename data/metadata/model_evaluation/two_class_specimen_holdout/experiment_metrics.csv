@@ -1,0 +1,3 @@
+experiment,training_specimens,testing_specimens,training_recordings,testing_recordings,training_windows,testing_windows,window_accuracy,window_macro_f1,recording_accuracy,recording_macro_f1,recording_balanced_accuracy
+K001_KA04_to_K002_KA15,"K001,KA04","K002,KA15",40,40,1728,1769,0.996608253250424,0.9966082001411173,1.0,1.0,1.0
+K002_KA15_to_K001_KA04,"K002,KA15","K001,KA04",40,40,1769,1728,0.5063657407407407,0.3606271300912352,0.5,0.3333333333333333,0.5

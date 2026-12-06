@@ -1,0 +1,33 @@
+recording_id,condition,held_out_load_hp,recording_accuracy,experiment,fold
+100,Normal,3,1.0,full_11_features,1
+108,Inner-race fault,3,1.0,full_11_features,1
+121,Ball fault,3,1.0,full_11_features,1
+133,Outer-race fault,3,1.0,full_11_features,1
+99,Normal,2,1.0,full_11_features,2
+107,Inner-race fault,2,1.0,full_11_features,2
+120,Ball fault,2,1.0,full_11_features,2
+132,Outer-race fault,2,1.0,full_11_features,2
+98,Normal,1,1.0,full_11_features,3
+106,Inner-race fault,1,1.0,full_11_features,3
+119,Ball fault,1,1.0,full_11_features,3
+131,Outer-race fault,1,1.0,full_11_features,3
+97,Normal,0,1.0,full_11_features,4
+105,Inner-race fault,0,1.0,full_11_features,4
+118,Ball fault,0,1.0,full_11_features,4
+130,Outer-race fault,0,1.0,full_11_features,4
+100,Normal,3,1.0,reduced_10_features,1
+108,Inner-race fault,3,1.0,reduced_10_features,1
+121,Ball fault,3,1.0,reduced_10_features,1
+133,Outer-race fault,3,1.0,reduced_10_features,1
+99,Normal,2,1.0,reduced_10_features,2
+107,Inner-race fault,2,1.0,reduced_10_features,2
+120,Ball fault,2,1.0,reduced_10_features,2
+132,Outer-race fault,2,1.0,reduced_10_features,2
+98,Normal,1,1.0,reduced_10_features,3
+106,Inner-race fault,1,1.0,reduced_10_features,3
+119,Ball fault,1,1.0,reduced_10_features,3
+131,Outer-race fault,1,1.0,reduced_10_features,3
+97,Normal,0,1.0,reduced_10_features,4
+105,Inner-race fault,0,1.0,reduced_10_features,4
+118,Ball fault,0,1.0,reduced_10_features,4
+130,Outer-race fault,0,1.0,reduced_10_features,4

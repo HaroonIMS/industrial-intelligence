@@ -1,0 +1,4 @@
+feature_group,number_of_features,windows,recordings,window_accuracy,window_macro_f1,window_balanced_accuracy,recording_accuracy,recording_macro_f1,recording_balanced_accuracy
+time_domain,8,2605,60,1.0,1.0,1.0,1.0,1.0,1.0
+common_band_spectral,3,2605,60,0.9992322456813819,0.9992277595188588,0.9992277595188588,1.0,1.0,1.0
+combined,11,2605,60,1.0,1.0,1.0,1.0,1.0,1.0
