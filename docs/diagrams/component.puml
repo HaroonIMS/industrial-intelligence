@@ -1,0 +1,65 @@
+@startuml
+skinparam componentStyle rectangle
+
+package "User Interface" {
+    [Streamlit Dashboard] as UI
+}
+
+package "Backend API" {
+    [FastAPI Application] as API
+    [Upload and Validation] as VALIDATION
+    [Diagnostic Pipeline] as PIPELINE
+    [Prediction Integrity Validation] as INTEGRITY
+    [Prometheus Metrics Endpoint] as METRICS
+}
+
+package "Machine Learning" {
+    [Signal Processing and\nFeature Extraction] as FEATURES
+    [Random Forest] as RF
+    [Extra Trees] as ET
+    [Logistic Regression] as LR
+    [HistGradientBoosting] as HGB
+    [Prediction Agreement] as AGREEMENT
+}
+
+package "Generative AI and Retrieval" {
+    [TF-IDF Knowledge Retriever] as RETRIEVER
+    [Maintenance Knowledge JSON] as KNOWLEDGE
+    [LangChain Explanation Layer] as EXPLAINER
+    [Maintenance Investigation Agent] as AGENT
+    [Read-only Investigation Tools] as TOOLS
+    [Ollama Runtime\nqwen2.5:1.5b] as OLLAMA
+}
+
+UI --> API : HTTP requests
+API --> VALIDATION
+VALIDATION --> PIPELINE
+PIPELINE --> FEATURES
+
+FEATURES --> RF
+FEATURES --> ET
+FEATURES --> LR
+FEATURES --> HGB
+
+RF --> AGREEMENT
+ET --> AGREEMENT
+LR --> AGREEMENT
+HGB --> AGREEMENT
+
+AGREEMENT --> EXPLAINER : Authoritative ML results
+API --> RETRIEVER
+KNOWLEDGE --> RETRIEVER
+RETRIEVER --> EXPLAINER : Retrieved context
+EXPLAINER <--> OLLAMA
+EXPLAINER --> INTEGRITY
+AGENT --> TOOLS
+AGENT --> KNOWLEDGE
+API --> AGENT : Optional investigation
+INTEGRITY --> API
+API --> METRICS
+
+note bottom of INTEGRITY
+  Explanation validation must not
+  alter the original ML predictions.
+end note
+@enduml

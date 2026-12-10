@@ -1,0 +1,100 @@
+@startuml
+skinparam componentStyle rectangle
+
+node "Developer Environment" as DEV {
+    artifact "Source Repository" as SOURCE
+}
+
+cloud "GitHub" as GITHUB {
+    node "GitHub Actions" as ACTIONS {
+        artifact "Docker Test Image" as TESTIMAGE
+        artifact "Application Image Build" as APPIMAGE
+        artifact "Automated Test Execution" as TESTS
+    }
+
+    database "GitHub Container Registry\n(GHCR)" as GHCR {
+        artifact "Commit SHA Tag" as SHATAG
+        artifact "latest Tag" as LATEST
+    }
+}
+
+SOURCE --> ACTIONS
+ACTIONS --> TESTIMAGE
+TESTIMAGE --> TESTS
+TESTS --> APPIMAGE
+APPIMAGE --> GHCR
+GHCR --> SHATAG
+GHCR --> LATEST
+
+node "EC2 Deployment Environment" as EC2 {
+    node "Docker Compose" as COMPOSE {
+        component "FastAPI Container\n127.0.0.1:8001" as API
+        component "Streamlit Container\n127.0.0.1:8502" as DASH
+        component "Nginx Reverse Proxy" as NGINX
+
+        NGINX --> API
+        NGINX --> DASH
+    }
+
+    node "Ollama Runtime" as EC2OLLAMA
+}
+
+SHATAG ..> COMPOSE : Selected image tag\nand separate deployment
+LATEST ..> COMPOSE : Selected image tag\nand separate deployment
+API --> EC2OLLAMA : Configured Ollama endpoint
+
+node "Separately Managed Kubernetes Environment" as K8S {
+    node "Namespace: industrial-intelligence" as NS {
+        component "Dashboard Deployment\nStreamlit Pod" as K8SDASH
+        component "API Deployment\nFastAPI Pod" as K8SAPI
+        component "Dashboard NodePort Service\n30080" as DASH_SERVICE
+        component "API ClusterIP Service\n8000" as API_SERVICE
+        artifact "ConfigMap" as CONFIG
+
+        K8SDASH --> DASH_SERVICE
+        K8SAPI --> API_SERVICE
+        K8SDASH --> API_SERVICE
+        CONFIG ..> K8SDASH
+        CONFIG ..> K8SAPI
+    }
+
+    node "Monitoring" {
+        component "Prometheus" as PROM
+        component "Grafana" as GRAF
+        component "Alertmanager" as ALERT
+        component "Node Exporter" as NODE
+        component "kube-state-metrics" as KSM
+        component "cAdvisor" as CAD
+
+        NODE --> PROM
+        KSM --> PROM
+        CAD --> PROM
+        PROM --> GRAF
+        PROM --> ALERT
+    }
+
+    node "Centralized Logging" {
+        component "Fluent Bit" as FB
+        database "Elasticsearch" as ES
+        component "Kibana" as KIB
+
+        FB --> ES
+        ES --> KIB
+    }
+}
+
+artifact "Local Application Image\nindustrial-intelligence:controlled-investigation-evidence-20261209" as LOCALIMAGE
+LOCALIMAGE ..> K8SDASH
+LOCALIMAGE ..> K8SAPI
+
+note bottom of K8S
+  Kubernetes manifests are managed separately.
+  GitHub Actions does not automatically deploy them.
+end note
+
+note bottom of EC2
+  EC2 Compose deployment consumes
+  the GHCR application image.
+end note
+
+@enduml

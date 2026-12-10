@@ -1,0 +1,29 @@
+flowchart TD
+    subgraph METRICS["Metrics and Monitoring"]
+        API["FastAPI /metrics"]
+        NODE["Node Exporter"]
+        KSM["kube-state-metrics"]
+        CAD["cAdvisor"]
+        PROM["Prometheus"]
+        GRAF["Grafana"]
+        ALERT["Alertmanager"]
+
+        API --> PROM
+        NODE --> PROM
+        KSM --> PROM
+        CAD --> PROM
+
+        PROM --> GRAF
+        PROM --> ALERT
+    end
+
+    subgraph LOGGING["Centralized Logging"]
+        CONTAINERS["Kubernetes Container Logs"]
+        FB["Fluent Bit DaemonSet"]
+        ES["Elasticsearch"]
+        KIB["Kibana"]
+
+        CONTAINERS --> FB
+        FB --> ES
+        ES --> KIB
+    end

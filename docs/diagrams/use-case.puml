@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "User" as User
+actor "Operations Engineer" as Operator
+
+rectangle "Industrial Intelligence Platform" {
+    usecase "Upload MATLAB\nVibration Recording" as UC1
+    usecase "Validate Recording" as UC2
+    usecase "Run ML Diagnosis" as UC3
+    usecase "View Diagnostic Results" as UC4
+    usecase "View GenAI Explanation" as UC5
+    usecase "Request Maintenance\nInvestigation" as UC6
+    usecase "Validate Explanation\nIntegrity" as UC7
+
+    usecase "Inspect Application\nMetrics" as UC8
+    usecase "Explore Centralized Logs" as UC9
+    usecase "Manage Deployment\nConfiguration" as UC10
+}
+
+User --> UC1
+User --> UC4
+User --> UC5
+User --> UC6
+
+UC1 .> UC2 : <<include>>
+UC2 .> UC3 : <<include>>
+UC5 .> UC7 : <<include>>
+UC6 .> UC5 : <<extend>>
+
+Operator --> UC8
+Operator --> UC9
+Operator --> UC10
+
+note right of UC3
+  Four classifiers:
+  Random Forest
+  Extra Trees
+  Logistic Regression
+  HistGradientBoosting
+end note
+
+note bottom of UC5
+  ML predictions remain authoritative.
+  GenAI explains supplied diagnostic results.
+end note
+@enduml

@@ -1,0 +1,35 @@
+flowchart TD
+    DEV["Developer"] --> GIT["GitHub Repository"]
+    GIT --> ACTIONS["GitHub Actions Workflow"]
+
+    ACTIONS --> CI["docker-ci Job"]
+    CI --> TEST["Build Test Image"]
+    TEST --> RUN["Run Automated Tests"]
+    RUN --> APPBUILD["Build Application Image"]
+
+    APPBUILD --> PUBLISH["publish-image Job<br/>main branch only"]
+    PUBLISH --> GHCR["GitHub Container Registry<br/>GHCR"]
+
+    GHCR --> SHA["Commit SHA Image Tag"]
+    GHCR --> LATEST["latest Image Tag"]
+
+    OPERATOR["Deployment Operator"] --> PULL["Select Image Tag and Run Compose Deployment"]
+    SHA --> PULL
+    LATEST --> PULL
+
+    PULL --> EC2["EC2 Host"]
+    EC2 --> COMPOSE["Docker Compose"]
+    COMPOSE --> API["FastAPI Container<br/>Port 8001"]
+    COMPOSE --> DASH["Streamlit Container<br/>Port 8502"]
+    COMPOSE --> NGINX["Nginx Reverse Proxy"]
+
+    NGINX --> API
+    NGINX --> DASH
+
+    GIT --> K8SFILES["Kubernetes Manifests<br/>k8s/"]
+    K8SFILES --> K8S["Separately Managed Kubernetes Deployment"]
+    LOCAL["Locally Available Image<br/>industrial-intelligence:controlled-investigation-evidence-20261209"] --> K8S
+
+    NOTE["GitHub Actions does not automatically deploy Kubernetes manifests or trigger the EC2 Compose deployment."]
+    K8S -.-> NOTE
+    PULL -.-> NOTE

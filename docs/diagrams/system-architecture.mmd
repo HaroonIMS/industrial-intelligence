@@ -1,0 +1,39 @@
+flowchart TD
+    U["User"] --> UI["Streamlit Dashboard"]
+    UI --> API["FastAPI Backend"]
+
+    DATA["Paderborn MATLAB Vibration Recording"] --> VAL["Recording Validation"]
+    VAL --> WIN["Windowing and Signal Processing"]
+    WIN --> FE["11 Vibration Features"]
+    FE --> NORM["Recording-Level RMS Normalization"]
+
+    API --> VAL
+
+    NORM --> RF["Random Forest"]
+    NORM --> ET["Extra Trees"]
+    NORM --> LR["Logistic Regression"]
+    NORM --> HGB["HistGradientBoosting"]
+
+    RF --> PV["Python Prediction Validation"]
+    ET --> PV
+    LR --> PV
+    HGB --> PV
+
+    PV --> AG["Model Agreement Analysis"]
+    AG --> REPORT["Authoritative Diagnostic Results"]
+
+    API --> RAG["TF-IDF Knowledge Retrieval"]
+    KB["Maintenance Knowledge JSON"] --> RAG
+
+    REPORT --> EXPLAIN["LangChain Explanation Layer"]
+    RAG --> EXPLAIN
+    OLLAMA["Local Ollama Runtime<br/>qwen2.5:1.5b"] <--> EXPLAIN
+
+    EXPLAIN --> INTEGRITY["Explanation and Prediction Integrity Validation"]
+    REPORT --> INTEGRITY
+    INTEGRITY --> FINAL["Structured Diagnostic Response"]
+    FINAL --> UI
+
+    API -. "Optional investigation request" .-> AGENT["Maintenance Investigation Agent"]
+    AGENT -. "Read-only tools" .-> KB
+    AGENT -.-> FINAL

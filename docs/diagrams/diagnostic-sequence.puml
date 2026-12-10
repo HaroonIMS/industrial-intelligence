@@ -1,0 +1,51 @@
+@startuml
+autonumber
+
+actor User
+participant "Streamlit Dashboard" as UI
+participant "FastAPI" as API
+participant "Recording Validator" as VALIDATOR
+participant "Diagnostic Pipeline" as PIPELINE
+participant "ML Classifiers" as MODELS
+participant "Prediction Agreement" as AGREEMENT
+participant "TF-IDF Retriever" as RAG
+participant "LangChain Explainer" as LLM
+participant "Ollama Runtime" as OLLAMA
+participant "Integrity Validator" as INTEGRITY
+participant "Investigation Agent" as AGENT
+
+User -> UI : Upload MATLAB recording
+UI -> API : POST /api/diagnose\nfile + optional include_investigation
+API -> VALIDATOR : Validate uploaded recording
+VALIDATOR --> API : Validated recording
+
+API -> PIPELINE : Process recording
+PIPELINE -> PIPELINE : Windowing and signal processing
+PIPELINE -> PIPELINE : Extract 11 features
+PIPELINE -> PIPELINE : Recording-level RMS normalization
+PIPELINE -> MODELS : Run four classifiers
+MODELS --> PIPELINE : Model predictions
+PIPELINE -> AGREEMENT : Validate predictions and agreement
+AGREEMENT --> API : Authoritative diagnostic results
+
+API -> RAG : Retrieve maintenance knowledge
+RAG -> RAG : TF-IDF similarity retrieval
+RAG --> API : Relevant knowledge context
+
+API -> LLM : Explain supplied results and context
+LLM -> OLLAMA : Generate explanation
+OLLAMA --> LLM : Generated explanation
+LLM --> API : Explanation
+
+opt include_investigation = true
+    API -> AGENT : Run optional investigation
+    AGENT -> AGENT : Use read-only investigation tools
+    AGENT --> API : Investigation findings
+end
+
+API -> INTEGRITY : Validate explanation against ML results
+INTEGRITY --> API : Validated response
+API --> UI : Structured diagnostic response
+UI --> User : Display diagnostic report
+
+@enduml

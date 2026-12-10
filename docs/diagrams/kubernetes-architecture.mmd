@@ -1,0 +1,36 @@
+flowchart TD
+    USER["User"] --> NODE["Kubernetes Node"]
+
+    subgraph NS["Namespace: industrial-intelligence"]
+        CONFIG["ConfigMap<br/>industrial-intelligence-config"]
+
+        subgraph APP["Application Workloads"]
+            DASHDEP["Dashboard Deployment"]
+            APIDEP["API Deployment"]
+
+            DASHPOD["Streamlit Pod<br/>Container Port 8501"]
+            APIPOD["FastAPI Pod<br/>Container Port 8000"]
+
+            DASHDEP --> DASHPOD
+            APIDEP --> APIPOD
+        end
+
+        DASHDEP -.-> CONFIG
+        APIDEP -.-> CONFIG
+
+        DASHSVC["Dashboard NodePort Service<br/>Port 8501 / NodePort 30080"]
+        APISVC["API ClusterIP Service<br/>Port 8000"]
+
+        DASHPOD --> DASHSVC
+        APIPOD --> APISVC
+        DASHPOD --> APISVC
+    end
+
+    NODE --> DASHSVC
+
+    IMAGE["Local Application Image<br/>industrial-intelligence:controlled-investigation-evidence-20261209"]
+    IMAGE -.-> DASHPOD
+    IMAGE -.-> APIPOD
+
+    NOTE["Image pull policy: IfNotPresent<br/>Kubernetes deployment is separate from the EC2 Compose deployment."]
+    IMAGE -.-> NOTE
