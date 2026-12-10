@@ -72,6 +72,18 @@ def make_explanation_result(ml_result):
                 "This is an experimental prototype."
             ],
         },
+        "retrieved_knowledge": [
+            {
+                "id": "specimen_independence",
+                "topic": "Specimen-independent validation",
+                "source": "docs/MODEL_EVALUATION_REPORT.md",
+                "section": "Section 8",
+                "content": (
+                    "Evaluation should use specimens independent "
+                    "of the training specimens."
+                ),
+            }
+        ],
     }
 
 
@@ -127,6 +139,11 @@ class TestDiagnosticRunner(unittest.TestCase):
             "PASSED",
         )
         self.assertFalse(report["llm_can_change_prediction"])
+
+        self.assertEqual(
+            report["retrieved_knowledge"],
+            explanation_result["retrieved_knowledge"],
+        )
 
     def test_runner_rejects_modified_prediction_summary(self):
         ml_result = make_ml_result()

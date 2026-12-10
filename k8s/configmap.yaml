@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: industrial-intelligence-config
+  namespace: industrial-intelligence
+data:
+  OLLAMA_URL: "http://172.20.0.1:11435"
+  OLLAMA_MODEL: "qwen2.5:1.5b"
+  API_BASE_URL: "http://industrial-intelligence-api:8000"

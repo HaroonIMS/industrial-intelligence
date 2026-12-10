@@ -1,5 +1,7 @@
 services:
   diagnostic:
+    profiles:
+      - cli
     image: industrial-intelligence:local
     network_mode: host
     volumes:
@@ -9,3 +11,39 @@ services:
         read_only: true
     command:
       - /data/paderborn/KA04/N15_M07_F10_KA04_1.mat
+
+  api:
+    image: industrial-intelligence:local
+    network_mode: host
+    restart: unless-stopped
+    entrypoint:
+      - uvicorn
+    command:
+      - src.api.main:app
+      - --host
+      - 127.0.0.1
+      - --port
+      - "8001"
+    environment:
+      OLLAMA_URL: http://127.0.0.1:11434
+      OLLAMA_MODEL: qwen2.5:1.5b
+
+  dashboard:
+    image: industrial-intelligence:local
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - api
+    entrypoint:
+      - streamlit
+      - run
+      - src/ui/streamlit_app.py
+    command:
+      - --server.address
+      - 0.0.0.0
+      - --server.port
+      - "8502"
+      - --server.headless
+      - "true"
+    environment:
+      API_BASE_URL: http://127.0.0.1:8001

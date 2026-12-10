@@ -79,7 +79,6 @@ def make_mock_llm_response():
         "observations": [
             "The models evaluated the supplied vibration recording."
         ],
-        "recommended_inspection": "This recommendation must be replaced.",
         "limitations": [
             "The classification does not confirm a physical defect."
         ],
@@ -218,20 +217,11 @@ class TestMaintenanceExplainer(unittest.TestCase):
             "src.llm.maintenance_explainer.generate_json",
             return_value=deepcopy(malicious_response),
         ):
-            explanation = explain_maintenance_result(result)
-
-        recommendation = explanation["genai_explanation"][
-            "recommended_inspection"
-        ]
-
-        self.assertIsInstance(recommendation, list)
-
-        self.assertNotEqual(
-            recommendation,
-            malicious_response["recommended_inspection"],
-        )
-
-        self.assertIn("routine condition monitoring", recommendation[0])
+            with self.assertRaisesRegex(
+                ValueError,
+                "unexpected or missing fields",
+            ):
+                explain_maintenance_result(result)
 
     def test_invalid_prediction_is_rejected(self):
         result = make_ml_result(MODEL_PREDICTIONS)
@@ -276,6 +266,194 @@ class TestMaintenanceExplainer(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 explain_maintenance_result(result)
+
+
+    def test_unanimous_explanation_accepts_accurate_agreement(self):
+        result = make_ml_result({
+            family: "Outer-race fault"
+            for family in MODEL_PREDICTIONS
+        })
+
+        response = make_mock_llm_response()
+        response["plain_language_explanation"] = (
+            "All four models returned the same Outer-race fault "
+            "classification. This does not confirm a physical defect."
+        )
+        response["observations"] = [
+            "The four models returned the same classification."
+        ]
+
+        with patch(
+            "src.llm.maintenance_explainer.generate_json",
+            return_value=response,
+        ):
+            explanation = explain_maintenance_result(result)
+
+        self.assertTrue(explanation["model_agreement"]["unanimous"])
+
+    def test_unanimous_explanation_rejects_disagreement_claim(self):
+        result = make_ml_result(MODEL_PREDICTIONS)
+
+        response = make_mock_llm_response()
+        response["plain_language_explanation"] = (
+            "The models disagree about the recording."
+        )
+
+        with patch(
+            "src.llm.maintenance_explainer.generate_json",
+            return_value=response,
+        ):
+            with self.assertRaisesRegex(
+                ValueError,
+                "contradicts Python's model-agreement result",
+            ):
+                explain_maintenance_result(result)
+
+    def test_disagreement_explanation_accepts_accurate_result(self):
+        predictions = dict(MODEL_PREDICTIONS)
+        predictions["hist_gradient_boosting"] = "Outer-race fault"
+        result = make_ml_result(predictions)
+
+        response = make_mock_llm_response()
+        response["plain_language_explanation"] = (
+            "The models returned different classifications. "
+            "This experimental result does not confirm a physical defect."
+        )
+        response["observations"] = [
+            "The models do not all agree on the classification."
+        ]
+
+        with patch(
+            "src.llm.maintenance_explainer.generate_json",
+            return_value=response,
+        ):
+            explanation = explain_maintenance_result(result)
+
+        self.assertFalse(explanation["model_agreement"]["unanimous"])
+
+    def test_disagreement_explanation_rejects_unanimity_claim(self):
+        predictions = dict(MODEL_PREDICTIONS)
+        predictions["hist_gradient_boosting"] = "Outer-race fault"
+        result = make_ml_result(predictions)
+
+        response = make_mock_llm_response()
+        response["plain_language_explanation"] = (
+            "The models returned the same classification."
+        )
+
+        with patch(
+            "src.llm.maintenance_explainer.generate_json",
+            return_value=response,
+        ):
+            with self.assertRaisesRegex(
+                ValueError,
+                "contradicts Python's model-agreement result",
+            ):
+                explain_maintenance_result(result)
+
+    def test_explanation_rejects_misleading_prediction_source_claim(self):
+        result = make_ml_result(MODEL_PREDICTIONS)
+
+        response = make_mock_llm_response()
+        response["plain_language_explanation"] = (
+            "The classification is not based on individual predictions."
+        )
+
+        with patch(
+            "src.llm.maintenance_explainer.generate_json",
+            return_value=response,
+        ):
+            with self.assertRaisesRegex(
+                ValueError,
+                "misrepresents the source of model agreement",
+            ):
+                explain_maintenance_result(result)
+
+
+    def test_misleading_prediction_source_triggers_corrective_retry(self):
+        result = make_ml_result(MODEL_PREDICTIONS)
+
+        invalid_response = make_mock_llm_response()
+        invalid_response["plain_language_explanation"] = (
+            "The classification is not based on individual predictions."
+        )
+
+        valid_response = make_mock_llm_response()
+        valid_response["plain_language_explanation"] = (
+            "The four models independently evaluated the same "
+            "recording and returned the same classification. "
+            "This does not confirm a physical defect."
+        )
+
+        with patch(
+            "src.llm.maintenance_explainer.generate_json",
+            side_effect=[
+                invalid_response,
+                valid_response,
+            ],
+        ) as mock_generate:
+            explanation = explain_maintenance_result(result)
+
+        self.assertEqual(mock_generate.call_count, 2)
+
+        retry_prompt = mock_generate.call_args_list[1].kwargs["prompt"]
+
+        self.assertIn(
+            "agreement is calculated from the four individual model",
+            retry_prompt,
+        )
+
+        self.assertIn(
+            "Never say that the classification or agreement is not based",
+            retry_prompt,
+        )
+
+        self.assertEqual(
+            explanation["genai_explanation"]["plain_language_explanation"],
+            valid_response["plain_language_explanation"],
+        )
+
+    def test_invalid_limitation_list_triggers_one_retry(self):
+        result = make_ml_result(MODEL_PREDICTIONS)
+
+        invalid_response = make_mock_llm_response()
+        invalid_response["limitations"] = []
+
+        valid_response = make_mock_llm_response()
+
+        with patch(
+            "src.llm.maintenance_explainer.generate_json",
+            side_effect=[
+                invalid_response,
+                valid_response,
+            ],
+        ) as mock_generate:
+            explanation = explain_maintenance_result(result)
+
+        self.assertEqual(mock_generate.call_count, 2)
+
+        self.assertEqual(
+            explanation["genai_explanation"]["limitations"],
+            valid_response["limitations"],
+        )
+
+    def test_invalid_limitation_list_after_retry_is_rejected(self):
+        result = make_ml_result(MODEL_PREDICTIONS)
+
+        invalid_response = make_mock_llm_response()
+        invalid_response["limitations"] = []
+
+        with patch(
+            "src.llm.maintenance_explainer.generate_json",
+            return_value=invalid_response,
+        ) as mock_generate:
+            with self.assertRaisesRegex(
+                ValueError,
+                "limitations must contain 1 to 5 items",
+            ):
+                explain_maintenance_result(result)
+
+        self.assertEqual(mock_generate.call_count, 2)
 
 
 if __name__ == "__main__":

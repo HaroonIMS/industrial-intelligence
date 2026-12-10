@@ -1,0 +1,79 @@
+[
+  {
+    "id": "validation_specimen_independence",
+    "topic": "specimen_independent_validation",
+    "source": "docs/MODEL_EVALUATION_REPORT.md",
+    "section": "Section 8 - Expanded Paderborn Six-Specimen Recording-Independent Evaluation",
+    "content": "Recording-independent validation and specimen-independent validation are different. Separating recordings between training and testing does not guarantee that physical bearing specimens are independent between the two sets. The expanded Paderborn recording-grouped experiment shares physical specimens across training and testing. It therefore evaluates unseen recordings from represented specimens, not entirely unseen bearings."
+  },
+  {
+    "id": "validation_specimen_diversity",
+    "topic": "physical_specimen_diversity",
+    "source": "docs/MODEL_EVALUATION_REPORT.md",
+    "section": "Section 14.1 - Limited physical specimen diversity",
+    "content": "A large number of vibration windows or recordings does not represent an equally large number of independent physical bearings. The binary specimen-holdout experiments contain only four physical specimens: K001 and K002 for Normal, and KA04 and KA15 for Outer-race fault. Results from these specimens do not establish generalization to a broad population of unseen bearings."
+  },
+  {
+    "id": "normalization_offline_limitation",
+    "topic": "offline_rms_normalization",
+    "source": "docs/MODEL_EVALUATION_REPORT.md",
+    "section": "Section 10.2 and Section 10.3 - RMS-normalized experiment",
+    "content": "The RMS-normalized experiment divides five amplitude-dependent features by the median window RMS calculated from the complete recording. The experiment achieved 100 percent combined recording-level accuracy across its 80 recordings and four physical specimens. However, calculating the normalization reference from the complete test recording is label-free offline transductive processing. It is not equivalent to real-time streaming classification, where future samples are unavailable."
+  },
+  {
+    "id": "cross_dataset_distribution_shift",
+    "topic": "cross_dataset_generalization",
+    "source": "docs/MODEL_EVALUATION_REPORT.md",
+    "section": "Section 14.3 - Cross-dataset distribution shift",
+    "content": "High classification accuracy within one dataset does not guarantee successful transfer to another dataset. The CWRU-to-Paderborn evaluation demonstrates cross-dataset distribution shift. Differences in measurement systems, sensor installation, signal scaling, and operating conditions may influence extracted features. The experiments do not isolate one specific causal explanation."
+  },
+  {
+    "id": "classifier_probability_limitation",
+    "topic": "uncalibrated_classifier_scores",
+    "source": "docs/MODEL_EVALUATION_REPORT.md",
+    "section": "Section 14.5 - Probability interpretation",
+    "content": "Classifier probability outputs have not been calibrated. Random Forest vote proportions and other classifier scores must not be interpreted as calibrated failure probabilities. They do not establish the probability that a bearing will fail within a particular period."
+  },
+  {
+    "id": "industrial_deployment_limitations",
+    "topic": "experimental_deployment_limitations",
+    "source": "docs/MODEL_EVALUATION_REPORT.md",
+    "section": "Sections 14.6 and 16 - Deployment evidence and research conclusion",
+    "content": "The current research results are experimental evidence, not proof of general industrial reliability. The experiments do not demonstrate reliable performance on arbitrary industrial motors, generalization across a large population of unseen bearings, real-time streaming performance, calibrated risk estimates, maintenance decision accuracy, or safe automated machinery control."
+  },
+  {
+    "id": "manufacturer_bearing_inspection",
+    "topic": "bearing_inspection",
+    "source": "NSK Europe - Inspection of Bearings (https://www.nsk.com/eu-en/tools-resources/maintenance/bearing-inspection/)",
+    "section": "Inspection and Evaluation of Bearings",
+    "content": "Bearing inspection should examine the condition of bearing raceways and external surfaces, cage wear, internal clearance, and dimensional tolerances. Inspection of separable bearings can include examining the rolling elements and outer ring raceway individually. Relevant visible abnormalities include cracks, flaking, smearing, rust, scoring, impact marks, brinelling, creep, heat discoloration, and damage to seals or shields. Inspection findings must be evaluated in the context of bearing operating conditions, machine function, bearing importance, and maintenance history. A vibration classification alone does not confirm physical bearing damage."
+  },
+  {
+    "id": "manufacturer_outer_raceway_damage",
+    "topic": "outer_raceway_damage_inspection",
+    "source": "NSK Europe - Inspection of Bearings (https://www.nsk.com/eu-en/tools-resources/maintenance/bearing-inspection/)",
+    "section": "Inspection of Raceways and Rolling Elements",
+    "content": "Outer raceway inspection should look for visible cracks, flaking, scoring, rust, surface flaws, dents, impact marks, and abnormal wear. The rolling elements and raceway surfaces should be examined for surface irregularities and damage. Flaking or spalling describes material separating from a raceway or rolling surface. Smearing is surface damage associated with sliding and localized surface seizures. Scoring appears as visible surface damage or scratches. These observations are physical inspection indicators, not proof that a particular vibration recording represents a confirmed outer-race fault. A qualified technician should assess findings against the bearing manufacturer's guidance."
+  },
+  {
+    "id": "manufacturer_flaking_spalling",
+    "topic": "bearing_flaking_spalling",
+    "source": "Schaeffler - Rolling Bearing Damage (official publication, https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/publication/downloads_18/wl_82102_3_de_en.pdf)",
+    "section": "Section 3.3.2.1 - Fractures and Classical Fatigue, Figures 41-43, pages 27-28",
+    "content": "Schaeffler describes fatigue damage in rolling bearings as fractures that develop largely parallel to the surface and lead to material flaking. This damage is also referred to as flaking, pitting, spalling, or micro-pitting in different forms. Inspection symptoms include subsurface cracks in raceways or rolling elements, material flaking, and pitting. The guide includes an example of fatigue damage in the outer ring raceway of a tapered roller bearing. It explains that surface-initiated fatigue can be associated with inadequate lubrication or cleanliness. The observed damage pattern should be assessed alongside bearing operating conditions and other machine components. A vibration classification alone does not confirm physical flaking or its root cause."
+  },
+  {
+    "id": "manufacturer_operational_monitoring",
+    "topic": "bearing_operational_condition_monitoring",
+    "source": "SKF - Inspection and Monitoring (https://www.skf.com/mena/products/rolling-bearings/principles-of-rolling-bearing-selection/bearing-selection-process/sealing-mounting-and-dismounting/inspection-and-monitoring)",
+    "section": "Inspection During Operation; Monitoring Noise and Vibration; Monitoring Temperature",
+    "content": "Important parameters for monitoring bearing and machine condition during operation include noise, temperature, and vibration. Changes in vibration characteristics can help identify mechanical deterioration. Advanced vibration analysis can detect some developing damage earlier than ordinary listening or touch-based checks. Increased vibration, irregular noise, and rising operating temperature may be symptoms associated with bearing deterioration, but their interpretation depends on operating conditions and other possible causes. A sudden temperature increase under otherwise unchanged operating conditions can indicate developed bearing damage. Condition monitoring observations should be evaluated together rather than treating one measurement as conclusive proof of a specific fault."
+  },
+  {
+    "id": "manufacturer_dismounted_bearing_assessment",
+    "topic": "dismounted_bearing_damage_assessment",
+    "source": "Schaeffler - Rolling Bearing Damage (official publication, https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/publication/downloads_18/wl_82102_3_de_en.pdf)",
+    "section": "Evaluation of Running Features and Damage to Dismounted Bearings",
+    "content": "A systematic assessment of a dismounted rolling bearing should examine its running features and visible damage. Raceways and rolling elements can exhibit score marks, surface damage, and other abnormal contact patterns. The location, shape, and distribution of marks can provide clues about possible damage mechanisms, including mounting misalignment. Inspection observations should be documented and interpreted in the context of bearing design, operating history, mounting conditions, and manufacturer guidance. A visible mark alone is not sufficient to establish a definitive root cause. Detailed damage assessment and maintenance decisions require qualified personnel."
+  }
+]

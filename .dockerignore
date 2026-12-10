@@ -9,9 +9,27 @@ __pycache__
 .mypy_cache
 .ruff_cache
 .ipynb_checkpoints
-data/
+data/*
+!data/knowledge/
+data/knowledge/*
+!data/knowledge/maintenance_knowledge.json
 docs/
 README.md
 *.log
 .env
 .env.*
+
+# Unused React scaffold; the dashboard uses Streamlit
+frontend/
+
+# Exclude temporary source and data backups
+*.before-*
+*.backup*
+
+# Exclude temporary source and data backups
+*.before-*
+*.backup*
+
+# Recursively exclude temporary backup files
+**/*.before-*
+**/*.backup*

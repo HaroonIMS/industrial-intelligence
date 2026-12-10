@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: Industrial Intelligence
+    orgId: 1
+    folder: Industrial Intelligence
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
+      foldersFromFilesStructure: false

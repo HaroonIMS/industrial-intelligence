@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prometheus-metrics
+  namespace: industrial-intelligence
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: industrial-intelligence-prometheus-metrics
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - nodes/proxy
+    resourceNames:
+      - industrial-intelligence-control-plane
+    verbs:
+      - get
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: industrial-intelligence-prometheus-metrics
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: industrial-intelligence-prometheus-metrics
+subjects:
+  - kind: ServiceAccount
+    name: prometheus-metrics
+    namespace: industrial-intelligence

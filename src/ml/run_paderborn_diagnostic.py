@@ -79,6 +79,7 @@ def main():
     model_agreement = explanation_result["model_agreement"]
 
     genai_explanation = explanation_result["genai_explanation"]
+    retrieved_knowledge = explanation_result["retrieved_knowledge"]
 
     # Verify that deterministic predictions still match original ML.
     expected_predictions = [
@@ -118,6 +119,7 @@ def main():
         "machine_learning_predictions": individual_predictions,
         "machine_learning_agreement": model_agreement,
         "genai_explanation": genai_explanation,
+        "retrieved_knowledge": retrieved_knowledge,
         "prediction_authority": (
             "The four individual machine-learning predictions "
             "are authoritative. Python validates and reports them. "

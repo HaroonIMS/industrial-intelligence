@@ -795,3 +795,87 @@ model based on this limited specimen set.
 
 The HGB spectral-band diagnostic is considered complete for the
 current four-specimen investigation.
+
+
+## Production Two-Class Model: Unseen Inner-Race Challenge Audit
+
+### Objective
+
+The production inference pipeline supports only two classes:
+
+- Normal
+- Outer-race fault
+
+KI04 and KI14 are inner-race fault specimens that were not included
+in the four-specimen production training set. They were evaluated as
+out-of-scope challenge specimens to examine how the two-class models
+behave when presented with a fault category they cannot represent.
+
+This is a challenge audit, not a valid inner-race classification
+accuracy evaluation.
+
+### Evaluation coverage
+
+| Specimen | Actual condition | Accepted windows |
+|---|---|---:|
+| KI04 | Inner-race fault | 877 |
+| KI14 | Inner-race fault | 883 |
+
+The production models were evaluated without changing their trained
+artifacts or inference pipeline.
+
+### Window-level results
+
+Percentage of accepted windows assigned to the supported
+Outer-race fault class:
+
+| Model | KI04 | KI14 |
+|---|---:|---:|
+| Random Forest | 88.83% | 100% |
+| Extra Trees | 63.51% | 100% |
+| Logistic Regression | 84.83% | 100% |
+| HistGradientBoosting | 71.95% | 100% |
+
+These percentages describe classifier outputs. They are not
+inner-race detection accuracy or calibrated probabilities.
+
+### Interpretation
+
+All four models assigned every accepted KI14 window to the
+Outer-race fault class. KI04 also produced predominantly
+Outer-race fault predictions, although the degree of agreement
+varied across model families.
+
+The results demonstrate a significant limitation of the current
+two-class design: an unsupported fault category is forced into one
+of the two available classes. Agreement between models does not
+make that classification physically correct.
+
+The four models share the same underlying training specimens,
+feature pipeline, and supported class definitions. Their agreement
+must not be treated as four independent confirmations.
+
+### Limitations
+
+- KI04 and KI14 are challenge specimens, not supported target classes.
+- The audit does not establish inner-race fault recognition.
+- Training specimen results are in-sample and are not independent
+  performance estimates.
+- Window-level observations from one physical specimen are correlated
+  and must not be treated as independent bearings.
+- The model scores are not calibrated probabilities of physical
+  damage or future failure.
+- The audit does not establish generalization to arbitrary industrial
+  bearings.
+
+### Production decision
+
+Retain the current model as a two-class research prototype only.
+Do not present it as a general multi-class bearing fault classifier.
+
+A future extension must explicitly support additional fault classes,
+use appropriate training specimens, and undergo specimen-independent
+validation before claiming inner-race fault recognition.
+
+The current challenge audit does not change the production model
+artifacts or deployed application.

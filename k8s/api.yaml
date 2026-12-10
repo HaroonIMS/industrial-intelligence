@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: industrial-intelligence-api
+  namespace: industrial-intelligence
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: industrial-intelligence-api
+  template:
+    metadata:
+      labels:
+        app: industrial-intelligence-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: industrial-intelligence:controlled-investigation-evidence-20261209
+          imagePullPolicy: IfNotPresent
+          command: ["uvicorn"]
+          args:
+            - "src.api.main:app"
+            - "--host"
+            - "0.0.0.0"
+            - "--port"
+            - "8000"
+          envFrom:
+            - configMapRef:
+                name: industrial-intelligence-config
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+              ephemeral-storage: 100Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+              ephemeral-storage: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: industrial-intelligence-api
+  namespace: industrial-intelligence
+spec:
+  type: ClusterIP
+  selector:
+    app: industrial-intelligence-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP
