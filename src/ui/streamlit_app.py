@@ -165,7 +165,7 @@ def submit_diagnostic(
                     include_investigation
                 ).lower()
             },
-            timeout=360,
+            timeout=900,
         )
 
         response.raise_for_status()
