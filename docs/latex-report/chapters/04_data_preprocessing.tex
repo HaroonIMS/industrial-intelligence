@@ -1,0 +1,473 @@
+\chapter{Datasets and Signal Preprocessing}
+
+\section{Introduction}
+
+Machine-learning models cannot usually learn directly from a complete
+raw vibration recording in the same way that a person reads a document.
+A vibration recording contains a sequence of measurements collected
+over time. The project therefore converts each recording into smaller
+sections and calculates numerical characteristics from those sections.
+
+This chapter explains the datasets, signal validation, windowing,
+feature extraction, and normalization used in the project.
+
+\section{Datasets Used in Research}
+
+The research experiments use two publicly available bearing
+vibration datasets: the Case Western Reserve University dataset
+and the Paderborn University dataset.
+
+\subsection{Case Western Reserve University dataset}
+
+The Case Western Reserve University (CWRU) bearing dataset contains
+vibration measurements from bearings under different conditions.
+The project uses 16 recordings:
+
+\begin{itemize}
+    \item Four Normal recordings.
+    \item Four Inner-race fault recordings.
+    \item Four Ball fault recordings.
+    \item Four Outer-race fault recordings.
+\end{itemize}
+
+The selected drive-end vibration recordings use a sampling rate
+of 12 kHz. A sampling rate of 12 kHz means that 12,000 measurements
+are collected every second.
+
+For the reported experiments, recordings are divided into windows
+containing 2,048 samples, with 50\% overlap between consecutive
+windows.
+
+\subsection{Paderborn University dataset}
+
+The Paderborn bearing dataset provides vibration recordings from
+different physical bearing specimens and operating conditions.
+The native vibration sampling rate used in the project is
+approximately 64 kHz.
+
+The project initially evaluated three physical specimens and
+subsequently expanded the research to six specimens.
+
+The six-specimen experiment uses:
+
+\begin{itemize}
+    \item K001: Normal.
+    \item K002: Normal.
+    \item KA04: Outer-race fatigue pitting.
+    \item KA15: Outer-race plastic deformation.
+    \item KI04: Inner-race fatigue pitting.
+    \item KI14: Mixed damage involving inner-ring fatigue pitting
+    and outer-ring plastic deformation.
+\end{itemize}
+
+The expanded experiment contains 120 recordings and 5,257 accepted
+signal windows. The selected operating identifier is
+\texttt{N15\_M07\_F10}.
+
+For the application inference pipeline, the system processes
+Paderborn MATLAB recordings and uses the supported two-class
+application output described in earlier chapters.
+
+\section{Why Signal Preprocessing Is Necessary}
+
+Raw recordings may contain invalid values, inconsistent timestamps,
+or intervals that do not satisfy the project's signal-quality rules.
+
+If these problems are ignored, the extracted features may not
+represent the signal correctly. Preprocessing therefore performs
+several checks before a window is accepted.
+
+The main tasks are:
+
+\begin{enumerate}
+    \item Load the MATLAB recording.
+    \item Locate the timestamp and vibration measurement arrays.
+    \item Check the number of samples.
+    \item Check that values are finite.
+    \item Check that timestamps are strictly increasing.
+    \item Identify unusually short or long timestamp intervals.
+    \item Divide the recording into overlapping windows.
+    \item Reject windows affected by invalid timestamp intervals.
+    \item Interpolate accepted windows onto a uniform time grid.
+    \item Extract numerical features.
+\end{enumerate}
+
+\section{Loading MATLAB Recordings}
+
+The preprocessing implementation uses SciPy's MATLAB file-loading
+function to read the \texttt{.mat} file.
+
+The implementation expects the recording to contain a host-service
+time array named \texttt{X} and a vibration array named \texttt{Y}
+within the selected data structure.
+
+The timestamps describe when measurements were collected, while
+the vibration array contains the measured signal values.
+
+The loader checks that the arrays have compatible lengths and
+contain valid numerical values. It also verifies that timestamps
+increase strictly.
+
+A recording that does not satisfy the required input structure
+or validation checks cannot be processed normally.
+
+\section{Sampling Rate and Window Size}
+
+The Paderborn preprocessing configuration defines:
+
+\begin{itemize}
+    \item Sampling rate: 64,000 samples per second.
+    \item Window size: 10,923 samples.
+    \item Window step: 5,461 samples.
+\end{itemize}
+
+The window step is approximately half the window size. This creates
+50\% overlap between neighbouring windows.
+
+A window is a smaller segment of the original signal. Processing
+smaller segments makes it possible to calculate local signal
+characteristics rather than treating the entire recording as one
+large sequence.
+
+\subsection{Why windows overlap}
+
+Suppose the first window contains samples 1 through 10,923.
+The next window begins approximately halfway through the first
+window. Therefore, some samples are shared between the two windows.
+
+Overlap helps reduce the chance that a potentially useful signal
+pattern is missed simply because it occurs near the boundary
+between two non-overlapping segments.
+
+However, overlapping windows are not independent physical
+recordings. They come from the same original recording and must
+be grouped correctly during model evaluation.
+
+\section{Timestamp Quality Checks}
+
+The nominal sample interval is calculated from the configured
+sampling rate:
+
+\[
+\Delta t_{\mathrm{nominal}} = \frac{1}{64,000}
+\]
+
+The preprocessing implementation identifies intervals shorter
+than half the nominal interval or longer than 1.5 times the
+nominal interval.
+
+An interval outside this range is treated as a timestamp-quality
+problem.
+
+A window overlapping an affected interval is rejected. This
+prevents windows containing suspicious timing gaps or irregularities
+from being treated as ordinary uniformly sampled data.
+
+The implementation records candidate, affected, accepted, and
+rejected window counts. These counts help explain how much of
+the original recording was usable.
+
+\section{Interpolation onto a Uniform Time Grid}
+
+Many signal-processing calculations assume that samples are
+evenly spaced in time.
+
+If accepted samples have small timestamp variations, the
+preprocessing implementation interpolates the signal onto a
+uniform time grid.
+
+Interpolation estimates signal values at evenly spaced time
+positions using the available measurements.
+
+The implementation uses NumPy interpolation. It also calculates
+the effective sampling frequency from the actual time duration
+of the window:
+
+\[
+f_{\mathrm{effective}} =
+\frac{N-1}{t_{\mathrm{last}}-t_{\mathrm{first}}}
+\]
+
+where:
+
+\begin{itemize}
+    \item \(N\) is the number of samples in the window.
+    \item \(t_{\mathrm{first}}\) is the first timestamp.
+    \item \(t_{\mathrm{last}}\) is the last timestamp.
+\end{itemize}
+
+This effective sampling frequency is used during feature extraction.
+
+\section{Feature Engineering}
+
+Feature engineering means converting raw measurements into
+numerical values that describe useful properties of the signal.
+
+The project extracts eleven features from every accepted window.
+These features are divided into time-domain and frequency-domain
+groups.
+
+\subsection{Time-domain features}
+
+Time-domain features describe the signal using its measured
+amplitude values over time.
+
+\begin{longtable}{p{0.25\textwidth}p{0.66\textwidth}}
+\toprule
+\textbf{Feature} & \textbf{Simple explanation} \\
+\midrule
+Mean & The average signal value. It describes the signal's average level. \\
+Standard deviation & Measures how much the signal values vary around their average. \\
+Root Mean Square (RMS) & Measures the effective magnitude or energy-related level of the signal. \\
+Peak-to-peak & The difference between the maximum and minimum signal values. \\
+Absolute peak & The largest absolute signal amplitude. \\
+Skewness & Describes whether the signal distribution is asymmetric. \\
+Kurtosis & Describes the shape and tail behaviour of the signal distribution. \\
+Crest factor & The ratio of absolute peak amplitude to RMS amplitude. \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Mean}
+
+The mean is the average of all samples in a window:
+
+\[
+\mu = \frac{1}{N}\sum_{i=1}^{N}x_i
+\]
+
+Here, \(x_i\) represents an individual vibration sample and
+\(N\) is the number of samples.
+
+\subsubsection{Standard deviation}
+
+Standard deviation measures how spread out the signal values are:
+
+\[
+\sigma =
+\sqrt{
+\frac{1}{N}\sum_{i=1}^{N}(x_i-\mu)^2
+}
+\]
+
+A larger value indicates greater variation around the mean.
+
+\subsubsection{Root Mean Square}
+
+Root Mean Square (RMS) is calculated by squaring the samples,
+calculating their average, and taking the square root:
+
+\[
+RMS =
+\sqrt{
+\frac{1}{N}\sum_{i=1}^{N}x_i^2
+}
+\]
+
+RMS is useful for describing the overall magnitude of a vibration
+signal.
+
+\subsubsection{Peak-to-peak amplitude}
+
+Peak-to-peak amplitude is the difference between the largest
+and smallest values:
+
+\[
+P_{p} = \max(x)-\min(x)
+\]
+
+It describes the total range of the signal in a window.
+
+\subsubsection{Absolute peak}
+
+Absolute peak is the largest absolute sample value:
+
+\[
+P_{\mathrm{abs}} = \max_i |x_i|
+\]
+
+It describes the largest magnitude reached by the signal.
+
+\subsubsection{Skewness and kurtosis}
+
+Skewness describes the asymmetry of the sample distribution.
+Kurtosis describes aspects of its shape and tail behaviour.
+
+The implementation uses Pearson kurtosis, meaning the normal
+distribution reference value is 3 rather than 0.
+
+\subsubsection{Crest factor}
+
+Crest factor compares the largest absolute amplitude with the
+RMS value:
+
+\[
+CF = \frac{P_{\mathrm{abs}}}{RMS}
+\]
+
+It describes how large the signal's peaks are relative to
+its overall effective magnitude.
+
+\subsection{Frequency-domain features}
+
+Frequency-domain features describe how the signal's energy is
+distributed across frequencies.
+
+The implementation uses Welch's power spectral density
+estimation to obtain a frequency representation of each window.
+
+\begin{longtable}{p{0.25\textwidth}p{0.66\textwidth}}
+\toprule
+\textbf{Feature} & \textbf{Simple explanation} \\
+\midrule
+Dominant frequency & The frequency with the strongest non-zero spectral component. \\
+Spectral centroid & The weighted average frequency of the spectrum. \\
+Spectral entropy & Describes how concentrated or spread out the spectral power is. \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Dominant frequency}
+
+Dominant frequency identifies the frequency with the greatest
+spectral power, excluding the zero-frequency component.
+
+It indicates the strongest frequency component in the analysed
+window.
+
+\subsubsection{Spectral centroid}
+
+The spectral centroid is a weighted average of frequencies:
+
+\[
+C =
+\frac{\sum_k f_k P_k}
+{\sum_k P_k}
+\]
+
+where \(f_k\) is a frequency value and \(P_k\) is its
+corresponding spectral power.
+
+It provides a simple description of where spectral power
+is concentrated.
+
+\subsubsection{Spectral entropy}
+
+Spectral entropy describes how the spectral power is distributed.
+A concentrated spectrum and a broadly distributed spectrum
+can have different entropy values.
+
+The implementation first normalizes spectral power into a
+distribution and then calculates entropy.
+
+\section{Feature Groups}
+
+The eleven features can be organized into two groups:
+
+\begin{itemize}
+    \item Eight time-domain features.
+    \item Three frequency-domain features.
+\end{itemize}
+
+The research experiments compare time-domain, frequency-domain,
+and combined feature groups. This helps investigate whether
+different types of signal information contribute differently
+to classification.
+
+\section{Recording-Level RMS Normalization}
+
+The application uses recording-level RMS normalization before
+model inference.
+
+The system calculates the median RMS value across all accepted
+windows in the complete recording. This value is used as a
+reference.
+
+Five amplitude-dependent features are divided by the reference:
+
+\begin{itemize}
+    \item Mean.
+    \item Standard deviation.
+    \item RMS.
+    \item Peak-to-peak amplitude.
+    \item Absolute peak.
+\end{itemize}
+
+The other six features remain unchanged:
+
+\begin{itemize}
+    \item Skewness.
+    \item Kurtosis.
+    \item Crest factor.
+    \item Dominant frequency.
+    \item Spectral centroid.
+    \item Spectral entropy.
+\end{itemize}
+
+In simplified form, for an amplitude-dependent feature \(x\):
+
+\[
+x_{\mathrm{normalized}} =
+\frac{x}{R_{\mathrm{reference}}}
+\]
+
+where \(R_{\mathrm{reference}}\) is the median RMS value
+calculated from the complete recording.
+
+The purpose is to reduce sensitivity to differences in overall
+signal amplitude while preserving other signal characteristics.
+
+\section{Important Limitation of Normalization}
+
+The normalization uses the complete recording to calculate
+its reference value. Therefore, it is an offline preprocessing
+method.
+
+The complete recording must be available before the reference
+value can be calculated. This is not the same as a causal
+streaming method that processes each new window using only
+information available at that time.
+
+The reported specimen-independent normalization results must
+therefore be interpreted as offline evaluation results. They
+do not prove that the same performance can be achieved in
+a real-time streaming system.
+
+\section{Data Quality Summary}
+
+The expanded six-specimen Paderborn feature extraction experiment
+started with 5,420 candidate windows.
+
+The quality checks produced the following summary:
+
+\begin{table}[H]
+\centering
+\caption{Expanded Paderborn data-quality summary.}
+\begin{tabular}{lr}
+\toprule
+\textbf{Item} & \textbf{Count} \\
+\midrule
+Physical specimens & 6 \\
+Recordings & 120 \\
+Candidate windows & 5,420 \\
+Rejected windows & 163 \\
+Accepted windows & 5,257 \\
+Features per accepted window & 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The accepted and rejected counts describe the result of the
+project's preprocessing quality policy. Rejected windows are
+not silently treated as valid model input.
+
+\section{Summary}
+
+The preprocessing pipeline transforms MATLAB vibration recordings
+into structured numerical data. It validates timestamps and
+measurements, rejects windows affected by timing irregularities,
+interpolates accepted windows onto a uniform grid, and extracts
+eleven features.
+
+The application then normalizes five amplitude-dependent features
+using a reference calculated from the complete recording. This
+method was investigated experimentally, but its offline nature
+is an important limitation when considering future streaming use.

@@ -1,0 +1,125 @@
+\chapter{References and Project Sources}
+
+\section{Dataset Sources}
+
+The research uses the following public bearing
+vibration datasets. The exact citation format should
+be aligned with the dataset documentation or the
+original publication associated with the specific
+downloaded files.
+
+\begin{enumerate}
+    \item Case Western Reserve University Bearing Data
+    Center. Bearing data and documentation.
+    \url{https://engineering.case.edu/bearingdatacenter}
+
+    \item Paderborn University. Bearing Data Center and
+    bearing dataset documentation.
+    \url{https://mb.uni-paderborn.de/kat/forschung/bearing-datacenter}
+\end{enumerate}
+
+\section{Software and Framework Documentation}
+
+\begin{enumerate}
+    \item Python Software Foundation. Python
+    documentation.
+    \url{https://docs.python.org/3/}
+
+    \item NumPy. NumPy documentation.
+    \url{https://numpy.org/doc/}
+
+    \item SciPy. SciPy documentation.
+    \url{https://docs.scipy.org/doc/scipy/}
+
+    \item scikit-learn. Machine learning library
+    documentation.
+    \url{https://scikit-learn.org/stable/}
+
+    \item FastAPI. FastAPI documentation.
+    \url{https://fastapi.tiangolo.com/}
+
+    \item Streamlit. Streamlit documentation.
+    \url{https://docs.streamlit.io/}
+
+    \item Docker. Docker documentation.
+    \url{https://docs.docker.com/}
+
+    \item GitHub. GitHub Actions documentation.
+    \url{https://docs.github.com/actions}
+
+    \item GitHub. GitHub Container Registry
+    documentation.
+    \url{https://docs.github.com/packages}
+
+    \item Kubernetes. Kubernetes documentation.
+    \url{https://kubernetes.io/docs/}
+
+    \item Prometheus. Prometheus documentation.
+    \url{https://prometheus.io/docs/}
+
+    \item Grafana Labs. Grafana documentation.
+    \url{https://grafana.com/docs/}
+
+    \item Fluent Bit. Fluent Bit documentation.
+    \url{https://docs.fluentbit.io/}
+
+    \item Elastic. Elasticsearch and Kibana
+    documentation.
+    \url{https://www.elastic.co/guide/}
+
+    \item LangChain. LangChain documentation.
+    \url{https://python.langchain.com/docs/}
+
+    \item Ollama. Ollama documentation.
+    \url{https://docs.ollama.com/}
+\end{enumerate}
+
+\section{Project Implementation Sources}
+
+The following project files provide implementation
+details and reproducibility information:
+
+\begin{itemize}
+    \item \texttt{README.md}: project overview and setup.
+    \item \texttt{docs/MODEL\_EVALUATION\_REPORT.md}:
+    detailed experimental methodology and results.
+    \item \texttt{src/ml/paderborn\_preprocessing.py}:
+    signal loading, validation, and feature extraction.
+    \item \texttt{src/ml/paderborn\_inference.py}:
+    model loading, normalization, and inference.
+    \item \texttt{src/api/main.py}: FastAPI endpoints
+    and response validation.
+    \item \texttt{src/llm/knowledge\_retriever.py}:
+    TF-IDF maintenance knowledge retrieval.
+    \item \texttt{src/llm/maintenance\_explainer.py}:
+    structured explanation and validation.
+    \item \texttt{src/llm/maintenance\_agent.py}:
+    controlled maintenance investigation.
+    \item \texttt{src/ui/streamlit\_app.py}:
+    Streamlit dashboard.
+    \item \texttt{Dockerfile}: container build stages.
+    \item \texttt{.github/workflows/ci.yml}: CI workflow.
+    \item \texttt{deploy/ec2/}: EC2 Compose and Nginx
+    configuration.
+    \item \texttt{k8s/}: Kubernetes and observability
+    manifests.
+    \item \texttt{docs/diagrams/}: architecture and
+    workflow diagrams.
+    \item \texttt{docs/evidence/}: selected screenshots
+    documenting application and engineering activities.
+\end{itemize}
+
+\section{Citation Note}
+
+The dataset references above identify the dataset
+providers. Before final university submission, use
+the citation details recommended by the dataset
+providers and the original papers associated with
+the exact dataset versions used in the experiments.
+
+The software documentation references identify
+the official documentation sites for the tools
+used in the project. They are included to help
+readers understand the technologies and are not
+claims that every optional feature of those tools
+was implemented.

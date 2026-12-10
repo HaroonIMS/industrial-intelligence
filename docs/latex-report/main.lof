@@ -1,0 +1,32 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces High-level architecture of the diagnostic application.}}{8}{figure.caption.7}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Generative AI explanation displayed by the application.}}{55}{figure.caption.30}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Evidence of the RAG integration testing.}}{55}{figure.caption.31}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Evidence of maintenance knowledge retrieval tests.}}{55}{figure.caption.32}%
+\contentsline {figure}{\numberline {7.4}{\ignorespaces Evidence of the LangChain and Ollama client tests.}}{55}{figure.caption.33}%
+\contentsline {figure}{\numberline {7.5}{\ignorespaces Optional maintenance investigation output.}}{56}{figure.caption.34}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces GitHub Actions workflow for building, testing, and publishing the image.}}{63}{figure.caption.35}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Streamlit dashboard and recording upload interface.}}{63}{figure.caption.36}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Grafana infrastructure monitoring dashboard.}}{69}{figure.caption.37}%
+\contentsline {figure}{\numberline {9.2}{\ignorespaces Additional Grafana dashboard view.}}{69}{figure.caption.38}%
+\contentsline {figure}{\numberline {9.3}{\ignorespaces Alertmanager interface and alert information.}}{70}{figure.caption.39}%
+\contentsline {figure}{\numberline {9.4}{\ignorespaces Kibana interface for centralized log inspection.}}{70}{figure.caption.40}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces API HTTP contract test evidence.}}{78}{figure.caption.41}%
+\contentsline {figure}{\numberline {10.2}{\ignorespaces API metrics endpoint test evidence.}}{78}{figure.caption.42}%
+\contentsline {figure}{\numberline {10.3}{\ignorespaces Machine-learning model prediction output.}}{78}{figure.caption.43}%
+\contentsline {figure}{\numberline {10.4}{\ignorespaces Prediction integrity verification evidence.}}{78}{figure.caption.44}%
+\contentsline {figure}{\numberline {10.5}{\ignorespaces Streamlit API client test evidence.}}{79}{figure.caption.45}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

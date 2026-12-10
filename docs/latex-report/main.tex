@@ -1,0 +1,260 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% -------------------------------------------------
+% PACKAGES
+% -------------------------------------------------
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds}
+
+% -------------------------------------------------
+% DOCUMENT CONFIGURATION
+% -------------------------------------------------
+
+\definecolor{linkblue}{RGB}{20,75,135}
+\definecolor{codebackground}{RGB}{245,247,250}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkblue,
+    urlcolor=linkblue,
+    citecolor=linkblue,
+    pdftitle={Industrial Intelligence: Vibration-Based Bearing Condition Monitoring},
+    pdfauthor={Haroon Bacha}
+}
+
+\graphicspath{{../evidence/}{figures/}}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.2}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{codebackground},
+    frame=single,
+    breaklines=true,
+    columns=fullflexible
+}
+
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.8em}
+
+% -------------------------------------------------
+% TITLE INFORMATION
+% Replace placeholders with your actual details.
+% -------------------------------------------------
+
+\title{
+    \Huge\textbf{Industrial Intelligence}\\[0.5cm]
+    \Large Vibration-Based Bearing Condition Monitoring\\
+    and Generative AI-Assisted Maintenance Explanation
+}
+
+\author{
+    Haroon Bacha\\
+    Bachelor of Science in Data Science\\
+    Institute of Management Sciences, Peshawar
+}
+
+\date{December 2026}
+
+% -------------------------------------------------
+% DOCUMENT
+% -------------------------------------------------
+
+
+% -------------------------------------------------
+% OPTIONAL SCREENSHOT HELPER
+% -------------------------------------------------
+\newcommand{\evidencefigure}[2]{%
+    \begin{figure}[htbp]
+        \centering
+        \IfFileExists{../evidence/#1}{%
+            \includegraphics[
+                width=0.90\textwidth,
+                height=0.34\textheight,
+                keepaspectratio
+            ]{../evidence/#1}%
+        }{%
+            \fbox{\parbox{0.85\textwidth}{%
+                Screenshot file not found: \texttt{#1}%
+            }}%
+        }%
+        \caption{#2}
+    \end{figure}
+}
+
+\begin{document}
+
+\pagenumbering{roman}
+
+\begin{titlepage}
+    \centering
+
+    \vspace*{2cm}
+
+    {\Huge\bfseries Industrial Intelligence\par}
+
+    \vspace{0.7cm}
+
+    {\Large Vibration-Based Bearing Condition Monitoring\par}
+    {\Large and Generative AI-Assisted Maintenance Explanation\par}
+
+    \vspace{2cm}
+
+    {\large Project Report\par}
+
+    \vspace{1.5cm}
+
+    {\large Submitted by\par}
+    \vspace{0.3cm}
+    {\Large\bfseries Haroon Bacha\par}
+
+    \vspace{0.5cm}
+
+    {\large Bachelor of Science in Data Science\par}
+    {\large Institute of Management Sciences, Peshawar\par}
+
+    \vfill
+
+
+    \vspace{0.5cm}
+
+    {\large December 2026\par}
+
+\end{titlepage}
+
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+
+I declare that this report describes the design, implementation, and
+evaluation of the Industrial Intelligence project. The experimental
+results and technical descriptions are presented according to the
+project's available implementation and evaluation records.
+
+Any external material used in the final version of this report will
+be acknowledged in the references.
+
+\vspace{1cm}
+
+\textbf{Author:} Haroon Bacha
+
+\vspace{0.5cm}
+
+\textbf{Signature:} \rule{6cm}{0.4pt}
+
+\clearpage
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+% Replace this section with your own acknowledgements.
+I would like to acknowledge the guidance, support, and resources
+provided by the people and institutions who contributed to the
+completion of this project.
+
+\clearpage
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Industrial machines contain rotating components that can deteriorate
+over time. Bearings are important components in many rotating machines.
+Damage to a bearing can produce changes in vibration signals. Analysing
+these signals can help identify patterns associated with different
+bearing conditions.
+
+This project, named Industrial Intelligence, develops an experimental
+predictive-maintenance prototype that analyses vibration recordings
+and presents machine-learning classifications through a web dashboard.
+The system uses vibration data from the Case Western Reserve University
+(CWRU) and Paderborn University bearing datasets during research
+experiments. The application inference pipeline is focused on Paderborn
+MATLAB recordings.
+
+The signal-processing pipeline validates uploaded recordings, divides
+the signals into overlapping windows, extracts eleven time-domain and
+frequency-domain features, and applies recording-level RMS
+normalization. Four machine-learning model families are evaluated:
+Random Forest, Extra Trees, Logistic Regression, and
+HistGradientBoosting.
+
+The application also includes a FastAPI backend and a Streamlit
+dashboard. A retrieval-augmented generation component uses TF-IDF
+similarity to retrieve relevant maintenance knowledge. LangChain and
+a locally hosted Ollama language model are used to generate
+plain-language explanations of supplied diagnostic results. A
+separate optional maintenance investigation agent can retrieve
+supporting information and propose inspection steps. Python validation
+keeps the machine-learning predictions authoritative and prevents
+the language model from changing them.
+
+The project includes Docker-based packaging, a GitHub Actions
+continuous-integration and image-publishing workflow, separate EC2
+Docker Compose and Kubernetes configurations, and monitoring and
+centralized-logging manifests.
+
+Experimental results show strong performance in several
+within-dataset evaluations. However, cross-dataset and
+specimen-independent experiments also reveal important generalization
+challenges. The system is therefore an experimental research prototype,
+not a certified industrial diagnostic product.
+
+\textbf{Keywords:} Predictive maintenance, bearing condition
+monitoring, vibration analysis, machine learning, feature engineering,
+Random Forest, TF-IDF, retrieval-augmented generation, LangChain,
+Ollama, FastAPI, Streamlit, Docker, Kubernetes, Prometheus.
+
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+
+\pagenumbering{arabic}
+
+% -------------------------------------------------
+% CHAPTERS
+% -------------------------------------------------
+
+\include{chapters/01_introduction}
+\include{chapters/02_system_architecture}
+\include{chapters/03_application}
+\include{chapters/04_data_preprocessing}
+\include{chapters/05_machine_learning}
+\include{chapters/06_experiments}
+\include{chapters/07_generative_ai}
+\include{chapters/08_devops_deployment}
+\include{chapters/09_monitoring}
+\include{chapters/10_testing_limitations}
+\include{chapters/11_conclusion}
+\appendix
+\include{chapters/a_glossary}
+\include{chapters/b_presentation_guide}
+\include{chapters/c_viva_questions}
+\include{chapters/d_references}
+
+\end{document}

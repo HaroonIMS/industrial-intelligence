@@ -1,0 +1,307 @@
+\chapter{Generative AI and Knowledge-Based Explanation}
+
+\section{Introduction}
+
+The machine-learning models produce numerical classifications.
+However, a person who is not familiar with machine learning may
+find it difficult to understand what those classifications mean.
+
+The project therefore includes a Generative AI component. Its
+purpose is to explain the machine-learning output in simple
+language and provide relevant maintenance knowledge.
+
+Generative AI does not replace the machine-learning models.
+Python remains responsible for signal processing, predictions,
+validation, and safety checks. The language model receives
+validated information and explains it.
+
+\section{Why Generative AI Is Used}
+
+A numerical result alone does not always communicate enough
+information to an operator or project evaluator. For example,
+a result may contain four model predictions, a recording-level
+classification, and information about data quality.
+
+A language model can turn this information into a readable
+explanation. It can also help connect the result to maintenance
+documents stored in the project's knowledge base.
+
+The intended benefits are:
+\begin{itemize}
+    \item Explain technical results in ordinary language.
+    \item Describe the level of agreement between the models.
+    \item Present relevant maintenance information.
+    \item Clearly communicate uncertainty and limitations.
+    \item Keep the final explanation separate from the numerical
+    prediction process.
+\end{itemize}
+
+\section{Local Language Model with Ollama}
+
+The application uses Ollama to run a language model through a
+local or configured network endpoint. The default model name in
+the application configuration is Qwen 2.5 1.5B.
+
+Ollama provides an interface through which the application can
+send prompts and receive generated responses. The model is not
+the source of the vibration classification. It is used for
+language-based explanation and the optional maintenance
+investigation.
+
+The endpoint and model name are configurable through environment
+variables. This makes it possible to change the model endpoint
+without rewriting the main application logic.
+
+\section{LangChain Integration}
+
+LangChain is used to organize the interaction with the language
+model. The project uses a prompt template and a language-model
+client to construct requests.
+
+The explanation process supplies structured information such as:
+\begin{itemize}
+    \item The four model predictions.
+    \item The validated recording-level agreement.
+    \item The supported bearing-condition labels.
+    \item Relevant retrieved maintenance documents.
+    \item Known limitations of the diagnostic prototype.
+\end{itemize}
+
+The language model is instructed to explain this information
+rather than create a new classification.
+
+\section{Retrieval-Augmented Generation}
+
+Retrieval-Augmented Generation, commonly called RAG, combines
+information retrieval with language generation.
+
+A language model may produce an answer using patterns learned
+during training. However, the answer may not automatically
+include the specific information contained in a project's own
+documents. RAG addresses this by retrieving relevant documents
+and providing their content to the language model as context.
+
+The project's RAG workflow has the following stages:
+
+\begin{enumerate}
+    \item The application constructs a query from the validated
+    diagnostic result and relevant limitations.
+    \item The retriever compares the query with documents in the
+    maintenance knowledge base.
+    \item Relevant documents are ranked using similarity scores.
+    \item Documents that do not meet the configured minimum score
+    are excluded.
+    \item The selected document content is passed to the language
+    model as reference information.
+    \item The language model generates an explanation using the
+    validated diagnostic information and retrieved context.
+    \item Python validates the generated response before it is
+    returned to the application.
+\end{enumerate}
+
+\section{TF-IDF Knowledge Retrieval}
+
+The project uses TF-IDF rather than a vector database or an
+embedding-based retrieval system.
+
+TF-IDF stands for Term Frequency--Inverse Document Frequency.
+It represents text numerically according to the importance of
+terms within documents and across the document collection.
+
+The implementation uses the following configuration:
+\begin{itemize}
+    \item Lowercase text processing.
+    \item English stop-word removal.
+    \item Single-word and two-word features.
+    \item A sparse document-term matrix.
+    \item Cosine similarity for comparing a query with documents.
+\end{itemize}
+
+The knowledge base is stored in
+\texttt{data/knowledge/maintenance\_knowledge.json}.
+Each document contains an identifier, topic, source, section,
+and content. The retriever checks that the required fields are
+present and that document identifiers are unique.
+
+The current knowledge collection includes material about
+specimen-independent validation, physical specimen diversity,
+recording-level normalization, cross-dataset differences,
+uncalibrated model scores, industrial deployment limitations,
+and bearing inspection guidance from manufacturers.
+
+\section{Why TF-IDF Was Selected}
+
+TF-IDF provides a relatively simple and understandable way to
+retrieve documents. It does not require a separate vector
+database service or an embedding model.
+
+This keeps the retrieval component lightweight and makes its
+behaviour easier to inspect. However, TF-IDF is based mainly on
+term overlap. It may fail to retrieve a useful document when a
+query uses different wording from the document.
+
+The retrieval system should therefore be understood as a
+keyword-based information retrieval component, not as a
+human-level understanding system.
+
+\section{Structured JSON Responses}
+
+The explanation component requests a structured JSON response.
+The expected fields are:
+\begin{itemize}
+    \item \texttt{plain\_language\_explanation}
+    \item \texttt{observations}
+    \item \texttt{limitations}
+\end{itemize}
+
+Structured output makes the response easier for Python to
+validate and for the dashboard to display.
+
+The application checks that the required fields exist, that
+their values have the expected types, and that text lengths
+remain within configured limits. It also checks for unsupported
+claims, including wording that could incorrectly present a
+model score as a confirmed physical fault or a calibrated
+probability.
+
+\section{Keeping the Language Model Separate from Prediction}
+
+An important design decision is that the language model must
+not change the machine-learning result.
+
+Python creates and validates the prediction summary. The
+explanation component receives that summary as input. The API
+also compares the prediction information in the generated
+explanation result with the original machine-learning output.
+
+The API serializes the machine-learning result before the
+explanation stage and checks that it remains unchanged
+afterward. This is an integrity check designed to detect
+unintended modification of the prediction data.
+
+The response also reports that the language model cannot change
+the machine-learning prediction.
+
+\section{Deterministic Fallback}
+
+A language model may sometimes return invalid JSON, omit
+required fields, or produce wording that violates the
+application's restrictions.
+
+The project includes a deterministic Python fallback. If the
+generated explanation cannot pass validation after the
+configured attempts, Python constructs a simpler explanation
+from the validated diagnostic information.
+
+This makes the application less dependent on the language
+model producing a perfect response every time. The fallback
+does not create a new machine-learning prediction.
+
+\section{Optional Maintenance Investigation Agent}
+
+In addition to the explanation component, the project contains
+an optional read-only maintenance investigation agent.
+
+The agent is designed to organize supporting information into
+a short investigation summary. It can use two controlled tools:
+\begin{enumerate}
+    \item Retrieve the validated diagnostic summary for the
+    current recording.
+    \item Search the maintenance knowledge base for relevant
+    information.
+\end{enumerate}
+
+The agent is limited to a maximum of four tool calls. Its
+available tools do not provide permission to change model
+predictions, modify files, control machinery, or execute
+maintenance actions.
+
+The Python application validates the diagnostic information
+before exposing it to the agent. It also validates the final
+investigation structure and rejects unsupported statements.
+
+\section{Human Approval and Safety}
+
+The investigation result is intended to support human review.
+It is not an automatic maintenance instruction.
+
+The application marks the investigation as requiring human
+approval. It presents proposed inspection steps and uncertainties
+for a person to review.
+
+The agent does not physically inspect a bearing. It cannot
+confirm that a fault exists, measure the actual condition of a
+machine, or guarantee that a proposed inspection is appropriate
+for every industrial environment.
+
+\section{Complete GenAI Workflow}
+
+The complete explanation workflow can be summarized as follows:
+
+\begin{enumerate}
+    \item The API receives validated machine-learning output.
+    \item Python constructs a deterministic diagnostic summary.
+    \item Python creates a retrieval query.
+    \item TF-IDF retrieves relevant maintenance documents.
+    \item LangChain sends the validated information and retrieved
+    context to the configured Ollama model.
+    \item The model generates a structured explanation.
+    \item Python validates the explanation.
+    \item If validation repeatedly fails, a deterministic
+    explanation is generated.
+    \item The API returns the explanation together with the
+    original machine-learning result.
+\end{enumerate}
+
+\section{Limitations of the GenAI Component}
+
+The GenAI component has several limitations:
+\begin{itemize}
+    \item Retrieved documents may not cover every possible
+    bearing condition or maintenance situation.
+    \item TF-IDF may miss semantically related documents that
+    use different terminology.
+    \item Generated language can still be incomplete or unclear.
+    \item The model depends on the availability and configuration
+    of the Ollama endpoint.
+    \item The agent's output is not a physical inspection or
+    professional maintenance decision.
+\end{itemize}
+
+For these reasons, the project uses structured validation,
+deterministic Python logic, explicit limitations, and human
+review requirements.
+
+\section{Summary}
+
+The Generative AI component makes the diagnostic output easier
+to understand. LangChain organizes model interaction, Ollama
+provides the language model, and TF-IDF retrieves relevant
+maintenance information from the project's local knowledge base.
+
+Python remains responsible for the actual predictions and
+validation. The optional agent is read-only and requires human
+approval. This separation is important because a generated
+explanation must not be confused with proof of a physical
+bearing fault.
+
+
+\section{Implementation and Test Evidence}
+
+The following screenshots document selected parts of the
+Generative AI and knowledge-retrieval implementation.
+
+\evidencefigure{generative-ai.png}
+{Generative AI explanation displayed by the application.}
+
+\evidencefigure{rag-integration-tests.png}
+{Evidence of the RAG integration testing.}
+
+\evidencefigure{knowledge-retrieval-tests.png}
+{Evidence of maintenance knowledge retrieval tests.}
+
+\evidencefigure{langchain-ollama-client-tests.png}
+{Evidence of the LangChain and Ollama client tests.}
+
+\evidencefigure{maintenance-investigation.png}
+{Optional maintenance investigation output.}

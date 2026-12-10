@@ -1,0 +1,151 @@
+\chapter{Introduction}
+
+\section{Background}
+
+Industrial machines are made up of mechanical and electrical components
+that work together to perform useful operations. Many machines contain
+rotating parts, such as shafts, gears, and bearings. These components
+experience repeated mechanical loads during operation.
+
+A bearing supports and guides a rotating shaft. It helps reduce friction
+and allows the shaft to rotate smoothly. If a bearing becomes damaged,
+the machine may produce unusual vibration, noise, heat, or other signs
+of deterioration.
+
+Traditional maintenance can be performed according to a fixed schedule
+or after a problem becomes noticeable. Fixed schedules may result in
+unnecessary maintenance, while waiting until a failure becomes visible
+can increase the risk of unexpected downtime.
+
+Predictive maintenance is an approach that uses information collected
+from equipment to help assess its condition. Instead of relying only on
+a calendar schedule, it analyses measurements such as vibration,
+temperature, and operating information.
+
+This project focuses on vibration-based bearing condition monitoring.
+It uses signal processing and machine learning to examine vibration
+recordings and classify them into supported bearing-condition
+categories.
+
+\section{Problem Statement}
+
+Bearing vibration signals can contain useful information about
+mechanical condition. However, a raw vibration recording is a sequence
+of numerical measurements. It is difficult for a person to interpret
+large amounts of raw signal data directly.
+
+A useful software system must perform several tasks:
+
+\begin{enumerate}
+    \item Accept a vibration recording in a supported file format.
+    \item Check that the recording contains valid data.
+    \item Divide the signal into smaller sections for analysis.
+    \item Calculate meaningful numerical features.
+    \item Apply trained machine-learning models.
+    \item Compare the models' classifications.
+    \item Present the results in a form that is easier to understand.
+\end{enumerate}
+
+The project also investigates how a generative AI component can explain
+machine-learning results using a controlled collection of maintenance
+knowledge. This introduces another challenge: a language model may
+produce incorrect or unsupported statements. The system therefore
+needs validation rules that keep the original machine-learning
+predictions authoritative.
+
+\section{Project Aim}
+
+The main aim is to develop an experimental software platform that
+combines vibration-signal processing, machine learning, knowledge
+retrieval, generative AI explanations, and software deployment
+technologies.
+
+The platform is intended to demonstrate how these technologies can
+work together in a predictive-maintenance research prototype.
+
+\section{Project Objectives}
+
+The objectives are:
+
+\begin{itemize}
+    \item Study bearing vibration datasets and their condition labels.
+    \item Develop a preprocessing pipeline for MATLAB vibration
+    recordings.
+    \item Extract time-domain and frequency-domain signal features.
+    \item Evaluate multiple machine-learning model families.
+    \item Investigate validation strategies that test generalization
+    across recordings and physical specimens.
+    \item Develop an API for submitting recordings and returning
+    structured diagnostic results.
+    \item Build a Streamlit dashboard for uploading recordings and
+    understanding the results.
+    \item Implement TF-IDF-based retrieval of maintenance knowledge.
+    \item Integrate a local language model to explain supplied
+    machine-learning results.
+    \item Add validation rules that prevent generated explanations
+    from modifying the machine-learning classifications.
+    \item Package the application using Docker and prepare separate
+    deployment configurations.
+    \item Include monitoring, alerting, and centralized-logging
+    configurations.
+\end{itemize}
+
+\section{Project Scope}
+
+The project contains two related but distinct areas of work.
+
+\subsection{Research and model evaluation}
+
+The research component uses the CWRU and Paderborn bearing datasets
+to study feature extraction, model performance, recording-level
+validation, cross-dataset generalization, and specimen-independent
+evaluation.
+
+These experiments investigate how well the evaluated models classify
+the recordings available in the selected datasets. Results from one
+experiment must not automatically be interpreted as evidence of
+performance in another dataset or in a real industrial environment.
+
+\subsection{Application and software implementation}
+
+The application component provides a working software workflow for
+Paderborn MATLAB vibration recordings. It validates an uploaded
+recording, processes its signal, applies four supported model
+artifacts, retrieves maintenance knowledge, and produces a structured
+response.
+
+The application supports two output classes:
+
+\begin{itemize}
+    \item Normal
+    \item Outer-race fault
+\end{itemize}
+
+This application scope is narrower than the full set of research
+experiments. In particular, research experiments involving inner-race,
+ball, or mixed conditions do not mean that the deployed inference
+application supports all those categories.
+
+\section{Important Interpretation}
+
+The project is an experimental prototype. A model classification is
+not the same as physical confirmation of a bearing defect.
+
+Similarly, agreement between several machine-learning models does
+not prove that the equipment has a particular physical condition.
+The model scores are not calibrated failure probabilities, and
+the system does not estimate the remaining useful life of a bearing.
+
+The prototype does not directly control machinery, shut down
+equipment, or execute maintenance operations. Any proposed inspection
+steps require human review and approval.
+
+\section{Report Organization}
+
+This report first explains the overall architecture and user-facing
+application. It then describes the datasets, preprocessing pipeline,
+machine-learning methods, and experiments. The following chapters
+explain the retrieval and generative AI components, API, dashboard,
+deployment configurations, and observability stack. The final chapters
+discuss testing, limitations, future improvements, and the project's
+conclusions.

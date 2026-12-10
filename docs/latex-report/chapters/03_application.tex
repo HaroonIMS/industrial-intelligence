@@ -1,0 +1,204 @@
+\chapter{Application and User Interface}
+
+\section{Introduction}
+
+The application provides a graphical interface for submitting
+vibration recordings and reviewing diagnostic results. It is built
+with Streamlit, a Python framework for creating interactive
+data applications.
+
+The dashboard communicates with the FastAPI backend using HTTP.
+The main application configuration obtains the backend address from
+the \texttt{API\_BASE\_URL} environment variable. This allows the
+same dashboard code to communicate with different backend addresses
+in different environments.
+
+\section{Dashboard Pages}
+
+The sidebar provides four main pages.
+
+\subsection{Overview}
+
+The Overview page presents the system status and a short description
+of the diagnostic workflow. It displays whether the API is online,
+the number of supported model families, and the supported file format.
+
+It also presents the major stages of a diagnosis:
+
+\begin{enumerate}
+    \item Upload a recording.
+    \item Preprocess the vibration signal.
+    \item Run the machine-learning models.
+    \item Compare model classifications.
+    \item Generate a plain-language explanation.
+    \item Validate the response.
+\end{enumerate}
+
+Recent diagnostic activity is shown when records exist in the
+current Streamlit session.
+
+\subsection{New diagnosis}
+
+The New diagnosis page allows a user to upload a MATLAB
+\texttt{.mat} recording.
+
+The interface checks that the selected file does not exceed
+100 MB. The user can optionally enable the controlled maintenance
+investigation. This option is disabled by default.
+
+When the user selects the Run bearing diagnosis button, the
+dashboard sends the file and the investigation setting to
+\texttt{POST /api/diagnose}.
+
+The request can take several minutes because it may involve signal
+processing, four model evaluations, knowledge retrieval, and
+language-model generation. The dashboard therefore displays a
+progress message while the request is being processed.
+
+\subsection{Diagnostic history}
+
+The Diagnostic history page displays the recordings processed
+during the current Streamlit session, their timestamps, and
+completion status.
+
+The history is stored in \texttt{st.session\_state}. It is not
+stored in a permanent database. Restarting or losing the session
+does not provide durable historical storage.
+
+The page also allows the user to clear the current session history
+and review the latest diagnostic report.
+
+\subsection{System information}
+
+The System information page retrieves backend information from
+\texttt{/api/info}. It displays the supported model configuration
+and explains important engineering boundaries.
+
+The page warns that model agreement is not a failure probability,
+classification scores are not calibrated probabilities, and a
+classification is not physical confirmation of a bearing condition.
+
+\section{Dashboard Appearance}
+
+The dashboard supports Dark and Light themes. The selected theme is
+stored in Streamlit session state and controls the background,
+panels, text, borders, and accent styling.
+
+The interface uses metric panels, tables, charts, expandable
+sections, and status messages to make the returned information
+easier to navigate.
+
+\section{Displaying Model Predictions}
+
+The dashboard receives the individual model predictions from the API.
+It displays the model family, model name, and predicted condition
+in a table.
+
+A bar chart counts how many models produced each classification.
+This chart is a visualization of model agreement. It is not a
+probability distribution and must not be interpreted as the
+probability that the bearing has failed.
+
+\section{Diagnostic Summary}
+
+The diagnostic report displays several useful pieces of information:
+
+\begin{itemize}
+    \item Number of models evaluated.
+    \item Number of accepted signal windows.
+    \item Number of rejected signal windows.
+    \item Recording duration.
+    \item Number of Normal classifications.
+    \item Number of Outer-race fault classifications.
+\end{itemize}
+
+When all models agree, the dashboard reports their common
+classification while displaying a warning that agreement does
+not confirm a physical defect or prove that equipment is fault-free.
+
+When models disagree, the dashboard explicitly states that no
+single model or majority vote is treated as confirmed truth.
+
+\section{Generative AI Explanation Display}
+
+The dashboard displays the plain-language explanation returned
+by the backend. It also presents observations, Python-controlled
+inspection recommendations, and explanation limitations.
+
+The interface identifies whether the explanation came from
+the Local Ollama language model or from the deterministic
+Python fallback.
+
+The dashboard explains that the language model cannot change
+machine-learning predictions or Python-controlled inspection
+recommendations.
+
+\section{Retrieved Knowledge Display}
+
+Retrieved maintenance documents are shown in an expandable
+section. Each displayed document can include its topic, document
+identifier, source, section, and content.
+
+These documents are reference material from the project's
+curated knowledge collection. They are not direct observations
+from the uploaded vibration recording.
+
+\section{Optional Maintenance Investigation}
+
+If the user enables the investigation option, the backend can
+return an additional investigation report.
+
+The dashboard displays:
+
+\begin{itemize}
+    \item Investigation summary.
+    \item Supporting evidence.
+    \item Uncertainties.
+    \item Proposed inspection steps.
+    \item Human-approval requirement.
+\end{itemize}
+
+The interface warns that proposed inspection steps are not
+authorization to operate, repair, or modify equipment. Human
+approval is required before any proposed maintenance action.
+
+\section{Integrity and Processing Information}
+
+The diagnostic report displays integrity checks returned by
+the backend. It also provides expandable processing information,
+including normalization details and candidate, accepted, and
+rejected window counts.
+
+The user can inspect system limitations and download the complete
+diagnostic response as a JSON file.
+
+\section{Dashboard and Backend Communication}
+
+The dashboard uses the following main HTTP operations:
+
+\begin{longtable}{p{0.27\textwidth}p{0.62\textwidth}}
+\toprule
+\textbf{HTTP operation} & \textbf{Purpose} \\
+\midrule
+GET \texttt{/health} & Checks whether the diagnostic API is responding. \\
+GET \texttt{/api/info} & Retrieves backend and supported-model information. \\
+POST \texttt{/api/diagnose} & Uploads a MATLAB recording and requests a diagnostic response. \\
+\bottomrule
+\end{longtable}
+
+The diagnostic request includes the uploaded file and an
+\texttt{include\_investigation} setting. The dashboard handles
+HTTP errors, timeouts, and connection failures and displays
+an appropriate message to the user.
+
+\section{Application Safety Boundaries}
+
+The interface is designed to communicate uncertainty rather than
+present experimental classifications as guaranteed diagnoses.
+It does not directly control industrial equipment. Its role is
+to provide information for human review.
+
+The distinction between a machine-learning classification,
+a generated explanation, retrieved reference knowledge, and
+a proposed inspection step is important for responsible
+interpretation of the application output.

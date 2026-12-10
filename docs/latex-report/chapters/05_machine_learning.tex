@@ -1,0 +1,327 @@
+\chapter{Machine-Learning Methodology}
+
+\section{Introduction}
+
+After preprocessing, each accepted vibration window is represented
+by eleven numerical features. These features are provided to
+machine-learning models so that they can identify patterns associated
+with the supported bearing conditions.
+
+This chapter explains the four model families used by the application,
+how their predictions are combined at recording level, and how the
+project evaluates model performance.
+
+\section{Why Multiple Models Were Evaluated}
+
+Different machine-learning algorithms learn patterns in different
+ways. A model that performs well on one dataset may not perform
+equally well on another dataset or on recordings from previously
+unseen physical specimens.
+
+The project therefore evaluates four model families:
+
+\begin{enumerate}
+    \item Random Forest.
+    \item Extra Trees.
+    \item Logistic Regression.
+    \item HistGradientBoosting.
+\end{enumerate}
+
+The purpose of evaluating multiple models is to compare their
+behaviour and understand whether their results remain consistent
+under different evaluation conditions.
+
+The four models are not assumed to be equally reliable in every
+situation. Their results must be interpreted using the experimental
+validation strategy and its limitations.
+
+\section{Random Forest}
+
+Random Forest is an ensemble learning algorithm. An ensemble
+combines predictions from multiple individual models.
+
+A Random Forest contains many decision trees. Each tree learns
+decision rules from training data. During prediction, the trees
+produce their outputs and the forest combines them.
+
+For classification, the model can estimate the fraction of trees
+supporting each class. The project uses the model's class scores
+as part of its recording-level prediction process.
+
+The expanded six-specimen recording-level experiment used a
+Random Forest with:
+
+\begin{itemize}
+    \item 300 decision trees.
+    \item Balanced class weights.
+    \item Random state 42.
+    \item Eleven input features.
+\end{itemize}
+
+Balanced class weights help reduce the influence of differences
+in the number of training examples belonging to different classes.
+
+Random Forest was retained as the primary reference model for
+continuity with the project's earlier experiments. This does not
+mean that the experiments proved it to be better than every
+other evaluated model.
+
+\section{Extra Trees}
+
+Extra Trees, also called Extremely Randomized Trees, is another
+tree-based ensemble method.
+
+Like Random Forest, it combines multiple decision trees. However,
+Extra Trees introduces additional randomization when selecting
+splitting rules.
+
+This provides a different way of learning decision boundaries.
+The project evaluates Extra Trees to compare its behaviour
+with Random Forest under the same research conditions.
+
+\section{Logistic Regression}
+
+Logistic Regression is a classification algorithm that estimates
+class scores using a mathematical relationship between input
+features and class outcomes.
+
+Despite its name, it is commonly used for classification rather
+than only for regression tasks.
+
+It provides a useful comparison with tree-based algorithms
+because its decision structure is different.
+
+The project uses a fitted pipeline for its Logistic Regression
+model artifact. The application validates the artifact and
+its supported classes before inference.
+
+\section{HistGradientBoosting}
+
+HistGradientBoosting is a gradient-boosting method based on
+decision trees.
+
+Gradient boosting builds a sequence of models. Each new model
+attempts to improve the errors made by the existing sequence.
+
+The histogram-based approach groups feature values into
+discrete bins, which can make training more efficient for
+suitable datasets.
+
+The project includes HistGradientBoosting as a fourth model
+family. Its experimental results show that its performance
+can vary substantially depending on the validation direction
+and feature representation.
+
+\section{Training and Model Artifacts}
+
+The trained application models are stored as serialized
+artifacts in the project's model directory.
+
+The application expects the following files:
+
+\begin{itemize}
+    \item \texttt{paderborn\_rf.joblib}
+    \item \texttt{paderborn\_extra\_trees.joblib}
+    \item \texttt{paderborn\_logistic\_regression.joblib}
+    \item \texttt{paderborn\_hist\_gradient\_boosting.joblib}
+\end{itemize}
+
+The inference implementation checks model metadata, feature order,
+training classes, normalization information, estimator classes,
+and the availability of probability prediction.
+
+These checks help prevent an incompatible model artifact from
+being used silently.
+
+The application expects two supported output classes:
+
+\begin{itemize}
+    \item Normal.
+    \item Outer-race fault.
+\end{itemize}
+
+Research experiments involving other bearing conditions do not
+expand the application's supported inference classes automatically.
+
+\section{Window-Level Prediction}
+
+The preprocessing pipeline produces multiple feature rows from
+one recording.
+
+Each row represents one accepted signal window. A model evaluates
+these rows and returns class scores for each window.
+
+For a recording with \(M\) accepted windows, the model produces
+a set of window-level outputs:
+
+\[
+P_1, P_2, \ldots, P_M
+\]
+
+Each \(P_i\) contains the model's scores for the supported classes
+for window \(i\).
+
+\section{Recording-Level Aggregation}
+
+The application produces one result for the complete recording
+by averaging the window-level class scores.
+
+For class \(c\), the recording-level score is:
+
+\[
+\overline{P}(c) =
+\frac{1}{M}
+\sum_{i=1}^{M}P_i(c)
+\]
+
+where:
+
+\begin{itemize}
+    \item \(M\) is the number of accepted windows.
+    \item \(P_i(c)\) is the score assigned to class \(c\)
+    for window \(i\).
+    \item \(\overline{P}(c)\) is the average score for that
+    class across the recording.
+\end{itemize}
+
+The predicted recording class is the class with the largest
+average score:
+
+\[
+\widehat{c} =
+\underset{c}{\operatorname{argmax}}\;\overline{P}(c)
+\]
+
+This means that the application returns a recording-level
+classification rather than treating every window as a separate
+physical bearing diagnosis.
+
+\section{Why Recording-Level Aggregation Matters}
+
+A single recording may contain hundreds of overlapping windows.
+Those windows come from the same physical measurement session.
+
+If every window were presented as an independent bearing,
+the system would give a misleading impression of how much
+independent evidence exists.
+
+Recording-level aggregation provides one prediction for the
+complete recording and makes the unit of reporting clearer.
+
+It does not, however, make the window observations statistically
+independent. The windows still originate from the same recording.
+
+\section{Comparing Model Predictions}
+
+The application evaluates all four model families on the same
+processed recording.
+
+Python collects their recording-level predictions and calculates
+how many models selected each supported class.
+
+For example, if three models predict Normal and one predicts
+Outer-race fault, the result is a three-to-one model agreement.
+
+This is a count of model outputs. It is not a probability that
+the bearing is Normal, and it is not proof that the majority
+classification is physically correct.
+
+The application does not treat one model as an authority that
+can override the other models or the original signal-processing
+results.
+
+\section{Why Model Scores Are Not Failure Probabilities}
+
+The models expose class scores through their probability-prediction
+interfaces. These values are used by the inference pipeline to
+compare supported classes and aggregate window-level outputs.
+
+However, the project has not established that these scores are
+calibrated probabilities of real-world bearing failure.
+
+A score such as 0.90 must therefore not be explained as a
+90\% chance that a bearing will fail.
+
+Calibration would require an appropriate evaluation process
+using representative data and a clearly defined probability
+target.
+
+The application communicates this limitation to users.
+
+\section{Model Validation Before Inference}
+
+Before using a model artifact, the inference implementation
+checks important properties, including:
+
+\begin{itemize}
+    \item Expected model family and artifact type.
+    \item Correct feature order.
+    \item Expected training classes.
+    \item Normalization configuration.
+    \item Estimator class information.
+    \item Availability of the \texttt{predict\_proba} interface.
+\end{itemize}
+
+During prediction, the system also checks that the returned
+scores have the expected shape, contain finite values, and
+fall within the valid numerical range.
+
+It verifies that class scores form a valid distribution for
+each prediction.
+
+These checks are important because an incompatible or corrupted
+model artifact should not be treated as a valid diagnostic result.
+
+\section{Model Family Comparison}
+
+The research compared four model families on the same
+RMS-normalized, four-specimen, two-class evaluation setup.
+
+Random Forest, Extra Trees, and Logistic Regression each
+achieved 100\% mean accuracy, macro F1, and balanced accuracy
+in the reported directional specimen-holdout experiments.
+
+HistGradientBoosting achieved 50\% for these mean metrics.
+It succeeded in one evaluation direction and produced completely
+reversed predictions in the other direction.
+
+These results show that model behaviour can depend strongly
+on the training and testing specimens. They do not establish
+that one model family is universally superior.
+
+Random Forest remained the primary reference model for
+continuity, while the other models provide additional
+comparative information.
+
+\section{Machine-Learning Workflow Summary}
+
+The application's machine-learning workflow can be summarized
+as follows:
+
+\begin{enumerate}
+    \item Load and validate the trained model artifacts.
+    \item Receive the eleven features extracted from accepted windows.
+    \item Apply the configured recording-level normalization.
+    \item Evaluate all accepted windows using each model.
+    \item Validate the shape and numerical values of model scores.
+    \item Average window-level scores for each recording.
+    \item Select the highest-scoring supported class for each model.
+    \item Compare the four recording-level predictions.
+    \item Return the predictions and agreement information to the API.
+\end{enumerate}
+
+\section{Summary}
+
+The project uses four different machine-learning model families
+to classify processed vibration recordings. Each model evaluates
+the accepted windows, and its scores are averaged to produce
+one recording-level result.
+
+Python validates model artifacts and prediction outputs.
+The application reports model agreement as a count of model
+classifications, not as a failure probability.
+
+The research results demonstrate that high accuracy on a
+particular evaluation setup does not automatically establish
+reliability on different datasets or previously unseen physical
+specimens. The next chapter examines these experiments in detail.

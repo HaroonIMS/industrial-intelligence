@@ -1,0 +1,343 @@
+\chapter{Likely Viva Questions and Suggested Answers}
+
+\section{Project and Problem}
+
+\subsection*{1. What is the main purpose of this project?}
+
+The project analyses bearing vibration recordings using
+signal preprocessing and machine learning. It presents
+the results through a web application and uses Generative
+AI to explain the results with relevant maintenance
+knowledge.
+
+\subsection*{2. Why did you select bearing vibration analysis?}
+
+Bearings are important mechanical components in rotating
+machines. Their vibration signals can contain patterns
+associated with different bearing conditions. Analysing
+these signals is a useful research problem for applying
+signal processing and machine learning.
+
+\subsection*{3. What are the main parts of the project?}
+
+The main parts are vibration preprocessing, feature
+extraction, machine-learning inference, a FastAPI backend,
+a Streamlit dashboard, TF-IDF knowledge retrieval,
+Generative AI explanation, Docker, CI automation, and
+monitoring and logging configurations.
+
+\subsection*{4. Is this a production-ready industrial diagnostic system?}
+
+No. It is an experimental prototype. Its supported
+classes, datasets, validation methods, offline
+normalization, and operational limitations are documented.
+It does not replace physical inspection or professional
+maintenance decisions.
+
+\section{Datasets and Preprocessing}
+
+\subsection*{5. Which datasets are used?}
+
+The research uses the Case Western Reserve University
+bearing dataset and the Paderborn University bearing
+dataset.
+
+\subsection*{6. Why are recordings divided into windows?}
+
+A complete recording may contain a large number of
+measurements. Dividing it into smaller sections makes
+it possible to calculate features from local portions
+of the signal and provide structured input to the
+machine-learning models.
+
+\subsection*{7. Why do windows overlap?}
+
+Overlap allows neighbouring windows to share part of
+the signal. This provides more windows from a recording
+and reduces the amount of signal between neighbouring
+segments that would otherwise be skipped.
+
+\subsection*{8. What is the purpose of timestamp validation?}
+
+The signal measurements are associated with timestamps.
+Irregular timing can affect feature calculations.
+The preprocessing pipeline identifies intervals outside
+its configured limits and rejects windows affected by
+those intervals.
+
+\subsection*{9. Why is interpolation used?}
+
+The accepted windows are interpolated onto a uniform
+time grid. This provides a consistent time spacing for
+the subsequent signal calculations.
+
+\subsection*{10. Which features are extracted?}
+
+The project extracts eleven features: mean, standard
+deviation, RMS, peak-to-peak value, absolute peak,
+skewness, kurtosis, crest factor, dominant frequency,
+spectral centroid, and spectral entropy.
+
+\subsection*{11. What is RMS?}
+
+RMS means Root Mean Square. It is a measure of the
+effective magnitude of a signal and is commonly used
+to describe vibration amplitude.
+
+\subsection*{12. What is the difference between time-domain and
+frequency-domain features?}
+
+Time-domain features describe the signal values directly
+over time. Frequency-domain features describe how the
+signal's energy or content is distributed across
+frequencies.
+
+\section{Machine Learning and Evaluation}
+
+\subsection*{13. Which machine-learning models are used?}
+
+The application uses Random Forest, Extra Trees,
+Logistic Regression, and HistGradientBoosting.
+
+\subsection*{14. Why use more than one model?}
+
+Different model families learn patterns in different
+ways. Comparing them helps examine whether the results
+are consistent across different learning approaches.
+Agreement is useful information, but it does not prove
+that a physical fault exists.
+
+\subsection*{15. What is the difference between a window-level
+and recording-level prediction?}
+
+A window-level prediction describes one segment of a
+recording. A recording-level prediction combines
+information from the accepted windows and produces
+one result for the complete recording.
+
+\subsection*{16. Why is recording-level evaluation important?}
+
+The application reports one result for a complete
+recording. Recording-level evaluation therefore
+matches the application's output more closely and
+prevents a large number of windows from being treated
+as if they were independent recordings.
+
+\subsection*{17. What is grouped validation?}
+
+Grouped validation keeps related samples in the same
+partition. In this project, windows from a recording
+are grouped by recording identifier so that windows
+from the same recording are not split between training
+and testing folds.
+
+\subsection*{18. Does recording-grouped validation prove
+specimen-independent generalization?}
+
+No. It prevents windows from the same recording from
+being split across the folds, but recordings from the
+same physical specimen may still appear in both
+training and testing data.
+
+\subsection*{19. What is specimen-independent evaluation?}
+
+It evaluates a model on physical specimens that were
+not used to train that model. This is a stronger test
+of whether the model can generalize to different
+individual bearings.
+
+\subsection*{20. Why did cross-dataset performance decrease?}
+
+CWRU and Paderborn have different measurement
+environments and recording characteristics. Differences
+in sensors, mounting, acquisition systems, bearings,
+and operating conditions may affect the feature
+distributions. The experiments do not isolate one
+specific cause.
+
+\subsection*{21. Why did RMS normalization improve the
+specimen-independent results?}
+
+The experiments found that normalizing selected
+amplitude-dependent features using a reference RMS
+value improved the tested four-specimen binary
+evaluation. This is an experimental result for the
+tested setup, not proof that the method will work
+for every bearing or operating condition.
+
+\subsection*{22. Why is the normalization method described
+as offline?}
+
+The reference RMS value is calculated using the
+complete recording. A streaming system would not
+normally have the complete future recording available
+when processing an earlier segment.
+
+\subsection*{23. What is macro F1-score?}
+
+F1-score combines precision and recall. Macro F1
+calculates the F1-score for each class and then
+averages the class scores equally.
+
+\subsection*{24. What is balanced accuracy?}
+
+Balanced accuracy is the average recall across
+classes. It helps provide a more balanced view when
+the number of samples in each class differs.
+
+\subsection*{25. Are the model scores failure probabilities?}
+
+No. The scores are estimator outputs and have not
+been established as calibrated probabilities of
+physical bearing failure.
+
+\section{Application and Generative AI}
+
+\subsection*{26. Why use FastAPI?}
+
+FastAPI provides the backend interface. It receives
+recording uploads, invokes the diagnostic workflow,
+and returns structured results to the dashboard.
+
+\subsection*{27. Why use Streamlit?}
+
+Streamlit provides a Python-based interactive
+dashboard. It allows users to upload recordings and
+view diagnostic information without building a
+separate frontend application.
+
+\subsection*{28. What is RAG?}
+
+Retrieval-Augmented Generation retrieves relevant
+documents and supplies them to a language model as
+context. This helps the model produce an explanation
+that refers to the project's maintenance knowledge.
+
+\subsection*{29. Why use TF-IDF instead of a vector database?}
+
+The project uses TF-IDF because it provides a
+lightweight keyword-based retrieval approach without
+requiring a separate vector database service or an
+embedding model.
+
+\subsection*{30. What is LangChain used for?}
+
+LangChain organizes prompts and interactions with
+the language model. It is used in the project's
+Ollama-based explanation workflow.
+
+\subsection*{31. What is Ollama used for?}
+
+Ollama provides the configured language-model service.
+The application sends prompts to that service and
+receives generated text.
+
+\subsection*{32. Can the language model change a prediction?}
+
+No. Python calculates and validates the predictions.
+The language model receives the validated result for
+explanation. The API also checks prediction integrity.
+
+\subsection*{33. Why is a deterministic fallback included?}
+
+A language model may return invalid or unsupported
+output. The fallback allows Python to provide a
+simpler explanation based on validated diagnostic
+information when generated output repeatedly fails
+validation.
+
+\subsection*{34. What does the maintenance agent do?}
+
+The optional read-only agent retrieves the validated
+diagnostic summary and searches the maintenance
+knowledge base. It organizes supporting information
+and proposed inspection steps for human review.
+
+\subsection*{35. Does the agent automatically perform maintenance?}
+
+No. It is read-only and requires human approval.
+It cannot control machinery or physically inspect
+a bearing.
+
+\section{DevOps and Observability}
+
+\subsection*{36. Why use Docker?}
+
+Docker packages the application and its dependencies
+into a container image. This makes building and
+running the application more repeatable across
+compatible environments.
+
+\subsection*{37. What does GitHub Actions do?}
+
+The workflow builds the Docker test image, runs the
+configured unit tests, and builds the application
+image. For eligible main-branch pushes, it publishes
+the image to GHCR.
+
+\subsection*{38. Does the CI workflow deploy Kubernetes?}
+
+No. The supplied workflow builds, tests, and publishes
+the image. The Kubernetes manifests are a separate
+runtime configuration and are not automatically
+applied by this workflow.
+
+\subsection*{39. What is the purpose of Nginx in the EC2
+configuration?}
+
+Nginx acts as a reverse proxy. It provides the HTTP
+entry point, applies the configured Basic Authentication,
+and forwards requests to the internal dashboard service.
+
+\subsection*{40. What is Prometheus used for?}
+
+Prometheus collects and stores numerical metrics from
+configured application and infrastructure targets.
+
+\subsection*{41. What is Grafana used for?}
+
+Grafana displays collected metrics through dashboards,
+making it easier to observe system behaviour.
+
+\subsection*{42. What is the logging pipeline?}
+
+Fluent Bit collects container logs and forwards them
+to Elasticsearch. Kibana provides an interface for
+searching and exploring the stored logs.
+
+\subsection*{43. Does Alertmanager send email notifications
+in the current configuration?}
+
+The supplied configuration uses a default receiver
+and does not define an external email or messaging
+integration. Therefore, automatic external
+notifications should not be claimed.
+
+\section{Limitations and Future Work}
+
+\subsection*{44. What is the biggest research limitation?}
+
+The available physical specimen diversity is limited.
+The four-specimen binary holdout is useful evidence,
+but it is not enough to establish generalization
+across a large industrial bearing population.
+
+\subsection*{45. What would you improve first?}
+
+I would prioritize evaluation on more unseen physical
+specimens and investigate a streaming-compatible
+normalization method. I would also examine robustness
+across sensors, operating conditions, and datasets.
+
+\subsection*{46. Can the system estimate remaining useful life?}
+
+No. Remaining useful life estimation is outside the
+current project's implemented scope.
+
+\subsection*{47. What is the main lesson from this project?}
+
+A high model score is not enough by itself. The
+evaluation method, dataset, physical specimens,
+preprocessing assumptions, and deployment limitations
+must all be understood before making claims about
+real-world reliability.

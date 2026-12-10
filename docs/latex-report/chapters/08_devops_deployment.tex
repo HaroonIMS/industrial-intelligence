@@ -1,0 +1,317 @@
+\chapter{DevOps, Containerization and Deployment}
+
+\section{Introduction}
+
+A machine-learning application is not complete merely because
+a model can run in a Python script. It also needs a repeatable
+way to install dependencies, start its services, test changes,
+package software, and make the application accessible.
+
+This project applies DevOps practices to organize these tasks.
+Docker is used to package the application, GitHub Actions
+automates continuous integration, GitHub Container Registry
+stores the published image, and separate deployment
+configurations describe how the application can run in
+different environments.
+
+An important distinction is that the project contains more
+than one deployment configuration. The local Docker Compose
+setup, EC2 Compose setup, and Kubernetes manifests are separate
+configurations. They should not be interpreted as one
+automatically connected deployment pipeline.
+
+\section{What DevOps Means in This Project}
+
+DevOps combines software development practices with the
+processes used to build, test, package, deploy, and operate
+software.
+
+The project applies these ideas through:
+\begin{itemize}
+    \item Version-controlled source code.
+    \item A defined Python dependency list.
+    \item Docker image construction.
+    \item Automated tests in GitHub Actions.
+    \item Container image publishing to GHCR.
+    \item Separate runtime configuration for EC2.
+    \item Kubernetes manifests for a container orchestration
+    environment.
+    \item Monitoring and centralized logging configurations.
+\end{itemize}
+
+These practices improve repeatability and make the system
+easier to inspect and maintain.
+
+\section{Python Dependencies}
+
+The file \texttt{requirements.txt} defines the main Python
+dependencies and their versions.
+
+The dependencies cover several areas:
+\begin{itemize}
+    \item Numerical processing with NumPy and SciPy.
+    \item Data handling with Pandas.
+    \item Machine learning with scikit-learn.
+    \item Model artifact loading with Joblib.
+    \item API development with FastAPI and Uvicorn.
+    \item Dashboard development with Streamlit.
+    \item Metrics collection with Prometheus Client.
+    \item Language-model integration with LangChain packages.
+\end{itemize}
+
+Pinning package versions helps make installations more
+consistent. It does not guarantee that every operating system
+or hardware environment will behave identically, but it
+reduces unexpected changes caused by dependency upgrades.
+
+\section{Docker Image}
+
+Docker packages an application and its required runtime
+dependencies into an image. A container is created from that
+image.
+
+The project's Dockerfile uses multiple build stages. The
+application image contains the Python runtime, required system
+libraries, Python dependencies, application source, model
+artifacts, and maintenance knowledge files.
+
+The application runs under a non-root user with UID 10001.
+This is preferable to running the application as the root user
+inside the container because it reduces the permissions
+available to the application process.
+
+The Dockerfile also defines a test stage. This stage includes
+the test files and provides an entry point for running the
+Python unit tests.
+
+Ollama is not installed inside this application image. The
+language-model endpoint is configured separately.
+
+\section{Why Containerization Is Useful}
+
+Without containerization, an application may depend on
+specific packages and system libraries installed manually on
+a computer. Recreating the same environment on another
+computer can be difficult.
+
+A Docker image provides a defined software environment. It
+can be built, tested, stored in a registry, and run on
+compatible container platforms.
+
+Containerization does not remove every deployment challenge.
+The host still needs appropriate resources, network
+connectivity, configuration, storage, and access to external
+services such as the configured Ollama endpoint.
+
+\section{Local Docker Compose Configuration}
+
+The root \texttt{compose.yaml} describes a local application
+environment containing three services:
+\begin{enumerate}
+    \item The diagnostic command-line service.
+    \item The FastAPI service.
+    \item The Streamlit dashboard.
+\end{enumerate}
+
+The diagnostic service is configured with a command-line
+profile and a read-only mount for the extracted Paderborn
+dataset. The API runs Uvicorn on port 8001, bound to the
+loopback interface. The dashboard runs Streamlit on port
+8502 and communicates with the API.
+
+The local configuration uses host networking. As a result,
+the services use the host network namespace rather than
+separate Compose bridge networks.
+
+This configuration is intended for the local environment.
+It is not the same as the EC2 deployment configuration or
+the Kubernetes manifests.
+
+\section{Continuous Integration with GitHub Actions}
+
+The project contains a GitHub Actions workflow named
+\texttt{Industrial Intelligence CI/CD}.
+
+The workflow is triggered by pushes to the main branch,
+pull requests targeting the main branch, and manual
+workflow dispatch.
+
+The main automated stages are:
+\begin{enumerate}
+    \item Check out the repository.
+    \item Configure Docker Buildx.
+    \item Build the Docker test target.
+    \item Run the unit tests inside the test image.
+    \item Build the application image.
+\end{enumerate}
+
+This automated process helps detect build and test problems
+before an image is published.
+
+\section{Publishing Images to GHCR}
+
+For eligible pushes to the main branch, the workflow publishes
+the application image to GitHub Container Registry (GHCR).
+
+The image is tagged using the Git commit SHA and also with
+the \texttt{latest} tag.
+
+A commit-based tag identifies a particular source revision.
+This is useful because a deployment can refer to a specific
+image version rather than relying only on a moving tag.
+
+The workflow publishes the image after the Docker CI job
+succeeds. It does not automatically deploy the Kubernetes
+manifests or perform the EC2 deployment.
+
+\section{EC2 Deployment Configuration}
+
+The project has a separate EC2 deployment configuration under
+\texttt{deploy/ec2/}.
+
+The EC2 Compose file describes the API, Streamlit dashboard,
+and Nginx reverse proxy. The application services use the
+GHCR image and can be configured with a specific image tag.
+
+The API listens on the EC2 host's loopback interface at port
+8001. The dashboard listens on loopback port 8502. Nginx
+provides the external HTTP entry point on port 80 and forwards
+requests to the dashboard.
+
+The EC2 configuration uses a separately configured Ollama
+endpoint. Ollama is not part of the application container.
+
+\section{Nginx Reverse Proxy}
+
+Nginx acts as a reverse proxy in the EC2 configuration.
+
+A reverse proxy accepts a request from a client and forwards
+it to an internal application service. The client does not
+need to connect directly to the internal Streamlit port.
+
+The Nginx configuration includes:
+\begin{itemize}
+    \item An HTTP listening endpoint on port 80.
+    \item Basic Authentication using a configured password file.
+    \item A maximum request body size suitable for the
+    application's upload limit.
+    \item Proxy forwarding to the Streamlit dashboard.
+    \item WebSocket-related headers and proxy timeouts.
+    \item A simple \texttt{/healthz} response.
+\end{itemize}
+
+Basic Authentication provides an access-control layer, but
+it should not be treated as a complete production security
+solution. A real public deployment should also use HTTPS,
+managed credentials, suitable network restrictions, and
+regular security updates.
+
+\section{Kubernetes Configuration}
+
+The repository also contains Kubernetes manifests under
+\texttt{k8s/}. These manifests describe another way to run
+the application and its supporting services.
+
+The application resources use the namespace
+\texttt{industrial-intelligence}. The API is exposed internally
+through a ClusterIP service on port 8000. The Streamlit
+dashboard is exposed through a NodePort service on port 30080.
+
+The manifests also define application configuration,
+resource settings, health probes, and security contexts.
+
+The application containers use a non-root user and drop
+Linux capabilities. The configuration also uses the
+RuntimeDefault seccomp profile.
+
+\section{Kubernetes Health Checks}
+
+Kubernetes probes help determine whether an application
+container has started and whether it can continue receiving
+traffic.
+
+The project manifests define startup, readiness, and
+liveness probes:
+\begin{itemize}
+    \item A startup probe gives the application time to start.
+    \item A readiness probe indicates whether the container
+    is ready to receive requests.
+    \item A liveness probe helps detect a container that is
+    no longer operating correctly.
+\end{itemize}
+
+These probes support container lifecycle management. They
+do not prove that the machine-learning model is scientifically
+reliable or that a physical bearing has been diagnosed correctly.
+
+\section{Understanding the Three Runtime Configurations}
+
+The project contains three distinct runtime configurations:
+
+\begin{description}
+    \item[Local Compose:] Used to describe a local development
+    environment containing the diagnostic command, API, and
+    dashboard.
+
+    \item[EC2 Compose:] Describes the API, dashboard, and
+    Nginx reverse proxy using a GHCR image and an external
+    Ollama endpoint.
+
+    \item[Kubernetes:] Describes the application and supporting
+    infrastructure using Kubernetes resources and services.
+\end{description}
+
+These configurations serve different purposes. Their
+existence in the repository does not by itself prove that
+all three environments are running simultaneously.
+
+\section{What the CI/CD Workflow Does Not Do}
+
+It is important to describe automation accurately.
+
+The GitHub Actions workflow builds and tests the Docker image
+and publishes the image to GHCR for eligible main-branch
+pushes. The workflow does not automatically apply the
+Kubernetes manifests, update an EC2 server, or perform a
+complete deployment to every environment.
+
+The EC2 Compose configuration describes how an EC2 host can
+run the published image. The Kubernetes manifests describe
+a separate Kubernetes runtime configuration.
+
+This separation avoids claiming that a deployment step
+exists when it is not part of the configured workflow.
+
+\section{Benefits and Limitations of the DevOps Setup}
+
+The setup provides repeatable image construction, automated
+build and test steps, versioned image publishing, and
+separate runtime configurations.
+
+However, deployment still requires correct configuration,
+credentials, network access, compatible infrastructure,
+and operational monitoring. A successful image build does
+not guarantee that every runtime dependency is available.
+
+\section{Summary}
+
+The project uses Docker to package the application,
+GitHub Actions to automate build and test tasks, and GHCR
+to store published images. Separate Compose and Kubernetes
+configurations describe different runtime environments.
+
+The CI workflow publishes images but does not automatically
+deploy the EC2 or Kubernetes environments. This distinction
+is important when explaining the actual DevOps architecture.
+
+
+\section{Implementation Evidence}
+
+The following screenshots provide visual evidence of
+selected application and CI workflow components.
+
+\evidencefigure{github-actions-cicd-pipeline.png}
+{GitHub Actions workflow for building, testing, and publishing the image.}
+
+\evidencefigure{dashboard-and-upload.png}
+{Streamlit dashboard and recording upload interface.}

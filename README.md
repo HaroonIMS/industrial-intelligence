@@ -686,6 +686,9 @@ test coverage.
 ## 16. Detailed Documentation
 
 - [Architecture and UML Diagrams](docs/diagrams/README.md)
+- [Complete LaTeX Project Report (PDF)](docs/latex-report/main.pdf)
+- [LaTeX Report Source (main.tex)](docs/latex-report/main.tex)
+- [LaTeX Chapters and Appendices](docs/latex-report/chapters/)
 
 
 For the full research methodology and experimental evidence:

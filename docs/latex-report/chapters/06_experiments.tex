@@ -1,0 +1,990 @@
+\chapter{Experimental Methodology and Results}
+
+\section{Introduction}
+
+A machine-learning model must be evaluated using data that was not
+used to train it. This helps us understand whether the model has
+learned patterns that can be applied to new recordings.
+
+However, the way data is divided into training and testing groups
+has a major effect on the meaning of an evaluation result. For
+example, two signal windows taken from the same physical recording
+may contain very similar information. If some windows are used
+for training and other windows from the same recording are used
+for testing, the test result may be overly optimistic.
+
+For this reason, the project evaluates models using several
+different experimental designs. These include recording-grouped
+validation, leave-one-load-out evaluation, cross-dataset testing,
+specimen-independent evaluation, feature ablation, and model
+family comparison.
+
+This chapter explains the experiments separately because their
+datasets, conditions, and validation methods are not identical.
+Their accuracy figures should therefore not be treated as if
+they came from one common test.
+
+\section{Evaluation Metrics}
+
+The project uses accuracy, macro F1-score, and balanced accuracy
+to evaluate classification performance.
+
+\subsection{Accuracy}
+
+Accuracy is the proportion of predictions that are correct.
+
+\[
+\text{Accuracy} =
+\frac{\text{Number of correct predictions}}
+{\text{Total number of predictions}}
+\]
+
+For example, if a model correctly classifies 90 out of 100
+recordings, its accuracy is 90\%.
+
+Accuracy is easy to understand, but it may hide poor performance
+on a smaller class when the dataset contains unequal numbers
+of examples from different classes.
+
+\subsection{Precision and recall}
+
+Precision measures how many predictions assigned to a class
+were correct.
+
+\[
+\text{Precision} =
+\frac{TP}{TP+FP}
+\]
+
+Recall measures how many actual examples of a class were
+successfully identified.
+
+\[
+\text{Recall} =
+\frac{TP}{TP+FN}
+\]
+
+Here, \(TP\) represents true positives, \(FP\) represents
+false positives, and \(FN\) represents false negatives.
+
+\subsection{F1-score}
+
+The F1-score combines precision and recall using their harmonic
+mean.
+
+\[
+F1 = 2 \times
+\frac{\text{Precision}\times\text{Recall}}
+{\text{Precision}+\text{Recall}}
+\]
+
+The macro F1-score calculates the F1-score separately for
+each class and then takes the average. Each class receives
+equal weight, regardless of how many examples it contains.
+
+\subsection{Balanced accuracy}
+
+Balanced accuracy calculates recall for each class and then
+takes the average across classes.
+
+For a four-class problem:
+
+\[
+\text{Balanced Accuracy} =
+\frac{R_1+R_2+R_3+R_4}{4}
+\]
+
+where \(R_i\) is the recall of class \(i\).
+
+This metric is useful when the number of samples differs
+between classes.
+
+\subsection{Window-level and recording-level metrics}
+
+A window-level metric evaluates individual signal windows.
+A recording-level metric evaluates the final classification
+for an entire recording.
+
+These are different evaluation units. A recording may contain
+many windows, but it represents one original measurement
+recording. The project therefore reports both types of
+performance where available.
+
+\section{Why Grouped Validation Is Important}
+
+A vibration recording is divided into multiple overlapping
+windows. Neighbouring windows can share a large portion of
+their original signal because the windowing process uses
+50\% overlap.
+
+If windows from the same recording appear in both training
+and testing sets, the model may encounter highly similar
+signal information during both stages.
+
+This creates a risk of data leakage and can make the evaluation
+look better than performance on a genuinely new recording.
+
+The project uses recording identifiers as groups in
+StratifiedGroupKFold validation. This method attempts to
+preserve class proportions while ensuring that windows
+belonging to one recording are assigned to the same fold.
+
+In simple terms, when a recording is selected for testing,
+its windows are not also used to train the model in that fold.
+
+This is a stronger evaluation design than randomly splitting
+all windows without considering their original recordings.
+
+It does not, however, guarantee that the test set contains
+previously unseen physical bearing specimens. Recording-level
+and specimen-level independence are different concepts.
+
+\section{Experiment 1: CWRU Feature-Group Evaluation}
+
+\subsection{Objective}
+
+The first experiment examines how different groups of signal
+features perform on the Case Western Reserve University
+bearing dataset.
+
+It compares time-domain features, frequency-domain features,
+and a combination of both groups.
+
+\subsection{Dataset and setup}
+
+The experiment uses 16 recordings, with four recordings
+for each of the following classes:
+
+\begin{itemize}
+    \item Normal
+    \item Inner-race fault
+    \item Ball fault
+    \item Outer-race fault
+\end{itemize}
+
+The drive-end vibration signals are sampled at 12 kHz.
+The recordings are divided into windows containing 2,048
+samples, with 50\% overlap.
+
+The evaluation contains 3,065 windows from 16 recordings.
+StratifiedGroupKFold is used to keep each original recording
+within a single fold.
+
+\subsection{Results}
+
+\begin{table}[H]
+\centering
+\caption{CWRU feature-group evaluation results}
+\label{tab:cwru-feature-groups}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Feature group} &
+\textbf{Window accuracy} &
+\textbf{Recording accuracy} \\
+\midrule
+Time-domain & 100.00\% & 100.00\% \\
+Frequency-domain & 99.09\% & 100.00\% \\
+Combined & 100.00\% & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretation}
+
+All three feature configurations achieved 100\% recording-level
+accuracy in this evaluation. The frequency-domain configuration
+had slightly lower window-level accuracy.
+
+These results indicate that the selected features were highly
+effective at distinguishing the classes represented in this
+particular CWRU experiment.
+
+However, the dataset contains only four recordings per class
+in this setup. A perfect result on these recordings does not
+prove that the model will achieve the same performance on
+other bearing specimens, sensors, machines, or operating
+conditions.
+
+\section{Experiment 2: CWRU Leave-One-Load-Out Evaluation}
+
+\subsection{Objective}
+
+This experiment investigates whether the model can maintain
+performance when recordings from a tested load condition
+are held out from training.
+
+Instead of randomly distributing windows, the evaluation
+holds out recordings associated with a load condition.
+
+\subsection{Feature configurations}
+
+Two configurations are compared:
+
+\begin{itemize}
+    \item The full set of eleven features.
+    \item A reduced set of ten features.
+\end{itemize}
+
+\subsection{Results}
+
+Both configurations achieved the following mean results:
+
+\begin{table}[H]
+\centering
+\caption{CWRU leave-one-load-out evaluation}
+\label{tab:cwru-load-results}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Feature configuration} &
+\textbf{Accuracy} &
+\textbf{Macro F1} &
+\textbf{Balanced accuracy} \\
+\midrule
+Eleven features & 100.00\% & 100.00\% & 100.00\% \\
+Ten features & 100.00\% & 100.00\% & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The evaluated held-out recordings also achieved 100\%
+classification accuracy.
+
+\subsection{Interpretation}
+
+The results show that the evaluated configurations performed
+successfully on the load conditions included in this experiment.
+
+The result must be interpreted within the limits of the
+available CWRU recordings. It does not establish that the
+model will work under every possible load, speed, sensor
+configuration, or industrial operating environment.
+
+\section{Experiment 3: Original Paderborn Three-Specimen Evaluation}
+
+\subsection{Objective}
+
+The original Paderborn experiment evaluates feature groups
+using a smaller selected collection of Paderborn recordings.
+
+\subsection{Dataset and setup}
+
+The experiment contains:
+
+\begin{itemize}
+    \item 60 vibration recordings.
+    \item 2,605 accepted signal windows.
+    \item Three selected physical specimens.
+    \item Recording-grouped validation.
+\end{itemize}
+
+The experiment compares time-domain, frequency-domain, and
+combined features.
+
+\subsection{Results}
+
+\begin{table}[H]
+\centering
+\caption{Original Paderborn feature-group results}
+\label{tab:paderborn-original}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Feature group} &
+\textbf{Window accuracy} &
+\textbf{Recording accuracy} \\
+\midrule
+Time-domain & 100.00\% & 100.00\% \\
+Frequency-domain & 99.92\% & 100.00\% \\
+Combined & 100.00\% & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretation}
+
+The selected feature groups performed very well on this
+recording-grouped experiment.
+
+An important limitation is that only one physical specimen
+represented each evaluated class in this original setup.
+Separating recordings during validation does not make the
+physical specimens independent.
+
+The experiment therefore provides evidence about classification
+of held-out recordings from the selected specimens, not
+generalization to a broad population of unseen bearings.
+
+\section{Experiment 4: Expanded Paderborn Six-Specimen Evaluation}
+
+\subsection{Objective}
+
+The next experiment expands the Paderborn research dataset
+to include six physical specimens. Its purpose is to examine
+whether the selected features and model can distinguish
+recordings from a larger selection of specimens.
+
+\subsection{Selected specimens}
+
+The six specimens are:
+
+\begin{longtable}{p{0.18\textwidth}p{0.30\textwidth}p{0.42\textwidth}}
+\toprule
+\textbf{Specimen} & \textbf{Condition} & \textbf{Description} \\
+\midrule
+K001 & Normal & Normal bearing specimen. \\
+K002 & Normal & Normal bearing specimen. \\
+KA04 & Outer-race fault & Outer-race fatigue pitting. \\
+KA15 & Outer-race fault & Outer-race plastic deformation. \\
+KI04 & Inner-race fault & Inner-race fatigue pitting. \\
+KI14 & Mixed damage & Inner-ring fatigue pitting and outer-ring plastic deformation. \\
+\bottomrule
+\end{longtable}
+
+The expanded research experiment contains 120 recordings
+and 5,257 accepted windows. It uses the operating identifier
+\texttt{N15\_M07\_F10}.
+
+The four classification categories are Normal, inner-race,
+outer-race, and mixed damage.
+
+\subsection{Data quality processing}
+
+The extraction process examined 5,420 candidate windows.
+Of these, 5,257 were accepted and 163 were rejected by
+the signal-quality policy.
+
+\begin{table}[H]
+\centering
+\caption{Expanded Paderborn data quality summary}
+\label{tab:paderborn-quality}
+\begin{tabular}{lr}
+\toprule
+\textbf{Item} & \textbf{Count} \\
+\midrule
+Physical specimens & 6 \\
+Recordings & 120 \\
+Candidate windows & 5,420 \\
+Accepted windows & 5,257 \\
+Rejected windows & 163 \\
+Features per accepted window & 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Validation method}
+
+The experiment uses four-fold StratifiedGroupKFold validation.
+Windows are grouped by recording identifier, so windows from
+one recording do not appear in both the training and testing
+parts of the same fold.
+
+The model is a Random Forest with 300 trees, balanced class
+weights, and random state 42.
+
+The training procedure also gives equal total weight to each
+recording. This reduces the effect of recordings that contribute
+more accepted windows than others.
+
+For recording-level evaluation, the model's window probabilities
+are averaged within each recording before selecting the
+recording-level class.
+
+\subsection{Results}
+
+\begin{table}[H]
+\centering
+\caption{Expanded Paderborn six-specimen results}
+\label{tab:paderborn-six-results}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Mean result} \\
+\midrule
+Window accuracy & 99.56\% \\
+Window macro F1-score & 99.51\% \\
+Window balanced accuracy & 99.57\% \\
+Recording accuracy & 100.00\% \\
+Recording macro F1-score & 100.00\% \\
+Recording balanced accuracy & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 120 recordings were classified correctly at recording
+level in the reported evaluation.
+
+\subsection{Interpretation and limitation}
+
+This experiment expands the number of physical specimens
+compared with the original three-specimen experiment.
+It also uses recording-grouped validation and recording-level
+aggregation.
+
+However, all six specimens are represented in both training
+and testing folds through different recordings. The evaluation
+is therefore not specimen-independent.
+
+Furthermore, the inner-race class is represented by KI04
+and the mixed class by KI14. The experiment does not establish
+generalization to other physical specimens representing those
+classes.
+
+\section{Experiment 5: Cross-Dataset Evaluation}
+
+\subsection{Objective}
+
+A model may perform well on one dataset but encounter different
+signal characteristics when applied to another dataset.
+
+The cross-dataset experiment investigates this issue by
+training on CWRU data and evaluating on Paderborn data.
+
+This is a more demanding test because the datasets come from
+different experimental environments.
+
+\subsection{Evaluation setup}
+
+The experiment uses the three classes shared between the
+selected datasets:
+
+\begin{itemize}
+    \item Normal
+    \item Inner-race fault
+    \item Outer-race fault
+\end{itemize}
+
+The ball-fault category is excluded because it is not part
+of this three-class comparison.
+
+The training data contains 2,596 CWRU windows from 12 recordings.
+The testing data contains 2,605 Paderborn windows from
+60 recordings.
+
+Two feature configurations are evaluated: the full eleven
+features and a reduced ten-feature configuration.
+
+\subsection{Results}
+
+\begin{table}[H]
+\centering
+\caption{CWRU-to-Paderborn cross-dataset results}
+\label{tab:cross-dataset}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Feature configuration} &
+\textbf{Recording accuracy} &
+\textbf{Macro F1} &
+\textbf{Balanced accuracy} \\
+\midrule
+Eleven features & 66.67\% & 55.56\% & 66.67\% \\
+Ten features & 33.33\% & 16.67\% & 33.33\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the full eleven-feature model, all normal Paderborn
+recordings were predicted as outer-race fault. Inner-race
+and outer-race recordings were correctly classified at
+recording level in the reported experiment.
+
+\subsection{Why did performance decrease?}
+
+The cross-dataset result indicates that the patterns learned
+from one dataset did not transfer equally well to the other.
+
+Possible contributing differences include:
+
+\begin{itemize}
+    \item Sensor mounting and measurement arrangements.
+    \item Sensor calibration and signal scaling.
+    \item Data acquisition systems.
+    \item Bearing construction and physical characteristics.
+    \item Operating conditions.
+    \item Differences in vibration frequency distributions.
+\end{itemize}
+
+The experiment does not isolate one of these factors as
+the single cause of the performance reduction.
+
+\subsection{Interpretation}
+
+The cross-dataset experiment is important because it demonstrates
+that high within-dataset accuracy does not automatically mean
+that a model can be transferred to a different measurement
+environment.
+
+The result motivates further work on sensor consistency,
+domain adaptation, preprocessing, and validation using
+additional datasets.
+
+\section{Experiment 6: Paderborn Specimen-Independent Binary Evaluation}
+
+\subsection{Objective}
+
+Recording-grouped validation keeps recordings separate, but
+different recordings can still come from the same physical
+bearing specimen.
+
+A stronger test is to hold out entire physical specimens.
+The specimen-independent experiment investigates this
+for a two-class problem.
+
+\subsection{Selected specimens and classes}
+
+The experiment uses four specimens:
+
+\begin{itemize}
+    \item K001 and K002 represent Normal.
+    \item KA04 and KA15 represent Outer-race fault.
+\end{itemize}
+
+The problem is restricted to two classes: Normal and
+Outer-race fault.
+
+\subsection{Two-direction evaluation}
+
+Two separate holdout directions are evaluated:
+
+\begin{enumerate}
+    \item Train using K001 and KA04; test using K002 and KA15.
+    \item Train using K002 and KA15; test using K001 and KA04.
+\end{enumerate}
+
+The test specimens are therefore different from the
+training specimens in each direction.
+
+Across the two directions, the experiment evaluates
+80 recordings.
+
+\subsection{Raw-feature results}
+
+\begin{table}[H]
+\centering
+\caption{Raw-feature specimen-independent evaluation}
+\label{tab:raw-specimen-results}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Mean result} \\
+\midrule
+Accuracy & 75.00\% \\
+Macro F1-score & 73.33\% \\
+Balanced accuracy & 75.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the second evaluation direction, all 20 KA04 outer-race
+recordings were predicted as Normal.
+
+The raw amplitude-only experiment performed poorly and
+predicted all held-out Normal recordings as Normal. This
+shows that amplitude information alone did not provide
+a reliable solution to the specimen transfer problem.
+
+\section{Experiment 7: Recording-Level RMS Normalization}
+
+\subsection{Why normalization was investigated}
+
+The physical specimens can produce signals with different
+overall amplitude levels. A model may learn amplitude
+differences that are specific to the specimens in the
+training set.
+
+The project therefore investigates whether dividing
+amplitude-dependent features by a recording-level RMS
+reference can reduce some of these differences.
+
+\subsection{Normalization procedure}
+
+For a complete recording, the median RMS across its accepted
+windows is calculated. This value is used as the reference.
+
+Five amplitude-dependent features are divided by this
+reference:
+
+\begin{itemize}
+    \item Mean.
+    \item Standard deviation.
+    \item RMS.
+    \item Peak-to-peak amplitude.
+    \item Absolute peak.
+\end{itemize}
+
+The remaining six features are retained without this
+amplitude normalization:
+
+\begin{itemize}
+    \item Skewness.
+    \item Kurtosis.
+    \item Crest factor.
+    \item Dominant frequency.
+    \item Spectral centroid.
+    \item Spectral entropy.
+\end{itemize}
+
+\subsection{Normalized specimen-independent results}
+
+\begin{table}[H]
+\centering
+\caption{RMS-normalized specimen-independent evaluation}
+\label{tab:normalized-specimen-results}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Mean result} \\
+\midrule
+Accuracy & 100.00\% \\
+Macro F1-score & 100.00\% \\
+Balanced accuracy & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The normalized experiment achieved 100\% on the reported
+metrics across the two evaluation directions and 80 recordings.
+
+\subsection{Important offline limitation}
+
+The normalization reference is calculated from all accepted
+windows in the complete recording. This means that the
+preprocessing step uses information from the full recording
+before producing its normalized predictions.
+
+It is therefore an offline, recording-level normalization
+method. It is not a causal streaming method that can
+normalize each incoming window using only information
+available at that moment.
+
+The result is promising for the evaluated offline experiment,
+but it does not demonstrate that the same method can be
+used unchanged in a real-time streaming system.
+
+The experiment also contains only four physical specimens.
+A larger specimen population is needed before making
+broader generalization claims.
+
+\section{Experiment 8: Feature Ablation}
+
+\subsection{Purpose of feature ablation}
+
+Feature ablation investigates how evaluation results change
+when selected features or groups of features are removed.
+
+This helps examine whether the model depends strongly on
+a particular feature group in the tested experiment.
+
+\subsection{Feature-group and targeted ablation}
+
+The project evaluated normalized feature groups and six
+targeted feature-removal configurations using the
+four-specimen, two-class evaluation setup.
+
+All tested configurations achieved 100\% recording-level
+accuracy, macro F1-score, and balanced accuracy in both
+evaluation directions.
+
+\subsection{Interpretation}
+
+These results show that the tested feature-removal
+configurations retained perfect performance on this
+particular evaluation setup.
+
+They do not prove that the removed features are universally
+unnecessary. The dataset contains a limited number of
+physical specimens, and a different set of bearings or
+operating conditions may produce different results.
+
+Feature ablation should therefore be interpreted as an
+experiment-specific observation rather than a general
+statement about the importance of vibration features.
+
+\section{Experiment 9: Model Family Comparison}
+
+\subsection{Objective}
+
+The project compares four model families using the same
+RMS-normalized, four-specimen binary evaluation setup.
+
+The purpose is to understand whether the observed result
+depends on the choice of classification algorithm.
+
+\subsection{Results}
+
+\begin{table}[H]
+\centering
+\caption{Model family comparison}
+\label{tab:model-family-results}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model family} &
+\textbf{Accuracy} &
+\textbf{Macro F1} &
+\textbf{Balanced accuracy} \\
+\midrule
+Random Forest & 100.00\% & 100.00\% & 100.00\% \\
+Extra Trees & 100.00\% & 100.00\% & 100.00\% \\
+Logistic Regression & 100.00\% & 100.00\% & 100.00\% \\
+HistGradientBoosting & 50.00\% & 50.00\% & 50.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+HistGradientBoosting succeeded in one evaluation direction
+but produced completely reversed classifications in the
+other direction. Its incorrect predictions were also
+confident according to the model's uncalibrated output scores.
+
+\subsection{Why Random Forest remained the primary baseline}
+
+Random Forest was retained as the primary baseline for
+continuity with the project's existing model workflow.
+
+The comparison does not show that Random Forest is better
+than Extra Trees or Logistic Regression on this experiment.
+All three achieved the same reported perfect metrics.
+
+The HistGradientBoosting result also demonstrates why
+model selection should not be based only on a single
+successful evaluation direction.
+
+\section{Additional Spectral Ablation Investigation}
+
+The project also examined five frequency bands in a
+HistGradientBoosting experiment using the same four
+specimens and two-class evaluation design.
+
+The experiment contains 80 recordings and 3,497 windows.
+It evaluates two holdout directions and aggregates
+window predictions at recording level.
+
+\begin{table}[H]
+\centering
+\caption{HistGradientBoosting spectral-band ablation}
+\label{tab:spectral-ablation}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Frequency-band configuration} &
+\textbf{Mean accuracy} &
+\textbf{Mean macro F1} \\
+\midrule
+All five bands & 75.00\% & 66.67\% \\
+Without 0--2 kHz & 87.50\% & 86.67\% \\
+Without 2--4 kHz & 75.00\% & 66.67\% \\
+Without 4--7 kHz & 75.00\% & 66.67\% \\
+Without 7--10 kHz & 50.00\% & 33.33\% \\
+Without 10 kHz--Nyquist & 52.50\% & 38.45\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the KA15 evaluation direction, removing the 0--2 kHz
+band improved the number of correctly classified KA15
+recordings from zero to ten out of twenty. The mean
+outer-race score for KA15 also shifted from 0.1980 to
+0.5291, with all twenty recordings moving toward the
+outer-race class.
+
+This is a candidate research observation, not a production
+model recommendation. It is based on four specimens and
+two evaluation directions and requires further independent
+validation.
+
+\section{Additional Challenge: Unsupported Inner-Race Specimens}
+
+\subsection{Purpose}
+
+The application inference model is designed for two classes:
+Normal and Outer-race fault.
+
+The project also examined what happens when recordings
+from inner-race specimens are supplied to this two-class
+model.
+
+The inner-race specimens KI04 and KI14 are outside the
+application's supported class scope. They are therefore
+used as an unsupported-condition challenge rather than
+as normal test examples for the two-class classifier.
+
+\subsection{Results}
+
+The challenge includes 877 accepted windows from KI04
+and 883 accepted windows from KI14.
+
+The table shows the percentage of windows assigned to
+the supported Outer-race fault class.
+
+\begin{table}[H]
+\centering
+\caption{Two-class model response to unsupported inner-race specimens}
+\label{tab:unsupported-inner-results}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model family} &
+\textbf{KI04 assigned Outer-race} &
+\textbf{KI14 assigned Outer-race} \\
+\midrule
+Random Forest & 88.83\% & 100.00\% \\
+Extra Trees & 63.51\% & 100.00\% \\
+Logistic Regression & 84.83\% & 100.00\% \\
+HistGradientBoosting & 71.95\% & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretation}
+
+These percentages are not inner-race detection accuracy.
+The model only has two supported output classes. When an
+unsupported inner-race recording is provided, the model
+must still assign it to one of those supported classes.
+
+The results demonstrate an important limitation of a
+closed-set classifier: it can produce a supported label
+even when the actual condition is outside the classes
+it was trained to recognize.
+
+Agreement between the four models does not independently
+confirm the physical bearing condition. All four models
+can share similar training limitations.
+
+\section{Summary of Main Experimental Results}
+
+The following table brings together the main experiments.
+The results are presented side by side for convenience,
+but they use different datasets, classes, validation
+strategies, and preprocessing configurations.
+
+\begin{longtable}{p{0.34\textwidth}p{0.25\textwidth}p{0.29\textwidth}}
+\caption{Summary of major research experiments}
+\label{tab:overall-experiment-summary}\\
+\toprule
+\textbf{Experiment} & \textbf{Main result} & \textbf{Important qualification} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Experiment} & \textbf{Main result} & \textbf{Important qualification} \\
+\midrule
+\endhead
+
+CWRU grouped feature evaluation &
+100\% recording accuracy for all feature groups &
+16 recordings; four recordings per class. \\
+
+CWRU leave-one-load-out &
+100\% reported metrics &
+Only the available tested load conditions. \\
+
+Original Paderborn grouped evaluation &
+100\% recording accuracy &
+Three selected specimens; one specimen per class. \\
+
+Expanded Paderborn grouped evaluation &
+100\% recording metrics &
+Six specimens represented in both training and testing folds. \\
+
+CWRU-to-Paderborn transfer &
+66.67\% recording accuracy using eleven features &
+Cross-dataset transfer; normal recordings were predicted as outer-race. \\
+
+Raw specimen-independent evaluation &
+75\% accuracy &
+Four physical specimens; two holdout directions. \\
+
+RMS-normalized specimen-independent evaluation &
+100\% reported metrics &
+Offline normalization using the complete recording. \\
+
+Model family comparison &
+Three model families achieved 100\%; HistGradientBoosting achieved 50\% &
+Same limited four-specimen normalized setup. \\
+
+Feature ablation &
+All tested configurations achieved 100\% recording metrics &
+Only the tested features and specimens. \\
+\bottomrule
+\end{longtable}
+
+\section{What the Results Tell Us}
+
+Several important observations can be drawn from the
+experiments.
+
+\begin{enumerate}
+    \item The selected time-domain and frequency-domain
+    features can distinguish the evaluated classes very
+    effectively within the selected datasets.
+
+    \item Recording-grouped validation provides a more
+    meaningful test than randomly splitting overlapping
+    windows from the same recordings.
+
+    \item Recording-level aggregation can produce a more
+    stable result than treating every window as a separate
+    final diagnostic outcome.
+
+    \item High within-dataset performance does not guarantee
+    successful transfer to a different dataset.
+
+    \item Physical specimen differences can create
+    generalization challenges even when recordings are
+    separated during validation.
+
+    \item RMS normalization substantially improved the
+    reported four-specimen holdout results, but the method
+    uses the complete recording and is therefore offline.
+
+    \item Different model families can behave differently
+    when tested on held-out specimens. A perfect result
+    from one direction is not enough to establish reliable
+    generalization.
+
+    \item A classifier that only supports two classes can
+    assign unsupported conditions to one of its known
+    classes. This is why the application must clearly
+    communicate its supported scope.
+\end{enumerate}
+
+\section{Reproducibility and Experiment Artifacts}
+
+The project stores evaluation scripts and result files
+alongside the research data. Important artifacts include:
+
+\begin{itemize}
+    \item \texttt{evaluate\_cwru\_feature\_groups.py}
+    \item \texttt{evaluate\_paderborn\_feature\_groups.py}
+    \item \texttt{leave\_one\_load\_out.py}
+    \item \texttt{extract\_six\_specimens\_features.py}
+    \item \texttt{evaluate\_paderborn\_six\_specimen\_recording\_cv.py}
+    \item \texttt{cross\_dataset\_validation.py}
+    \item \texttt{audit\_cross\_dataset\_feature\_distributions.py}
+    \item \texttt{evaluate\_paderborn\_specimen\_holdout.py}
+    \item \texttt{evaluate\_paderborn\_specimen\_holdout\_rms\_normalized.py}
+    \item \texttt{compare\_paderborn\_model\_families.py}
+    \item \texttt{ablate\_paderborn\_rms\_normalized\_features.py}
+    \item \texttt{targeted\_paderborn\_feature\_ablation.py}
+\end{itemize}
+
+The expanded six-specimen evaluation also stores metrics,
+fold summaries, recording predictions, and a recording
+confusion matrix.
+
+These artifacts provide a way to inspect the evaluation
+outputs and connect the reported metrics to the scripts
+that produced them.
+
+\section{Overall Experimental Conclusion}
+
+The experiments demonstrate that the selected feature
+engineering and machine-learning approach can achieve
+very high classification performance on several
+within-dataset evaluation setups.
+
+They also reveal important limitations. Cross-dataset
+transfer was substantially weaker, raw specimen-independent
+performance was lower than within-dataset performance,
+and the improved normalized result depends on an offline
+preprocessing step.
+
+The results therefore support continued research into
+bearing-condition classification, but they do not establish
+general industrial reliability. Broader specimen-independent
+testing, streaming-compatible preprocessing, and
+cross-dataset validation remain necessary.

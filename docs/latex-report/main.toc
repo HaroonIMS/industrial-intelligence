@@ -1,0 +1,269 @@
+\contentsline {chapter}{Declaration}{i}{chapter*.1}%
+\contentsline {chapter}{Acknowledgements}{ii}{chapter*.2}%
+\contentsline {chapter}{Abstract}{iii}{chapter*.3}%
+\contentsline {chapter}{List of Figures}{xiii}{chapter*.5}%
+\contentsline {chapter}{List of Tables}{xiv}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Background}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problem Statement}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Project Aim}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Project Objectives}{2}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Project Scope}{3}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Research and model evaluation}{3}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Application and software implementation}{3}{subsection.1.5.2}%
+\contentsline {section}{\numberline {1.6}Important Interpretation}{3}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Report Organization}{4}{section.1.7}%
+\contentsline {chapter}{\numberline {2}System Overview and Architecture}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Main System Components}{5}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Streamlit dashboard}{5}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}FastAPI backend}{5}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Signal-processing pipeline}{6}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Machine-learning models}{6}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Knowledge retrieval}{6}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.6}Generative AI explanation}{7}{subsection.2.2.6}%
+\contentsline {subsection}{\numberline {2.2.7}Optional maintenance investigation}{7}{subsection.2.2.7}%
+\contentsline {section}{\numberline {2.3}Overall Diagnostic Flow}{7}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Architecture Diagram}{8}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Separation of Responsibilities}{8}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Research Scope and Application Scope}{9}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Application and User Interface}{10}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{10}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Dashboard Pages}{10}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Overview}{10}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}New diagnosis}{11}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Diagnostic history}{11}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}System information}{11}{subsection.3.2.4}%
+\contentsline {section}{\numberline {3.3}Dashboard Appearance}{11}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Displaying Model Predictions}{12}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Diagnostic Summary}{12}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Generative AI Explanation Display}{12}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Retrieved Knowledge Display}{12}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Optional Maintenance Investigation}{13}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Integrity and Processing Information}{13}{section.3.9}%
+\contentsline {section}{\numberline {3.10}Dashboard and Backend Communication}{13}{section.3.10}%
+\contentsline {section}{\numberline {3.11}Application Safety Boundaries}{14}{section.3.11}%
+\contentsline {chapter}{\numberline {4}Datasets and Signal Preprocessing}{15}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{15}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Datasets Used in Research}{15}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Case Western Reserve University dataset}{15}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Paderborn University dataset}{16}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Why Signal Preprocessing Is Necessary}{16}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Loading MATLAB Recordings}{17}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Sampling Rate and Window Size}{17}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Why windows overlap}{17}{subsection.4.5.1}%
+\contentsline {section}{\numberline {4.6}Timestamp Quality Checks}{18}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Interpolation onto a Uniform Time Grid}{18}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Feature Engineering}{18}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}Time-domain features}{19}{subsection.4.8.1}%
+\contentsline {subsubsection}{Mean}{19}{section*.8}%
+\contentsline {subsubsection}{Standard deviation}{19}{section*.9}%
+\contentsline {subsubsection}{Root Mean Square}{20}{section*.10}%
+\contentsline {subsubsection}{Peak-to-peak amplitude}{20}{section*.11}%
+\contentsline {subsubsection}{Absolute peak}{20}{section*.12}%
+\contentsline {subsubsection}{Skewness and kurtosis}{20}{section*.13}%
+\contentsline {subsubsection}{Crest factor}{20}{section*.14}%
+\contentsline {subsection}{\numberline {4.8.2}Frequency-domain features}{21}{subsection.4.8.2}%
+\contentsline {subsubsection}{Dominant frequency}{21}{section*.15}%
+\contentsline {subsubsection}{Spectral centroid}{21}{section*.16}%
+\contentsline {subsubsection}{Spectral entropy}{21}{section*.17}%
+\contentsline {section}{\numberline {4.9}Feature Groups}{21}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Recording-Level RMS Normalization}{22}{section.4.10}%
+\contentsline {section}{\numberline {4.11}Important Limitation of Normalization}{23}{section.4.11}%
+\contentsline {section}{\numberline {4.12}Data Quality Summary}{23}{section.4.12}%
+\contentsline {section}{\numberline {4.13}Summary}{23}{section.4.13}%
+\contentsline {chapter}{\numberline {5}Machine-Learning Methodology}{24}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{24}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Why Multiple Models Were Evaluated}{24}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Random Forest}{25}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Extra Trees}{25}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Logistic Regression}{25}{section.5.5}%
+\contentsline {section}{\numberline {5.6}HistGradientBoosting}{26}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Training and Model Artifacts}{26}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Window-Level Prediction}{27}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Recording-Level Aggregation}{27}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Why Recording-Level Aggregation Matters}{27}{section.5.10}%
+\contentsline {section}{\numberline {5.11}Comparing Model Predictions}{28}{section.5.11}%
+\contentsline {section}{\numberline {5.12}Why Model Scores Are Not Failure Probabilities}{28}{section.5.12}%
+\contentsline {section}{\numberline {5.13}Model Validation Before Inference}{28}{section.5.13}%
+\contentsline {section}{\numberline {5.14}Model Family Comparison}{29}{section.5.14}%
+\contentsline {section}{\numberline {5.15}Machine-Learning Workflow Summary}{29}{section.5.15}%
+\contentsline {section}{\numberline {5.16}Summary}{30}{section.5.16}%
+\contentsline {chapter}{\numberline {6}Experimental Methodology and Results}{31}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction}{31}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Evaluation Metrics}{31}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Accuracy}{31}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Precision and recall}{32}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}F1-score}{32}{subsection.6.2.3}%
+\contentsline {subsection}{\numberline {6.2.4}Balanced accuracy}{32}{subsection.6.2.4}%
+\contentsline {subsection}{\numberline {6.2.5}Window-level and recording-level metrics}{32}{subsection.6.2.5}%
+\contentsline {section}{\numberline {6.3}Why Grouped Validation Is Important}{33}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Experiment 1: CWRU Feature-Group Evaluation}{33}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Objective}{33}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Dataset and setup}{33}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}Results}{34}{subsection.6.4.3}%
+\contentsline {subsection}{\numberline {6.4.4}Interpretation}{34}{subsection.6.4.4}%
+\contentsline {section}{\numberline {6.5}Experiment 2: CWRU Leave-One-Load-Out Evaluation}{34}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Objective}{34}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}Feature configurations}{34}{subsection.6.5.2}%
+\contentsline {subsection}{\numberline {6.5.3}Results}{34}{subsection.6.5.3}%
+\contentsline {subsection}{\numberline {6.5.4}Interpretation}{35}{subsection.6.5.4}%
+\contentsline {section}{\numberline {6.6}Experiment 3: Original Paderborn Three-Specimen Evaluation}{35}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Objective}{35}{subsection.6.6.1}%
+\contentsline {subsection}{\numberline {6.6.2}Dataset and setup}{35}{subsection.6.6.2}%
+\contentsline {subsection}{\numberline {6.6.3}Results}{36}{subsection.6.6.3}%
+\contentsline {subsection}{\numberline {6.6.4}Interpretation}{36}{subsection.6.6.4}%
+\contentsline {section}{\numberline {6.7}Experiment 4: Expanded Paderborn Six-Specimen Evaluation}{36}{section.6.7}%
+\contentsline {subsection}{\numberline {6.7.1}Objective}{36}{subsection.6.7.1}%
+\contentsline {subsection}{\numberline {6.7.2}Selected specimens}{36}{subsection.6.7.2}%
+\contentsline {subsection}{\numberline {6.7.3}Data quality processing}{37}{subsection.6.7.3}%
+\contentsline {subsection}{\numberline {6.7.4}Validation method}{37}{subsection.6.7.4}%
+\contentsline {subsection}{\numberline {6.7.5}Results}{38}{subsection.6.7.5}%
+\contentsline {subsection}{\numberline {6.7.6}Interpretation and limitation}{38}{subsection.6.7.6}%
+\contentsline {section}{\numberline {6.8}Experiment 5: Cross-Dataset Evaluation}{38}{section.6.8}%
+\contentsline {subsection}{\numberline {6.8.1}Objective}{38}{subsection.6.8.1}%
+\contentsline {subsection}{\numberline {6.8.2}Evaluation setup}{38}{subsection.6.8.2}%
+\contentsline {subsection}{\numberline {6.8.3}Results}{39}{subsection.6.8.3}%
+\contentsline {subsection}{\numberline {6.8.4}Why did performance decrease?}{39}{subsection.6.8.4}%
+\contentsline {subsection}{\numberline {6.8.5}Interpretation}{40}{subsection.6.8.5}%
+\contentsline {section}{\numberline {6.9}Experiment 6: Paderborn Specimen-Independent Binary Evaluation}{40}{section.6.9}%
+\contentsline {subsection}{\numberline {6.9.1}Objective}{40}{subsection.6.9.1}%
+\contentsline {subsection}{\numberline {6.9.2}Selected specimens and classes}{40}{subsection.6.9.2}%
+\contentsline {subsection}{\numberline {6.9.3}Two-direction evaluation}{40}{subsection.6.9.3}%
+\contentsline {subsection}{\numberline {6.9.4}Raw-feature results}{41}{subsection.6.9.4}%
+\contentsline {section}{\numberline {6.10}Experiment 7: Recording-Level RMS Normalization}{41}{section.6.10}%
+\contentsline {subsection}{\numberline {6.10.1}Why normalization was investigated}{41}{subsection.6.10.1}%
+\contentsline {subsection}{\numberline {6.10.2}Normalization procedure}{41}{subsection.6.10.2}%
+\contentsline {subsection}{\numberline {6.10.3}Normalized specimen-independent results}{42}{subsection.6.10.3}%
+\contentsline {subsection}{\numberline {6.10.4}Important offline limitation}{42}{subsection.6.10.4}%
+\contentsline {section}{\numberline {6.11}Experiment 8: Feature Ablation}{42}{section.6.11}%
+\contentsline {subsection}{\numberline {6.11.1}Purpose of feature ablation}{42}{subsection.6.11.1}%
+\contentsline {subsection}{\numberline {6.11.2}Feature-group and targeted ablation}{43}{subsection.6.11.2}%
+\contentsline {subsection}{\numberline {6.11.3}Interpretation}{43}{subsection.6.11.3}%
+\contentsline {section}{\numberline {6.12}Experiment 9: Model Family Comparison}{43}{section.6.12}%
+\contentsline {subsection}{\numberline {6.12.1}Objective}{43}{subsection.6.12.1}%
+\contentsline {subsection}{\numberline {6.12.2}Results}{43}{subsection.6.12.2}%
+\contentsline {subsection}{\numberline {6.12.3}Why Random Forest remained the primary baseline}{44}{subsection.6.12.3}%
+\contentsline {section}{\numberline {6.13}Additional Spectral Ablation Investigation}{44}{section.6.13}%
+\contentsline {section}{\numberline {6.14}Additional Challenge: Unsupported Inner-Race Specimens}{45}{section.6.14}%
+\contentsline {subsection}{\numberline {6.14.1}Purpose}{45}{subsection.6.14.1}%
+\contentsline {subsection}{\numberline {6.14.2}Results}{45}{subsection.6.14.2}%
+\contentsline {subsection}{\numberline {6.14.3}Interpretation}{45}{subsection.6.14.3}%
+\contentsline {section}{\numberline {6.15}Summary of Main Experimental Results}{46}{section.6.15}%
+\contentsline {section}{\numberline {6.16}What the Results Tell Us}{46}{section.6.16}%
+\contentsline {section}{\numberline {6.17}Reproducibility and Experiment Artifacts}{47}{section.6.17}%
+\contentsline {section}{\numberline {6.18}Overall Experimental Conclusion}{48}{section.6.18}%
+\contentsline {chapter}{\numberline {7}Generative AI and Knowledge-Based Explanation}{49}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Introduction}{49}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Why Generative AI Is Used}{49}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Local Language Model with Ollama}{50}{section.7.3}%
+\contentsline {section}{\numberline {7.4}LangChain Integration}{50}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Retrieval-Augmented Generation}{50}{section.7.5}%
+\contentsline {section}{\numberline {7.6}TF-IDF Knowledge Retrieval}{51}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Why TF-IDF Was Selected}{51}{section.7.7}%
+\contentsline {section}{\numberline {7.8}Structured JSON Responses}{52}{section.7.8}%
+\contentsline {section}{\numberline {7.9}Keeping the Language Model Separate from Prediction}{52}{section.7.9}%
+\contentsline {section}{\numberline {7.10}Deterministic Fallback}{52}{section.7.10}%
+\contentsline {section}{\numberline {7.11}Optional Maintenance Investigation Agent}{53}{section.7.11}%
+\contentsline {section}{\numberline {7.12}Human Approval and Safety}{53}{section.7.12}%
+\contentsline {section}{\numberline {7.13}Complete GenAI Workflow}{53}{section.7.13}%
+\contentsline {section}{\numberline {7.14}Limitations of the GenAI Component}{54}{section.7.14}%
+\contentsline {section}{\numberline {7.15}Summary}{54}{section.7.15}%
+\contentsline {section}{\numberline {7.16}Implementation and Test Evidence}{54}{section.7.16}%
+\contentsline {chapter}{\numberline {8}DevOps, Containerization and Deployment}{57}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Introduction}{57}{section.8.1}%
+\contentsline {section}{\numberline {8.2}What DevOps Means in This Project}{57}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Python Dependencies}{58}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Docker Image}{58}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Why Containerization Is Useful}{59}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Local Docker Compose Configuration}{59}{section.8.6}%
+\contentsline {section}{\numberline {8.7}Continuous Integration with GitHub Actions}{59}{section.8.7}%
+\contentsline {section}{\numberline {8.8}Publishing Images to GHCR}{60}{section.8.8}%
+\contentsline {section}{\numberline {8.9}EC2 Deployment Configuration}{60}{section.8.9}%
+\contentsline {section}{\numberline {8.10}Nginx Reverse Proxy}{60}{section.8.10}%
+\contentsline {section}{\numberline {8.11}Kubernetes Configuration}{61}{section.8.11}%
+\contentsline {section}{\numberline {8.12}Kubernetes Health Checks}{61}{section.8.12}%
+\contentsline {section}{\numberline {8.13}Understanding the Three Runtime Configurations}{61}{section.8.13}%
+\contentsline {section}{\numberline {8.14}What the CI/CD Workflow Does Not Do}{62}{section.8.14}%
+\contentsline {section}{\numberline {8.15}Benefits and Limitations of the DevOps Setup}{62}{section.8.15}%
+\contentsline {section}{\numberline {8.16}Summary}{62}{section.8.16}%
+\contentsline {section}{\numberline {8.17}Implementation Evidence}{63}{section.8.17}%
+\contentsline {chapter}{\numberline {9}Monitoring, Alerting and Centralized Logging}{64}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Introduction}{64}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Monitoring and Logging: The Difference}{64}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Prometheus}{65}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Application Metrics}{65}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Node Exporter}{65}{section.9.5}%
+\contentsline {section}{\numberline {9.6}kube-state-metrics}{65}{section.9.6}%
+\contentsline {section}{\numberline {9.7}Grafana Dashboards}{66}{section.9.7}%
+\contentsline {section}{\numberline {9.8}Alert Rules}{66}{section.9.8}%
+\contentsline {section}{\numberline {9.9}Alertmanager}{66}{section.9.9}%
+\contentsline {section}{\numberline {9.10}Centralized Logging with Fluent Bit}{67}{section.9.10}%
+\contentsline {section}{\numberline {9.11}Elasticsearch}{67}{section.9.11}%
+\contentsline {section}{\numberline {9.12}Kibana}{67}{section.9.12}%
+\contentsline {section}{\numberline {9.13}Security Considerations}{68}{section.9.13}%
+\contentsline {section}{\numberline {9.14}Monitoring and Logging Limitations}{68}{section.9.14}%
+\contentsline {section}{\numberline {9.15}Summary}{68}{section.9.15}%
+\contentsline {section}{\numberline {9.16}Monitoring and Logging Evidence}{69}{section.9.16}%
+\contentsline {chapter}{\numberline {10}Testing, Limitations and Responsible Use}{71}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Introduction}{71}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Testing Areas}{71}{section.10.2}%
+\contentsline {subsection}{\numberline {10.2.1}Machine-Learning and Preprocessing Tests}{71}{subsection.10.2.1}%
+\contentsline {subsection}{\numberline {10.2.2}API Tests}{72}{subsection.10.2.2}%
+\contentsline {subsection}{\numberline {10.2.3}GenAI and Retrieval Tests}{72}{subsection.10.2.3}%
+\contentsline {subsection}{\numberline {10.2.4}Dashboard and API Client Tests}{72}{subsection.10.2.4}%
+\contentsline {subsection}{\numberline {10.2.5}Docker and CI Tests}{72}{subsection.10.2.5}%
+\contentsline {section}{\numberline {10.3}Evidence Collected}{73}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Software Correctness and Model Reliability Are Different}{74}{section.10.4}%
+\contentsline {section}{\numberline {10.5}Research Limitations}{74}{section.10.5}%
+\contentsline {subsection}{\numberline {10.5.1}Limited Physical Specimen Diversity}{74}{subsection.10.5.1}%
+\contentsline {subsection}{\numberline {10.5.2}Offline Recording-Level Normalization}{74}{subsection.10.5.2}%
+\contentsline {subsection}{\numberline {10.5.3}Cross-Dataset Distribution Shift}{74}{subsection.10.5.3}%
+\contentsline {subsection}{\numberline {10.5.4}Unsupported Bearing Conditions}{75}{subsection.10.5.4}%
+\contentsline {subsection}{\numberline {10.5.5}Uncalibrated Scores}{75}{subsection.10.5.5}%
+\contentsline {section}{\numberline {10.6}Application and Operational Limitations}{75}{section.10.6}%
+\contentsline {section}{\numberline {10.7}Security and Deployment Limitations}{75}{section.10.7}%
+\contentsline {section}{\numberline {10.8}Responsible Use}{76}{section.10.8}%
+\contentsline {section}{\numberline {10.9}Future Work}{76}{section.10.9}%
+\contentsline {subsection}{\numberline {10.9.1}More Specimen-Independent Evaluation}{76}{subsection.10.9.1}%
+\contentsline {subsection}{\numberline {10.9.2}Streaming-Compatible Normalization}{76}{subsection.10.9.2}%
+\contentsline {subsection}{\numberline {10.9.3}Cross-Dataset Robustness}{76}{subsection.10.9.3}%
+\contentsline {subsection}{\numberline {10.9.4}Additional Data and Operating Conditions}{77}{subsection.10.9.4}%
+\contentsline {subsection}{\numberline {10.9.5}Model Calibration and Traceability}{77}{subsection.10.9.5}%
+\contentsline {subsection}{\numberline {10.9.6}Operational Hardening}{77}{subsection.10.9.6}%
+\contentsline {section}{\numberline {10.10}Summary}{77}{section.10.10}%
+\contentsline {section}{\numberline {10.11}Additional Test and Verification Evidence}{77}{section.10.11}%
+\contentsline {chapter}{\numberline {11}Conclusion and Future Direction}{80}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Project Overview}{80}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Research Contributions}{80}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Application Contributions}{81}{section.11.3}%
+\contentsline {section}{\numberline {11.4}Generative AI Contributions}{81}{section.11.4}%
+\contentsline {section}{\numberline {11.5}DevOps and Observability Contributions}{81}{section.11.5}%
+\contentsline {section}{\numberline {11.6}Overall Findings}{81}{section.11.6}%
+\contentsline {section}{\numberline {11.7}Final Conclusion}{82}{section.11.7}%
+\contentsline {chapter}{\numberline {A}Glossary of Important Terms}{83}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Project Presentation Guide}{86}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Suggested Presentation Structure}{86}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Suggested Explanation for Each Topic}{87}{section.B.2}%
+\contentsline {subsection}{\numberline {B.2.1}Problem and Motivation}{87}{subsection.B.2.1}%
+\contentsline {subsection}{\numberline {B.2.2}Datasets and Preprocessing}{87}{subsection.B.2.2}%
+\contentsline {subsection}{\numberline {B.2.3}Machine Learning}{87}{subsection.B.2.3}%
+\contentsline {subsection}{\numberline {B.2.4}Experimental Results}{87}{subsection.B.2.4}%
+\contentsline {subsection}{\numberline {B.2.5}Application Demonstration}{88}{subsection.B.2.5}%
+\contentsline {subsection}{\numberline {B.2.6}Generative AI}{88}{subsection.B.2.6}%
+\contentsline {subsection}{\numberline {B.2.7}DevOps and Observability}{88}{subsection.B.2.7}%
+\contentsline {section}{\numberline {B.3}Important Results to Explain Carefully}{88}{section.B.3}%
+\contentsline {section}{\numberline {B.4}Suggested Demonstration Order}{88}{section.B.4}%
+\contentsline {section}{\numberline {B.5}Presentation Advice}{89}{section.B.5}%
+\contentsline {chapter}{\numberline {C}Likely Viva Questions and Suggested Answers}{90}{appendix.C}%
+\contentsline {section}{\numberline {C.1}Project and Problem}{90}{section.C.1}%
+\contentsline {section}{\numberline {C.2}Datasets and Preprocessing}{91}{section.C.2}%
+\contentsline {section}{\numberline {C.3}Machine Learning and Evaluation}{92}{section.C.3}%
+\contentsline {section}{\numberline {C.4}Application and Generative AI}{94}{section.C.4}%
+\contentsline {section}{\numberline {C.5}DevOps and Observability}{95}{section.C.5}%
+\contentsline {section}{\numberline {C.6}Limitations and Future Work}{96}{section.C.6}%
+\contentsline {chapter}{\numberline {D}References and Project Sources}{98}{appendix.D}%
+\contentsline {section}{\numberline {D.1}Dataset Sources}{98}{section.D.1}%
+\contentsline {section}{\numberline {D.2}Software and Framework Documentation}{98}{section.D.2}%
+\contentsline {section}{\numberline {D.3}Project Implementation Sources}{99}{section.D.3}%
+\contentsline {section}{\numberline {D.4}Citation Note}{100}{section.D.4}%

@@ -1,0 +1,173 @@
+\chapter{Project Presentation Guide}
+
+\section{Suggested Presentation Structure}
+
+The following structure can be used to prepare a
+presentation. It moves from the problem to the
+implementation, results, and limitations.
+
+\begin{enumerate}
+    \item Project title and introduction.
+    \item Industrial problem and motivation.
+    \item Project objectives and scope.
+    \item System architecture.
+    \item Datasets and vibration signal preprocessing.
+    \item Feature extraction.
+    \item Machine-learning models.
+    \item Experimental methodology.
+    \item Main experimental results.
+    \item Application demonstration.
+    \item Generative AI and knowledge retrieval.
+    \item Docker, CI/CD, and deployment configurations.
+    \item Monitoring and centralized logging.
+    \item Limitations and future work.
+    \item Conclusion.
+\end{enumerate}
+
+\section{Suggested Explanation for Each Topic}
+
+\subsection{Problem and Motivation}
+
+Begin by explaining that rotating machines use bearings
+and that bearing damage can affect machine operation.
+Vibration measurements provide information that can
+be analysed to investigate bearing conditions.
+
+The project explores whether machine learning can
+identify patterns in vibration signals and how the
+results can be presented through a software application.
+
+\subsection{Datasets and Preprocessing}
+
+Explain that the research uses the CWRU and Paderborn
+bearing datasets. The recordings are divided into
+overlapping windows. The preprocessing pipeline checks
+timestamps, rejects windows affected by timing
+irregularities, interpolates accepted windows, and
+extracts eleven numerical features.
+
+Explain that the features describe both the signal's
+amplitude behaviour and its frequency content.
+
+\subsection{Machine Learning}
+
+Introduce the four model families:
+Random Forest, Extra Trees, Logistic Regression,
+and HistGradientBoosting.
+
+Explain that each model evaluates accepted windows.
+Its window-level scores are averaged to produce a
+recording-level result. The application reports
+agreement between the four models as a count, not
+as a failure probability.
+
+\subsection{Experimental Results}
+
+Do not present one accuracy value without explaining
+the evaluation setup.
+
+Distinguish:
+\begin{itemize}
+    \item Recording-grouped validation.
+    \item Leave-one-load-out evaluation.
+    \item Cross-dataset evaluation.
+    \item Specimen-independent evaluation.
+\end{itemize}
+
+Explain that the expanded six-specimen Paderborn
+experiment achieved 100\% recording-level accuracy
+under recording-grouped validation, but it was not
+specimen-independent.
+
+Explain that CWRU-to-Paderborn performance was lower.
+Also explain that RMS normalization improved the
+four-specimen binary holdout results, but used the
+complete recording and was therefore offline.
+
+\subsection{Application Demonstration}
+
+Show the Streamlit dashboard and explain the workflow:
+upload a MATLAB recording, wait for preprocessing and
+prediction, inspect the four model outputs, review
+their agreement, and read the explanation.
+
+If demonstrating the optional investigation, explain
+that it is read-only and requires human approval.
+
+\subsection{Generative AI}
+
+Explain the roles of LangChain, Ollama, and TF-IDF.
+The retriever searches project maintenance documents.
+The language model uses the retrieved information
+to produce a simple explanation.
+
+Emphasize that Python validates the output and that
+the language model cannot change the machine-learning
+prediction.
+
+\subsection{DevOps and Observability}
+
+Explain that Docker packages the application and
+GitHub Actions builds and tests the image. Eligible
+main-branch pushes publish the image to GHCR.
+
+Be precise about deployment: local Compose, EC2
+Compose, and Kubernetes are separate configurations.
+The CI workflow does not automatically deploy all
+of them.
+
+Briefly describe Prometheus and Grafana for metrics,
+and Fluent Bit, Elasticsearch, and Kibana for logs.
+
+\section{Important Results to Explain Carefully}
+
+\begin{itemize}
+    \item Expanded Paderborn recording-grouped evaluation:
+    99.56\% window accuracy and 100\% recording accuracy.
+    \item CWRU-to-Paderborn evaluation with eleven features:
+    66.67\% recording accuracy.
+    \item Four-specimen raw-feature holdout:
+    75\% recording accuracy.
+    \item Four-specimen RMS-normalized holdout:
+    100\% recording accuracy in the two tested directions.
+\end{itemize}
+
+These values come from different evaluation designs.
+They should not be compared as if they were produced
+by one identical test.
+
+\section{Suggested Demonstration Order}
+
+A short demonstration can follow this sequence:
+\begin{enumerate}
+    \item Open the Streamlit dashboard.
+    \item Show the system information page.
+    \item Open the new diagnosis page.
+    \item Select a valid MATLAB vibration recording.
+    \item Start the diagnostic request.
+    \item Explain the four model predictions.
+    \item Explain the recording-level agreement.
+    \item Show the generated explanation and retrieved
+    maintenance knowledge.
+    \item If appropriate, show the optional investigation
+    and its human approval requirement.
+    \item Show the monitoring dashboards and CI workflow
+    screenshots as supporting engineering evidence.
+\end{enumerate}
+
+\section{Presentation Advice}
+
+Use simple language before introducing technical terms.
+For example, explain that a window is a small piece of
+a vibration recording before discussing window size
+or overlap.
+
+When presenting a result, always state the dataset,
+number of specimens or recordings, validation method,
+and whether the metric is calculated per window or
+per recording.
+
+Do not describe the prototype as a certified industrial
+fault-detection system. Its purpose is to demonstrate
+a research and software-engineering workflow and to
+document the limitations that remain.

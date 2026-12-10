@@ -1,0 +1,161 @@
+\chapter{Conclusion and Future Direction}
+
+\section{Project Overview}
+
+This project developed an Industrial Intelligence
+prototype for analysing bearing vibration recordings
+and presenting diagnostic information through a
+software application.
+
+The work combines vibration-signal preprocessing,
+machine learning, a FastAPI backend, a Streamlit
+dashboard, retrieval-based maintenance knowledge,
+Generative AI explanations, containerization, CI
+automation, and infrastructure observability
+configurations.
+
+The project has two related but distinct parts:
+the research experiments used to investigate model
+performance, and the application implementation
+designed to demonstrate an end-to-end diagnostic
+workflow.
+
+\section{Research Contributions}
+
+The research examined the behaviour of machine-learning
+models on the CWRU and Paderborn bearing datasets.
+
+It compared time-domain and frequency-domain features,
+tested grouped validation strategies, evaluated
+cross-dataset generalization, and investigated
+specimen-independent evaluation.
+
+The expanded Paderborn experiment used six specimens
+and 120 recordings. It achieved high recording-level
+performance under recording-grouped validation.
+However, this evaluation was not specimen-independent
+because recordings from each specimen could appear
+in both training and testing folds.
+
+The separate binary specimen-independent experiment
+used four physical specimens. Its raw-feature results
+were weaker, while recording-level RMS normalization
+improved the results in the two tested directions.
+That normalization used the complete recording and
+was therefore an offline method.
+
+The cross-dataset experiment showed that performance
+on one dataset did not automatically transfer to
+another dataset. This is an important finding because
+industrial systems may differ in sensors, acquisition
+equipment, bearings, and operating conditions.
+
+\section{Application Contributions}
+
+The application accepts MATLAB vibration recordings,
+validates and preprocesses the signal, extracts
+features, and obtains predictions from four model
+families.
+
+The API validates model outputs and calculates
+recording-level agreement. The Streamlit dashboard
+presents the results, supporting information, and
+limitations.
+
+The application supports two classes: Normal and
+Outer-race fault. It is an experimental prototype,
+not a general-purpose multiclass bearing diagnosis
+system.
+
+\section{Generative AI Contributions}
+
+The project integrates a local or configured Ollama
+language model through LangChain.
+
+A TF-IDF retriever searches a structured maintenance
+knowledge base and supplies relevant documents to
+the explanation process. Python validates the
+generated response and provides a deterministic
+fallback when the generated response cannot pass
+validation.
+
+An optional read-only maintenance investigation
+agent can retrieve diagnostic information and search
+the knowledge base. Its proposed inspection steps
+require human approval.
+
+These components make the application output easier
+to understand while preserving Python as the authority
+for machine-learning predictions.
+
+\section{DevOps and Observability Contributions}
+
+The project uses Docker to package the application
+and GitHub Actions to build and test the image.
+For eligible main-branch pushes, the workflow
+publishes the image to GitHub Container Registry.
+
+Separate configurations describe local Docker Compose,
+EC2 Docker Compose with Nginx, and Kubernetes resources.
+The CI workflow publishes images but does not
+automatically deploy the EC2 or Kubernetes environments.
+
+Monitoring and logging configurations describe
+Prometheus, Grafana, Alertmanager, Node Exporter,
+kube-state-metrics, Fluent Bit, Elasticsearch, and
+Kibana. These provide a foundation for observing
+application and infrastructure behaviour.
+
+\section{Overall Findings}
+
+The main findings are:
+\begin{enumerate}
+    \item Carefully designed preprocessing and feature
+    extraction can produce strong results on the
+    evaluated bearing datasets.
+    \item Grouping recordings during validation helps
+    reduce leakage between overlapping windows from
+    the same recording.
+    \item Recording-level evaluation is important
+    because the application produces one result for
+    a complete recording.
+    \item Strong within-dataset performance does not
+    guarantee cross-dataset generalization.
+    \item Physical specimen diversity is essential
+    when evaluating whether a model generalizes to
+    unseen bearings.
+    \item Recording-level RMS normalization improved
+    the tested four-specimen binary evaluation, but
+    the current method is offline.
+    \item Model agreement and generated explanations
+    must not be interpreted as physical confirmation
+    of a fault.
+    \item Software automation and observability improve
+    the engineering workflow but do not establish
+    scientific validity by themselves.
+\end{enumerate}
+
+\section{Final Conclusion}
+
+The project demonstrates how machine learning,
+Generative AI, application development, and DevOps
+practices can be combined into an end-to-end
+industrial intelligence prototype.
+
+It also demonstrates why evaluation methodology
+matters. A high accuracy value is meaningful only
+when the dataset, classes, split strategy, and
+evaluation level are understood.
+
+The results are promising within the evaluated
+experiments, but the available evidence is not
+sufficient to claim universal industrial reliability.
+Further specimen-independent research, streaming
+preprocessing, cross-dataset robustness evaluation,
+and operational hardening are required before
+considering a safety-critical industrial use.
+
+The most important outcome is therefore not only
+the implemented application, but also the documented
+understanding of its capabilities, evidence, and
+limitations.

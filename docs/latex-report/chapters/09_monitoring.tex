@@ -1,0 +1,282 @@
+\chapter{Monitoring, Alerting and Centralized Logging}
+
+\section{Introduction}
+
+After an application is deployed, it is important to observe
+whether its services are operating correctly. A service may
+stop responding, a container may restart repeatedly, or a
+machine may run low on memory or disk space.
+
+Monitoring helps operators observe system behaviour over
+time. Logging provides records of events produced by
+applications and infrastructure.
+
+The project includes Kubernetes monitoring and logging
+configurations using Prometheus, Grafana, Alertmanager,
+Node Exporter, kube-state-metrics, Fluent Bit, Elasticsearch,
+and Kibana.
+
+The presence of configuration files demonstrates how these
+components are intended to work together. It should not
+automatically be interpreted as proof that every component
+is currently running in a particular environment.
+
+\section{Monitoring and Logging: The Difference}
+
+Monitoring usually focuses on numerical measurements over
+time. Examples include CPU usage, memory usage, request
+duration, and the number of application requests.
+
+Logging focuses on individual events. A log entry may
+describe an application error, a request, a container event,
+or another operational message.
+
+Both are useful:
+\begin{itemize}
+    \item Monitoring helps identify changes and unusual
+    system behaviour.
+    \item Logs help investigate what happened and provide
+    additional context.
+    \item Alerts draw attention to conditions that may
+    require investigation.
+\end{itemize}
+
+\section{Prometheus}
+
+Prometheus is a monitoring and time-series data collection
+system. It periodically collects metrics from configured
+targets and stores the measurements with timestamps.
+
+The project configuration uses a 15-second scrape interval
+and a 15-second evaluation interval. Prometheus is configured
+with persistent storage and a retention limit of seven days
+or one gigabyte, subject to the configured storage policy.
+
+The configured scrape targets include:
+\begin{itemize}
+    \item Prometheus itself.
+    \item kube-state-metrics.
+    \item Node Exporter.
+    \item The Industrial Intelligence API metrics endpoint.
+    \item Kubernetes container metrics through the
+    Kubernetes API server and cAdvisor.
+\end{itemize}
+
+\section{Application Metrics}
+
+The FastAPI application exposes a \texttt{/metrics} endpoint
+for Prometheus.
+
+The API middleware records HTTP request information,
+including the request method, route, response status, and
+request duration.
+
+The metrics configuration allows the monitoring system to
+observe application-level behaviour in addition to
+infrastructure measurements.
+
+Metrics are operational measurements. They do not evaluate
+whether a bearing classification is physically correct.
+
+\section{Node Exporter}
+
+Node Exporter collects operating-system and machine-level
+metrics. These can include CPU, memory, filesystem, and
+other host measurements.
+
+The Kubernetes configuration runs Node Exporter as a
+DaemonSet. A DaemonSet is a Kubernetes resource that
+ensures a pod is scheduled on each selected node.
+
+The configuration mounts host information using read-only
+mounts where appropriate and exposes metrics through a
+Kubernetes service.
+
+\section{kube-state-metrics}
+
+Node Exporter describes host-level measurements. Kubernetes
+also needs information about the state of its own resources.
+
+kube-state-metrics exposes metrics derived from Kubernetes
+objects. These metrics can describe deployments, pods,
+containers, nodes, and persistent volume claims.
+
+Prometheus can collect these metrics to help identify
+problems such as unavailable replicas or repeatedly
+restarting containers.
+
+\section{Grafana Dashboards}
+
+Grafana provides dashboards for viewing metrics collected
+by Prometheus.
+
+The project configuration provisions a Prometheus data
+source and a dashboard provider. The dashboard definition
+is mounted through a Kubernetes ConfigMap.
+
+A dashboard can help an operator view system behaviour
+without manually writing every query. It can display
+measurements such as resource usage, application requests,
+and service health.
+
+A dashboard is only useful when its data sources are
+available and correctly configured.
+
+\section{Alert Rules}
+
+Prometheus alert rules evaluate conditions and can create
+alerts when those conditions remain true for a configured
+period.
+
+The project includes rules for conditions such as:
+\begin{itemize}
+    \item A monitoring target being unavailable.
+    \item High node CPU usage.
+    \item High node memory usage.
+    \item High filesystem usage.
+    \item Kubernetes pods entering a crash-looping state.
+    \item Repeated container restarts.
+    \item Deployment replicas being unavailable.
+    \item Persistent volume claims not becoming bound.
+\end{itemize}
+
+Some rules use warning severity, while a crash-looping pod
+rule is configured as critical. The configured waiting
+periods help prevent every short-lived measurement change
+from immediately becoming an alert.
+
+\section{Alertmanager}
+
+Alertmanager receives and manages alerts generated by
+Prometheus. It can group related alerts and control when
+notifications are repeated.
+
+The project configuration groups alerts using alert name
+and namespace. It defines a grouping wait period, a group
+interval, a repeat interval, and a resolution timeout.
+
+The current configuration uses a default receiver. It does
+not define an external email, messaging, or webhook
+integration. Therefore, the report does not claim that
+alerts are automatically delivered to an external
+notification service.
+
+\section{Centralized Logging with Fluent Bit}
+
+Fluent Bit is configured as a Kubernetes DaemonSet to
+collect container log files.
+
+The configuration reads files from
+\texttt{/var/log/containers/}, uses a container log parser,
+and attaches Kubernetes metadata to the records.
+
+The collected logs are forwarded to Elasticsearch using
+the configured Logstash-style index prefix
+\texttt{industrial-intelligence}.
+
+Centralized collection makes it possible to search logs
+from a common location instead of connecting to each
+container individually.
+
+\section{Elasticsearch}
+
+Elasticsearch stores and indexes the log records forwarded
+by Fluent Bit. It provides an interface for searching and
+filtering the stored documents.
+
+The project configuration uses a single-node Elasticsearch
+deployment with persistent storage. The configured storage
+claim is five gigabytes, and the JVM heap is limited to
+512 megabytes.
+
+These settings describe a small project environment. They
+should not be interpreted as a production-scale
+high-availability Elasticsearch cluster.
+
+\section{Kibana}
+
+Kibana provides a user interface for searching and exploring
+data stored in Elasticsearch.
+
+The project configuration points Kibana to the internal
+Elasticsearch service. Operators can use it to inspect
+collected container logs and investigate application or
+infrastructure events.
+
+The logging workflow can be summarized as:
+
+\begin{enumerate}
+    \item Containers produce log messages.
+    \item Kubernetes stores container log files on the node.
+    \item Fluent Bit reads the log files.
+    \item Fluent Bit adds Kubernetes metadata.
+    \item Fluent Bit forwards records to Elasticsearch.
+    \item Kibana provides an interface for searching the
+    stored records.
+\end{enumerate}
+
+\section{Security Considerations}
+
+The supplied Elasticsearch and Kibana configurations
+disable their built-in security features. Their services
+are configured for internal Kubernetes access, but this
+does not make the configuration suitable for unrestricted
+or production use.
+
+A hardened deployment should review authentication,
+authorization, encryption in transit, network policies,
+secret management, persistent storage protection, and
+resource limits.
+
+Monitoring systems also need protection because metrics
+and logs may reveal operational details about an
+application and its infrastructure.
+
+\section{Monitoring and Logging Limitations}
+
+The monitoring and logging configurations provide a
+foundation for observing the application environment.
+However:
+\begin{itemize}
+    \item Configuration files alone do not prove that all
+    services are running.
+    \item Alertmanager has no configured external
+    notification integration in the supplied configuration.
+    \item Elasticsearch and Kibana security are disabled
+    in the supplied manifests.
+    \item The configured storage sizes are intended for a
+    small environment.
+    \item Infrastructure metrics do not establish the
+    scientific accuracy of a machine-learning prediction.
+\end{itemize}
+
+\section{Summary}
+
+Prometheus collects application and infrastructure metrics.
+Node Exporter and kube-state-metrics provide additional
+measurements, while Grafana displays them in dashboards.
+Prometheus alert rules identify selected operational
+conditions, and Alertmanager groups and manages the alerts.
+
+For logs, Fluent Bit collects container output and forwards
+it to Elasticsearch, where Kibana provides search and
+inspection capabilities. Together, these components
+describe an observability design for the project.
+
+
+\section{Monitoring and Logging Evidence}
+
+The following screenshots illustrate selected monitoring,
+alert-management, and centralized logging interfaces.
+
+\evidencefigure{grafana-dashboard-1.png}
+{Grafana infrastructure monitoring dashboard.}
+
+\evidencefigure{grafana-dashboard-2.png}
+{Additional Grafana dashboard view.}
+
+\evidencefigure{alertmanager-dashboard.png}
+{Alertmanager interface and alert information.}
+
+\evidencefigure{kibana-centralized-logs.png}
+{Kibana interface for centralized log inspection.}

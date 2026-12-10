@@ -1,0 +1,352 @@
+\chapter{Testing, Limitations and Responsible Use}
+
+\section{Introduction}
+
+A reliable software project needs more than working
+application code. Its components should be checked to
+confirm that they behave as expected and that invalid
+inputs or unexpected responses are handled safely.
+
+This chapter describes the testing areas represented in
+the project, the evidence collected, and the limitations
+that remain.
+
+Software tests can verify implementation behaviour.
+They cannot, by themselves, prove that a diagnostic model
+will work correctly on every industrial machine.
+
+\section{Testing Areas}
+
+The project includes tests and verification work covering
+several components.
+
+\subsection{Machine-Learning and Preprocessing Tests}
+
+The preprocessing and inference components require checks
+for valid input data, expected feature values, finite
+measurements, model compatibility, and prediction output
+structure.
+
+Important checks include:
+\begin{itemize}
+    \item Validation of recording data.
+    \item Handling of invalid or non-finite values.
+    \item Validation of extracted feature columns.
+    \item Validation of loaded model artifacts.
+    \item Checking prediction score shapes and values.
+    \item Checking recording-level aggregation.
+\end{itemize}
+
+\subsection{API Tests}
+
+The API is responsible for accepting uploaded recordings
+and returning structured diagnostic responses.
+
+API testing covers HTTP contracts and validation behaviour.
+The application validates file names, file extensions,
+empty uploads, and the configured maximum upload size.
+It also exposes health and information endpoints.
+
+The API metrics endpoint is tested separately from the
+diagnostic request workflow.
+
+\subsection{GenAI and Retrieval Tests}
+
+The language-model components require additional
+validation because generated text is not guaranteed to
+follow the requested structure.
+
+Testing areas include:
+\begin{itemize}
+    \item Knowledge document validation.
+    \item TF-IDF retrieval behaviour.
+    \item LangChain and Ollama client behaviour.
+    \item Structured JSON response validation.
+    \item Rejection of unsupported claims.
+    \item Deterministic fallback behaviour.
+    \item Maintenance agent tool restrictions.
+    \item Human approval requirements.
+\end{itemize}
+
+\subsection{Dashboard and API Client Tests}
+
+The Streamlit application communicates with the FastAPI
+backend. The API client must handle health checks,
+application information, diagnostic requests, and
+unexpected API responses.
+
+The dashboard also displays the model results, agreement
+information, retrieved documents, explanation, and
+optional investigation result.
+
+\subsection{Docker and CI Tests}
+
+The GitHub Actions workflow builds the Docker test target
+and runs the configured unit tests inside that image.
+It then builds the application image.
+
+This checks whether the image can be built and whether
+the configured automated tests pass in the CI environment.
+It does not establish that every deployment environment
+is correctly configured.
+
+\section{Evidence Collected}
+
+The project contains screenshots documenting selected
+testing and application activities in
+\texttt{docs/evidence/}.
+
+The evidence includes:
+\begin{itemize}
+    \item API HTTP contract tests.
+    \item API metrics tests.
+    \item Streamlit API client tests.
+    \item Knowledge retrieval tests.
+    \item LangChain and Ollama client tests.
+    \item RAG integration tests.
+    \item Model prediction output.
+    \item Prediction integrity checks.
+    \item Maintenance investigation output.
+    \item Dashboard and file upload interface.
+    \item Generative AI explanation output.
+    \item GitHub Actions CI/CD workflow.
+    \item Grafana dashboards.
+    \item Alertmanager dashboard.
+    \item Kibana centralized logging interface.
+\end{itemize}
+
+These screenshots provide visual evidence of selected
+project activities. A screenshot should be interpreted
+according to what it actually shows; it is not a
+substitute for the complete test report or runtime logs.
+
+\section{Software Correctness and Model Reliability Are Different}
+
+Software tests can verify that an API returns the
+expected response structure or that a model artifact
+loads successfully.
+
+Research evaluation asks a different question: does the
+model generalize to recordings and physical specimens
+that were not used for training?
+
+A model may pass every software test and still perform
+poorly on a new bearing, a different sensor, or a
+different acquisition system.
+
+The experimental results in Chapter 6 demonstrate why
+both software verification and careful model evaluation
+are necessary.
+
+\section{Research Limitations}
+
+The experiments have important limitations.
+
+\subsection{Limited Physical Specimen Diversity}
+
+The specimen-independent binary evaluation used four
+physical specimens: two normal specimens and two
+outer-race fault specimens.
+
+A result from four specimens is not sufficient to
+establish performance across a large industrial bearing
+population.
+
+\subsection{Offline Recording-Level Normalization}
+
+The improved specimen-independent results use a
+reference RMS value calculated from the complete
+recording.
+
+This means the normalization method uses information
+from the full recording before the recording-level
+prediction is finalized. It is suitable for the
+offline evaluation performed in the project, but it
+does not demonstrate a causal streaming implementation.
+
+\subsection{Cross-Dataset Distribution Shift}
+
+The cross-dataset experiment showed a substantial
+reduction in performance when training on CWRU and
+testing on Paderborn.
+
+The datasets differ in their measurement environments
+and recording characteristics. Possible contributing
+factors include sensors, mounting, acquisition systems,
+bearings, and operating conditions.
+
+The experiments do not isolate one specific cause.
+Therefore, the result should be described as evidence
+of a generalization challenge rather than proof of a
+single explanation.
+
+\subsection{Unsupported Bearing Conditions}
+
+The application supports two output classes:
+Normal and Outer-race fault.
+
+The research also examines inner-race and mixed-damage
+specimens as an out-of-scope challenge. Since the
+application classifier has only two supported classes,
+an unsupported condition can be forced into one of
+those two outputs.
+
+Such an output is not evidence that the model has
+correctly detected the unsupported condition. It is
+not inner-race classification accuracy.
+
+\subsection{Uncalibrated Scores}
+
+The model outputs are classification scores produced
+by the estimators. They have not been established as
+calibrated probabilities of physical failure.
+
+A score of a particular value should not be interpreted
+as the percentage chance that a bearing will fail.
+
+Similarly, agreement between four model families does
+not prove that the physical bearing has a fault.
+The models may share training data, features, or
+limitations.
+
+\section{Application and Operational Limitations}
+
+The deployed application also has limitations:
+\begin{itemize}
+    \item It is an experimental diagnostic prototype.
+    \item It supports only Normal and Outer-race fault
+    classifications.
+    \item It does not estimate remaining useful life.
+    \item It does not provide a calibrated risk score.
+    \item It does not control industrial machinery.
+    \item It does not replace a physical inspection.
+    \item Dashboard history is stored in Streamlit
+    session state rather than a persistent database.
+    \item The language model depends on the configured
+    Ollama endpoint.
+    \item The maintenance investigation is read-only and
+    requires human review.
+\end{itemize}
+
+\section{Security and Deployment Limitations}
+
+The deployment configurations are useful project
+implementations, but they should not automatically
+be described as a fully hardened production platform.
+
+For example, the supplied Elasticsearch and Kibana
+manifests disable built-in security. The EC2 Nginx
+configuration uses Basic Authentication, but a real
+internet-facing service should also use HTTPS and
+appropriate secret management and network controls.
+
+The monitoring configuration includes a default
+Alertmanager receiver without an external notification
+integration. Therefore, the report does not claim
+automatic email or messaging notifications.
+
+\section{Responsible Use}
+
+The diagnostic output should be treated as information
+for investigation, not as a final maintenance decision.
+
+A qualified person should consider the machine's
+operating conditions, inspection history, sensor
+installation, signal quality, and other available
+evidence before taking action.
+
+The application should not be connected to an
+automatic machine shutdown or control process on the
+basis of these experimental results.
+
+\section{Future Work}
+
+The following improvements would strengthen the
+research and application.
+
+\subsection{More Specimen-Independent Evaluation}
+
+Future experiments should include more physical
+specimens and additional unseen bearings. The inner-race
+and mixed-damage specimens should be evaluated using
+a model that explicitly supports those classes, if
+multiclass classification becomes part of the intended
+scope.
+
+\subsection{Streaming-Compatible Normalization}
+
+A future system should investigate causal normalization
+methods that use only information available up to the
+current time. Such a method should be evaluated
+separately rather than assuming that the current
+offline result transfers to streaming operation.
+
+\subsection{Cross-Dataset Robustness}
+
+Further work should investigate differences between
+datasets, sensor configurations, and operating
+conditions. Any adaptation method should be evaluated
+without using test labels to tune the final test result.
+
+\subsection{Additional Data and Operating Conditions}
+
+Future research could examine additional bearing
+datasets, including NASA IMS, after carefully reviewing
+their recording structure, operating conditions, and
+available labels.
+
+Experiments should also examine noise, sensor variation,
+load changes, and signal-quality problems.
+
+\subsection{Model Calibration and Traceability}
+
+If representative data becomes available, future work
+could investigate probability calibration and
+decision-threshold selection.
+
+A more mature application should also maintain
+traceability for model versions, input recordings,
+preprocessing settings, and diagnostic outputs.
+
+\subsection{Operational Hardening}
+
+Operational improvements may include stronger
+authentication, HTTPS, secure secret management,
+restricted network access, protected logging services,
+and an external alert notification integration.
+
+\section{Summary}
+
+The project includes software tests, API validation,
+GenAI safeguards, Docker builds, and CI automation.
+These checks support implementation quality, but they
+do not prove universal diagnostic reliability.
+
+The research is limited by physical specimen diversity,
+offline normalization, and cross-dataset distribution
+shift. The application is an experimental two-class
+prototype and requires human review. These limitations
+define the appropriate scope of the project's claims
+and provide a clear direction for future work.
+
+
+\section{Additional Test and Verification Evidence}
+
+The following screenshots document selected API, metrics,
+prediction, integrity, and dashboard-client verification
+activities.
+
+\evidencefigure{api-http-contract-tests.png}
+{API HTTP contract test evidence.}
+
+\evidencefigure{api-metrics-tests.png}
+{API metrics endpoint test evidence.}
+
+\evidencefigure{models-prediction.png}
+{Machine-learning model prediction output.}
+
+\evidencefigure{prediction-integrity-checks.png}
+{Prediction integrity verification evidence.}
+
+\evidencefigure{streamlit-api-client-tests.png}
+{Streamlit API client test evidence.}

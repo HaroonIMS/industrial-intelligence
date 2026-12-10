@@ -1,0 +1,235 @@
+\chapter{System Overview and Architecture}
+
+\section{Introduction}
+
+Industrial Intelligence is organized as a collection of software
+components. Each component has a specific responsibility. The
+dashboard provides the user interface, the API coordinates requests,
+the machine-learning pipeline analyses vibration recordings, and
+the generative AI layer explains the supplied results.
+
+The architecture separates numerical diagnosis from natural-language
+explanation. This separation is important because the machine-learning
+pipeline is responsible for producing the classifications, while
+the language model is only responsible for explaining information
+that has already been calculated and validated.
+
+\section{Main System Components}
+
+\subsection{Streamlit dashboard}
+
+Streamlit provides the browser-based user interface. Users can upload
+a MATLAB recording, request a diagnosis, review the results, inspect
+the explanation, and download the structured JSON response.
+
+The dashboard communicates with the backend through HTTP requests.
+It does not independently perform the complete machine-learning
+diagnostic process.
+
+\subsection{FastAPI backend}
+
+FastAPI provides the application's HTTP interface. Its main
+responsibilities include:
+
+\begin{itemize}
+    \item Receiving uploaded MATLAB files.
+    \item Checking the file name, extension, content, and size.
+    \item Temporarily storing the uploaded recording.
+    \item Calling the machine-learning inference pipeline.
+    \item Requesting maintenance knowledge retrieval and explanation.
+    \item Optionally requesting the controlled maintenance investigation.
+    \item Validating the final response and its integrity.
+    \item Returning structured JSON to the dashboard.
+\end{itemize}
+
+The principal diagnostic endpoint is \texttt{POST /api/diagnose}.
+The API also provides health, information, and Prometheus metrics
+endpoints.
+
+\subsection{Signal-processing pipeline}
+
+The preprocessing component loads the MATLAB recording, checks its
+timestamps and vibration measurements, divides the signal into
+overlapping windows, and extracts eleven numerical features from
+each accepted window.
+
+It then applies recording-level RMS normalization before model
+inference.
+
+\subsection{Machine-learning models}
+
+The application evaluates four model families:
+
+\begin{enumerate}
+    \item Random Forest
+    \item Extra Trees
+    \item Logistic Regression
+    \item HistGradientBoosting
+\end{enumerate}
+
+Each model produces a prediction for the recording based on the
+processed windows. The system compares the four outputs and reports
+their agreement.
+
+\subsection{Knowledge retrieval}
+
+The retrieval component loads a curated JSON collection containing
+maintenance and research-related information. It uses TF-IDF
+representations and cosine similarity to identify documents relevant
+to a query.
+
+The retrieved documents provide reference context to the explanation
+component. They are not measurements from the uploaded machine.
+
+\subsection{Generative AI explanation}
+
+The explanation component uses LangChain and a locally hosted
+Ollama language model. The language model receives validated
+machine-learning results and retrieved reference information.
+
+Its purpose is to explain the supplied results in simpler language.
+Python validation checks the generated response and prevents the
+language model from changing the original predictions.
+
+\subsection{Optional maintenance investigation}
+
+A separate controlled agent can be requested after the main diagnostic
+workflow. It uses a limited set of read-only tools to obtain a
+diagnostic summary and retrieve maintenance knowledge.
+
+The agent may produce supporting evidence, uncertainties, and
+proposed inspection steps. It does not execute equipment operations.
+Human approval is explicitly required.
+
+\section{Overall Diagnostic Flow}
+
+The main workflow can be understood as the following sequence:
+
+\begin{enumerate}
+    \item A user selects a MATLAB vibration recording in the dashboard.
+    \item The dashboard sends the file to the FastAPI backend.
+    \item The backend validates the uploaded file.
+    \item The preprocessing pipeline loads and checks the signal.
+    \item The signal is divided into overlapping windows.
+    \item Eleven features are extracted from accepted windows.
+    \item Recording-level RMS normalization is applied.
+    \item Four machine-learning models evaluate the recording.
+    \item Python validates the predictions and calculates agreement.
+    \item The retrieval component searches the maintenance knowledge
+    collection.
+    \item The language model generates a plain-language explanation.
+    \item Python validates the explanation against the original
+    machine-learning results.
+    \item The API returns a structured response to the dashboard.
+    \item The dashboard displays the diagnostic report.
+\end{enumerate}
+
+The optional maintenance investigation is an additional branch. It
+is not required for the standard diagnostic workflow.
+
+\section{Architecture Diagram}
+
+Figure~\ref{fig:system-architecture} presents the high-level
+application architecture.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.65cm and 0.8cm,
+        block/.style={
+            draw,
+            rounded corners,
+            align=center,
+            minimum width=3.0cm,
+            minimum height=0.85cm,
+            font=\small
+        },
+        smallblock/.style={
+            draw,
+            rounded corners,
+            align=center,
+            minimum width=2.45cm,
+            minimum height=0.75cm,
+            font=\footnotesize
+        },
+        arrow/.style={-{Latex},thick}
+    ]
+
+    \node[block] (user) {User};
+    \node[block,below=of user] (ui) {Streamlit Dashboard};
+    \node[block,below=of ui] (api) {FastAPI Backend};
+
+    \node[block,below=of api] (prep) {Recording Validation and\\Signal Preprocessing};
+    \node[block,below=of prep] (features) {Eleven Features and\\RMS Normalization};
+
+    \node[smallblock,below left=1.0cm and 2.0cm of features] (rf) {Random Forest};
+    \node[smallblock,below=1.0cm of features] (et) {Extra Trees};
+    \node[smallblock,below right=1.0cm and 2.0cm of features] (lr) {Logistic Regression};
+    \node[smallblock,right=of lr] (hgb) {HistGradientBoosting};
+
+    \node[block,below=1.2cm of et] (validation) {Python Prediction Validation\\and Agreement};
+    \node[block,below=of validation] (explain) {RAG and GenAI Explanation};
+    \node[block,below=of explain] (result) {Validated Diagnostic Response};
+
+    \draw[arrow] (user) -- (ui);
+    \draw[arrow] (ui) -- (api);
+    \draw[arrow] (api) -- (prep);
+    \draw[arrow] (prep) -- (features);
+
+    \draw[arrow] (features) -- (rf);
+    \draw[arrow] (features) -- (et);
+    \draw[arrow] (features) -- (lr);
+    \draw[arrow] (features) -- (hgb);
+
+    \draw[arrow] (rf) |- (validation);
+    \draw[arrow] (et) -- (validation);
+    \draw[arrow] (lr) |- (validation);
+    \draw[arrow] (hgb) |- (validation);
+
+    \draw[arrow] (validation) -- (explain);
+    \draw[arrow] (explain) -- (result);
+    \draw[arrow] (result) |- (ui);
+
+    \end{tikzpicture}
+    \caption{High-level architecture of the diagnostic application.}
+    \label{fig:system-architecture}
+\end{figure}
+
+The diagram shows the main processing path. It is a simplified
+representation: the full implementation also includes knowledge
+retrieval, optional investigation, temporary-file management,
+HTTP metrics, and additional integrity checks.
+
+\section{Separation of Responsibilities}
+
+The architecture deliberately separates different types of work:
+
+\begin{itemize}
+    \item Signal processing converts raw measurements into numerical
+    features.
+    \item Machine learning produces condition classifications.
+    \item Python validation checks model outputs and agreement.
+    \item Knowledge retrieval finds relevant reference documents.
+    \item Generative AI explains the validated results.
+    \item The API coordinates the workflow and returns the response.
+    \item The dashboard presents the response to the user.
+\end{itemize}
+
+This separation makes it easier to understand which component is
+responsible for a particular result. It also reduces the risk of
+mistaking a generated explanation for a machine-learning prediction.
+
+\section{Research Scope and Application Scope}
+
+The research experiments use multiple datasets and validation
+strategies. They include CWRU and Paderborn data and investigate
+different bearing-condition categories.
+
+The application inference pipeline has a more limited operational
+interface: it accepts Paderborn MATLAB recordings and reports either
+Normal or Outer-race fault. The application uses an unknown specimen
+identity during inference rather than using a known specimen label
+to select the prediction.
+
+These two scopes must be kept separate when interpreting the
+experimental results and the capabilities of the application.
