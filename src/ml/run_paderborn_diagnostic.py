@@ -80,6 +80,10 @@ def main():
 
     genai_explanation = explanation_result["genai_explanation"]
     retrieved_knowledge = explanation_result["retrieved_knowledge"]
+    explanation_provider = explanation_result.get(
+        "explanation_provider",
+        "Local Ollama",
+    )
 
     # Verify that deterministic predictions still match original ML.
     expected_predictions = [
@@ -125,7 +129,7 @@ def main():
             "are authoritative. Python validates and reports them. "
             "The LLM does not determine or modify predictions."
         ),
-        "explanation_provider": "Local Ollama",
+        "explanation_provider": explanation_provider,
         "llm_can_change_prediction": False,
         "ml_result_integrity_check": "PASSED",
         "deterministic_prediction_check": "PASSED",

@@ -4,7 +4,9 @@ from unittest.mock import patch
 
 from src.llm.maintenance_explainer import (
     explain_maintenance_result,
+    validate_explanation,
     validate_ml_result,
+    REQUIRED_KEYS,
 )
 
 
@@ -86,6 +88,59 @@ def make_mock_llm_response():
 
 
 class TestMaintenanceExplainer(unittest.TestCase):
+
+    def test_validator_rejects_affirmative_confirmed_fault_claim(self):
+        response = make_mock_llm_response()
+        response["plain_language_explanation"] = (
+            "The recording demonstrates a confirmed fault."
+        )
+
+        with self.assertRaisesRegex(
+            ValueError,
+            "Unsupported engineering claim detected: confirmed fault",
+        ):
+            validate_explanation(response, unanimous=True)
+
+    def test_validator_accepts_explicitly_negated_confirmed_fault_claim(self):
+        response = make_mock_llm_response()
+        response["plain_language_explanation"] = (
+            "This classification is not a confirmed fault."
+        )
+
+        validated = validate_explanation(
+            response,
+            unanimous=True,
+        )
+
+        self.assertEqual(
+            validated["plain_language_explanation"],
+            response["plain_language_explanation"],
+        )
+
+
+    def test_validator_rejects_cannot_rule_out_confirmed_fault(self):
+        response = make_mock_llm_response()
+        response["plain_language_explanation"] = (
+            "The available evidence cannot rule out a confirmed fault."
+        )
+
+        with self.assertRaisesRegex(
+            ValueError,
+            "Unsupported engineering claim detected: confirmed fault",
+        ):
+            validate_explanation(response, unanimous=True)
+
+    def test_validator_rejects_ambiguous_negation_of_confirmed_fault(self):
+        response = make_mock_llm_response()
+        response["plain_language_explanation"] = (
+            "This is not necessarily a confirmed fault."
+        )
+
+        with self.assertRaisesRegex(
+            ValueError,
+            "Unsupported engineering claim detected: confirmed fault",
+        ):
+            validate_explanation(response, unanimous=True)
 
     def test_normal_unanimous_predictions(self):
         result = make_ml_result({
@@ -411,6 +466,45 @@ class TestMaintenanceExplainer(unittest.TestCase):
         self.assertEqual(
             explanation["genai_explanation"]["plain_language_explanation"],
             valid_response["plain_language_explanation"],
+        )
+
+    def test_persistent_unsupported_claim_uses_validated_python_fallback(self):
+        result = make_ml_result(MODEL_PREDICTIONS)
+
+        invalid_response = make_mock_llm_response()
+        invalid_response["plain_language_explanation"] = (
+            "The recording demonstrates a confirmed fault."
+        )
+
+        with patch(
+            "src.llm.maintenance_explainer.generate_json",
+            return_value=invalid_response,
+        ) as mock_generate:
+            explanation = explain_maintenance_result(result)
+
+        self.assertEqual(mock_generate.call_count, 2)
+        self.assertEqual(
+            explanation["explanation_provider"],
+            "Deterministic Python fallback",
+        )
+
+        fallback = explanation["genai_explanation"]
+
+        self.assertIn(
+            "All four models returned the same classification",
+            fallback["plain_language_explanation"],
+        )
+        self.assertTrue(fallback["recommended_inspection"])
+        self.assertTrue(fallback["observations"])
+        self.assertTrue(fallback["limitations"])
+
+        # The fallback itself must pass the same engineering validator.
+        validate_explanation(
+            {
+                key: fallback[key]
+                for key in REQUIRED_KEYS
+            },
+            unanimous=True,
         )
 
     def test_invalid_limitation_list_triggers_one_retry(self):

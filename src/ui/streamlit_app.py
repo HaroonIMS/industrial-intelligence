@@ -371,7 +371,17 @@ def render_diagnostic(result):
 
     if explanation:
 
-        st.markdown("##### AI-generated explanation")
+        explanation_provider = result.get(
+            "explanation_provider",
+            "Local Ollama",
+        )
+
+        if explanation_provider == "Local Ollama":
+            st.markdown("##### AI-generated explanation")
+        else:
+            st.markdown("##### Deterministic Python fallback")
+
+        st.caption(f"Explanation source: {explanation_provider}")
 
         st.info(
             explanation.get(
@@ -382,7 +392,7 @@ def render_diagnostic(result):
 
         observations = explanation.get("observations", [])
 
-        st.markdown("##### AI-generated observations")
+        st.markdown("##### Explanation observations")
 
         if observations:
             for item in observations:

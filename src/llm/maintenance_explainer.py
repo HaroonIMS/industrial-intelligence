@@ -1,5 +1,6 @@
 import json
 import math
+import re
 
 from src.llm.langchain_ollama_client import generate_json
 from src.llm.knowledge_retriever import MaintenanceKnowledgeRetriever
@@ -22,6 +23,11 @@ REQUIRED_KEYS = {
     "observations",
     "limitations",
 }
+
+
+class UnsupportedEngineeringClaimError(ValueError):
+    """Raised when an explanation contains unsupported engineering claims."""
+
 
 
 SYSTEM_PROMPT = """
@@ -119,6 +125,42 @@ UNSUPPORTED_PHRASES = [
 ]
 
 
+def _is_explicitly_negated(text, phrase_start):
+    """Allow only clear, direct denials of a restricted claim."""
+
+    sentence_start = max(
+        text.rfind(".", 0, phrase_start),
+        text.rfind("!", 0, phrase_start),
+        text.rfind("?", 0, phrase_start),
+        text.rfind(";", 0, phrase_start),
+    ) + 1
+
+    prefix = " ".join(text[sentence_start:phrase_start].lower().split())
+
+    # Accept only direct denial immediately before the restricted phrase.
+    # Uncertainty and inability to exclude a fault remain unsupported.
+    return prefix.endswith((
+        "not a",
+        "is not a",
+        "isn't a",
+        "no",
+    ))
+
+
+
+def _contains_unsupported_claim(text, phrase):
+    """Reject restricted claims except for narrowly defined direct denials."""
+
+    if phrase not in ("confirmed fault", "fault is confirmed"):
+        return phrase in text
+
+    for match in re.finditer(re.escape(phrase), text):
+        if not _is_explicitly_negated(text, match.start()):
+            return True
+
+    return False
+
+
 def validate_explanation(explanation, unanimous):
 
     if not isinstance(explanation, dict):
@@ -176,7 +218,7 @@ def validate_explanation(explanation, unanimous):
     combined_text = " ".join(all_text).lower()
 
     for phrase in UNSUPPORTED_PHRASES:
-        if phrase in combined_text:
+        if _contains_unsupported_claim(combined_text, phrase):
             raise ValueError(
                 f"Unsupported engineering claim detected: {phrase}"
             )
@@ -292,6 +334,13 @@ Do not add Markdown or text outside the JSON object.
             last_error = error
 
             if attempt == 1:
+                if str(error).startswith(
+                    "Unsupported engineering claim detected:"
+                ):
+                    raise UnsupportedEngineeringClaimError(
+                        str(error)
+                    ) from error
+
                 raise
 
     raise RuntimeError(
@@ -667,11 +716,56 @@ IMPORTANT:
 Return exactly the three required JSON fields.
 """
 
-    explanation = generate_validated_explanation(
-        prompt=prompt,
-        unanimous=agreement["unanimous"],
-        timeout=300,
-    )
+    explanation_provider = "Local Ollama"
+
+    try:
+        explanation = generate_validated_explanation(
+            prompt=prompt,
+            unanimous=agreement["unanimous"],
+            timeout=300,
+        )
+    except UnsupportedEngineeringClaimError as error:
+        # Only repeated unsupported engineering claims use fallback.
+        # Structural, agreement, and schema validation failures
+        # remain hard failures.
+        print(
+            "WARNING: Ollama explanation failed validation twice. "
+            "Using deterministic Python fallback. "
+            f"Validation error: {error}"
+        )
+
+        if agreement["unanimous"]:
+            fallback_explanation = (
+                f"All four models returned the same classification: "
+                f"{overall_classification}. This describes the "
+                "vibration recording and does not establish the "
+                "physical condition of the equipment."
+            )
+        else:
+            fallback_explanation = (
+                "The four models returned different classifications. "
+                "No single classification is treated as definitive. "
+                "The disagreement should be reviewed alongside "
+                "additional measurements and physical inspection."
+            )
+
+        explanation = {
+            "plain_language_explanation": fallback_explanation,
+            "observations": [
+                "Python verified the four model predictions and their agreement status.",
+            ],
+            "limitations": [
+                "A validated language-model explanation was unavailable, so this deterministic fallback was used.",
+                "This experimental classification does not establish the physical condition of the bearing.",
+            ],
+        }
+
+        # Apply the same engineering validator to the fallback.
+        explanation = validate_explanation(
+            explanation,
+            unanimous=agreement["unanimous"],
+        )
+        explanation_provider = "Deterministic Python fallback"
 
     # Python, not the LLM, controls inspection recommendations.
     explanation["recommended_inspection"] = (
@@ -704,4 +798,5 @@ Return exactly the three required JSON fields.
         "model_agreement": clean_agreement,
         "genai_explanation": explanation,
         "retrieved_knowledge": retrieved_knowledge,
+        "explanation_provider": explanation_provider,
     }

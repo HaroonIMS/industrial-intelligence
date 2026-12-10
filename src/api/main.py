@@ -256,6 +256,10 @@ async def diagnose_recording(
 
         genai_explanation = explanation_result["genai_explanation"]
         retrieved_knowledge = explanation_result["retrieved_knowledge"]
+        explanation_provider = explanation_result.get(
+            "explanation_provider",
+            "Local Ollama",
+        )
 
         # Independently verify individual predictions.
         expected_predictions = [
@@ -309,7 +313,7 @@ async def diagnose_recording(
             },
             "genai_explanation": genai_explanation,
             "retrieved_knowledge": retrieved_knowledge,
-            "explanation_provider": "Local Ollama",
+            "explanation_provider": explanation_provider,
             "llm_can_change_prediction": False,
             "integrity_checks": {
                 "ml_result_integrity_check": "PASSED",

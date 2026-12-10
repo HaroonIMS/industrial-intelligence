@@ -47,7 +47,7 @@ data:
     [INPUT]
         Name                      tail
         Path                      /var/log/containers/*.log
-        Tag                       kube.var.log.containers.*
+        Tag                       kube.*
         Parser                    cri
         DB                        /var/lib/fluent-bit/tail.db
         DB.Sync                   Normal
